@@ -6,6 +6,7 @@
 !/LICENSE
 !/README.md
 !/requirements.txt
+!/requirements-dev.txt
 !/classes.json
 !/train.py
 !/train_mobilenet.py
@@ -14,6 +15,10 @@
 !/predict.py
 !/path.py
 !/results/
+!/tests/
+
+# Local development log (kept out of the repository)
+/DEVELOPMENT_LOG.md
 
 # Dataset placeholder only (images are downloaded separately)
 !/data/
@@ -33,3 +38,5 @@ __pycache__/
 *.tar
 *.zip
 .venv/
+.pytest_cache/
+.ruff_cache/

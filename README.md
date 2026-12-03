@@ -127,8 +127,10 @@ trains the augmented model and saves it as `flower_model_v2.keras`.
 ├── path.py                      local Flask web app
 ├── classes.json                 class order used by all models
 ├── results/                     metrics, classification reports, training curves
+├── tests/                       unit tests (no dataset or trained model needed)
 ├── data/flowers/README.txt      where to put the dataset
 ├── requirements.txt
+├── requirements-dev.txt         test and lint tools
 └── LICENSE
 ```
 
@@ -186,6 +188,18 @@ python path.py --model v2 --port 5001
 
 On macOS, port 5000 may be taken by the AirPlay Receiver; use `--port 5001`.
 The app accepts JPG, PNG and WEBP images up to 12 MB and runs locally only.
+
+## Tests
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+The tests generate their own images in memory. They cover image
+preprocessing (output shape and pixel range, EXIF rotation, decoding
+identical to the training pipeline, rejection of unreadable files) and the
+ranking of class scores.
 
 ## Limitations
 
