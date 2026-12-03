@@ -1,6 +1,7 @@
 import argparse
 import os
 import threading
+from pathlib import Path
 
 from flask import Flask, jsonify, render_template_string, request
 
@@ -18,17 +19,11 @@ from predict import (
 # The web app uses the fine-tuned MobileNetV2 by default. Switch back with
 # `python path.py --model original` or FLOWER_MODEL=original.
 DEFAULT_MODEL = "finetuned"
-MODEL_PATH = resolve_model_path(os.environ.get("FLOWER_MODEL", DEFAULT_MODEL))
 
 MAX_IMAGE_BYTES = 12 * 1024 * 1024
-app = Flask(__name__)
 # The request also carries form headers, so allow a little extra on top of
-# the 12 MB image limit. The image itself is checked separately below.
-app.config["MAX_CONTENT_LENGTH"] = MAX_IMAGE_BYTES + 256 * 1024
-
-model = None
-class_names = []
-_model_lock = threading.Lock()
+# the 12 MB image limit. The image itself is checked separately in /predict.
+MAX_REQUEST_BYTES = MAX_IMAGE_BYTES + 256 * 1024
 
 HTML = """
 <!DOCTYPE html>
@@ -254,65 +249,90 @@ button.addEventListener('click', async () => {
 """
 
 
-def load_model():
-    """Load the selected model once. The lock stops two requests loading it
-    at the same time."""
-    global model, class_names
-    with _model_lock:
-        if model is None:
-            model, class_names = load_model_and_classes(MODEL_PATH)
+class ModelStore:
+    """Holds the app's model. It is loaded once, on first use; the lock stops
+    two requests loading it at the same time."""
+
+    def __init__(self, model_path):
+        self.path = Path(model_path)
+        self.model = None
+        self.class_names = []
+        self._lock = threading.Lock()
+
+    def load(self):
+        with self._lock:
+            if self.model is None:
+                self.model, self.class_names = load_model_and_classes(self.path)
+        return self.model, self.class_names
 
 
-@app.get("/")
-def home():
-    return render_template_string(HTML)
+def default_model_path():
+    """The model chosen by FLOWER_MODEL, or the fine-tuned MobileNetV2."""
+    return resolve_model_path(os.environ.get("FLOWER_MODEL", DEFAULT_MODEL))
 
 
-@app.post("/predict")
-def predict():
-    # Reading request.files is kept outside the try blocks: if the upload is
-    # over the size limit, Flask raises a 413 error here, and it must reach
-    # the 413 handler below instead of being reported as a bad image.
-    uploaded = request.files.get("image")
-    if uploaded is None or not uploaded.filename:
-        return jsonify(error="Please select an image."), 400
-    data = uploaded.read()
-    if len(data) > MAX_IMAGE_BYTES:
-        return too_large(None)
+def create_app(model_path=None):
+    """Create the web app for one model (default: see default_model_path).
 
-    try:
-        load_model()
-    except ModelLoadError as error:
-        return jsonify(error=str(error)), 500
+    The model is not loaded here but on the first prediction, so creating
+    the app is cheap. Call app.extensions["flower_model"].load() to load it
+    up front.
+    """
+    app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = MAX_REQUEST_BYTES
+    store = ModelStore(model_path if model_path is not None else default_model_path())
+    app.extensions["flower_model"] = store
 
-    try:
-        batch = prepare_image(data)
-    except Exception as error:
-        # Unreadable, corrupt or oversized-in-pixels files (Pillow and
-        # TensorFlow raise different error types depending on the problem).
-        app.logger.info("Rejected upload %s: %r", uploaded.filename, error)
+    @app.errorhandler(413)
+    def too_large(_error):
+        return jsonify(error="Image is too large. Maximum size is 12 MB."), 413
+
+    @app.get("/")
+    def home():
+        return render_template_string(HTML)
+
+    @app.post("/predict")
+    def predict():
+        # Reading request.files is kept outside the try blocks: if the upload
+        # is over the size limit, Flask raises a 413 error here, and it must
+        # reach the 413 handler instead of being reported as a bad image.
+        uploaded = request.files.get("image")
+        if uploaded is None or not uploaded.filename:
+            return jsonify(error="Please select an image."), 400
+        data = uploaded.read()
+        if len(data) > MAX_IMAGE_BYTES:
+            return too_large(None)
+
+        try:
+            model, class_names = store.load()
+        except ModelLoadError as error:
+            return jsonify(error=str(error)), 500
+
+        try:
+            batch = prepare_image(data)
+        except Exception as error:
+            # Unreadable, corrupt or oversized-in-pixels files (Pillow and
+            # TensorFlow raise different error types depending on the problem).
+            app.logger.info("Rejected upload %s: %r", uploaded.filename, error)
+            return jsonify(
+                error="This file is not a supported image. Please use JPG, PNG or WEBP."
+            ), 400
+
+        try:
+            scores = rank_scores(model, class_names, batch)
+        except Exception:
+            app.logger.exception("Prediction failed")
+            return jsonify(error="Prediction failed. Check the server console."), 500
+
+        best_name, best_score = scores[0]
         return jsonify(
-            error="This file is not a supported image. Please use JPG, PNG or WEBP."
-        ), 400
+            prediction=best_name,
+            confidence=best_score * 100,
+            scores=[{"name": name, "score": score * 100} for name, score in scores],
+            model=store.path.name,
+        )
 
-    try:
-        scores = rank_scores(model, class_names, batch)
-    except Exception:
-        app.logger.exception("Prediction failed")
-        return jsonify(error="Prediction failed. Check the server console."), 500
-
-    best_name, best_score = scores[0]
-    return jsonify(
-        prediction=best_name,
-        confidence=best_score * 100,
-        scores=[{"name": name, "score": score * 100} for name, score in scores],
-        model=MODEL_PATH.name,
-    )
-
-
-@app.errorhandler(413)
-def too_large(_error):
-    return jsonify(error="Image is too large. Maximum size is 12 MB."), 413
+    return app
 
 
 if __name__ == "__main__":
@@ -327,13 +347,13 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=5000,
                         help="Port for the web app (default: 5000)")
     args = parser.parse_args()
-    if args.model:
-        MODEL_PATH = resolve_model_path(args.model)
 
+    app = create_app(resolve_model_path(args.model) if args.model else None)
+    store = app.extensions["flower_model"]
     print("Starting Flower Species Classifier...")
-    print(f"Loading model: {MODEL_PATH.name}")
+    print(f"Loading model: {store.path.name}")
     try:
-        load_model()
+        store.load()
     except ModelLoadError as error:
         raise SystemExit(f"Error: {error}")
     print(f"Open http://127.0.0.1:{args.port} in your browser.")

@@ -196,10 +196,12 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-The tests generate their own images in memory. They cover image
-preprocessing (output shape and pixel range, EXIF rotation, decoding
-identical to the training pipeline, rejection of unreadable files) and the
-ranking of class scores.
+The tests generate their own images in memory and need no dataset or
+trained model. They cover image preprocessing (output shape and pixel range,
+EXIF rotation, decoding identical to the training pipeline, rejection of
+unreadable files), the ranking of class scores, and the web app's endpoints
+(using a tiny stand-in Keras model): successful predictions, missing or
+unreadable uploads, size limits, and missing or mismatched model files.
 
 ## Limitations
 
