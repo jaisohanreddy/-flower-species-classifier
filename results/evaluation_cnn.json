@@ -1,0 +1,35 @@
+{
+  "test_set": {
+    "images": 648,
+    "per_class": {
+      "daisy": 115,
+      "dandelion": 158,
+      "rose": 117,
+      "sunflower": 110,
+      "tulip": 148
+    },
+    "paths_sha256": "840b4625ea6909fc83a75c645e73b3cb50ece2792e825027d85720fe9edc0e6e",
+    "split": "seed 42, stratified 70/15/15 (train/val/test)",
+    "matches_mobilenetv2_test_set": true
+  },
+  "environment": {
+    "python": "3.14.0",
+    "tensorflow": "2.22.0-rc0",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.9.1"
+  },
+  "models": {
+    "flower_model.keras": {
+      "test_accuracy": 0.679,
+      "test_loss": 0.8934,
+      "test_macro_f1": 0.6716,
+      "model_sha256": "b7ffad5415f1980f807cb955caa80ce0b7ca5ef729de08219475da53e5f1159a"
+    },
+    "flower_model_v2.keras": {
+      "test_accuracy": 0.7407,
+      "test_loss": 0.7377,
+      "test_macro_f1": 0.7376,
+      "model_sha256": "bc3bb5c57d9e774ccfa73db2d3e8078e8450f9396e0718dd946f04c0a550cdc0"
+    }
+  }
+}

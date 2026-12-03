@@ -1,0 +1,15 @@
+MobileNetV2 (frozen base), test set
+Test accuracy: 0.8441
+Test loss: 0.4618
+
+              precision    recall  f1-score   support
+
+       daisy      0.864     0.826     0.844       115
+   dandelion      0.921     0.886     0.903       158
+        rose      0.860     0.735     0.793       117
+   sunflower      0.861     0.845     0.853       110
+       tulip      0.747     0.899     0.816       148
+
+    accuracy                          0.844       648
+   macro avg      0.851     0.838     0.842       648
+weighted avg      0.850     0.844     0.844       648

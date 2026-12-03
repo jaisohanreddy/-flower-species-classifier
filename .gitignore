@@ -1,0 +1,35 @@
+# Allow-list: everything is ignored unless explicitly listed below.
+/*
+
+# Project files
+!/.gitignore
+!/LICENSE
+!/README.md
+!/requirements.txt
+!/classes.json
+!/train.py
+!/train_mobilenet.py
+!/train_mobilenet_finetune.py
+!/evaluate_cnn.py
+!/predict.py
+!/path.py
+!/results/
+
+# Dataset placeholder only (images are downloaded separately)
+!/data/
+/data/*
+!/data/flowers/
+/data/flowers/*
+!/data/flowers/README.txt
+
+# Safety nets, even inside allowed folders
+.DS_Store
+__pycache__/
+*.py[cod]
+*.keras
+*.h5
+*.npy
+*.tgz
+*.tar
+*.zip
+.venv/

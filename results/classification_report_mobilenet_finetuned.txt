@@ -1,0 +1,21 @@
+MobileNetV2 phase 2 (fine-tuned from block_14_expand, lr=1e-05), test set
+
+                         Phase 1  Fine-tuned
+Validation loss           0.3869      0.3902
+Validation accuracy       0.8611      0.8657
+Test loss                 0.4618      0.4391
+Test accuracy             0.8441      0.8611
+Test macro F1             0.8419      0.8589
+
+Classification report (fine-tuned, test set):
+              precision    recall  f1-score   support
+
+       daisy      0.911     0.800     0.852       115
+   dandelion      0.911     0.911     0.911       158
+        rose      0.836     0.829     0.833       117
+   sunflower      0.850     0.873     0.861       110
+       tulip      0.806     0.872     0.838       148
+
+    accuracy                          0.861       648
+   macro avg      0.863     0.857     0.859       648
+weighted avg      0.863     0.861     0.861       648

@@ -1,0 +1,8 @@
+# Versions used to develop and test this project (Python 3.14.0, macOS).
+# TensorFlow 2.22.0rc0 is a pre-release; see the README for notes.
+tensorflow==2.22.0rc0
+numpy==2.4.2
+scikit-learn==1.9.1
+Pillow==12.1.0
+matplotlib==3.10.8
+Flask==3.1.3
