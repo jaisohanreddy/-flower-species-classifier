@@ -5,19 +5,24 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import tensorflow as tf
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report
 
-SEED = 42
-IMG_SIZE = (128, 128)
-BATCH_SIZE = 32
+# Dataset discovery, the split and the image pipeline are shared by all
+# scripts. SEED, IMG_SIZE and DATA_DIR stay importable from this module.
+from flower_data import (
+    DATA_DIR,
+    IMG_SIZE,
+    SEED,
+    discover_images,
+    make_dataset,
+    split_dataset,
+)
+
 EPOCHS = 50
 # Augmented training is noisier and improves more slowly, so EarlyStopping
 # gets more epochs to see an improvement before it stops training.
 EARLY_STOPPING_PATIENCE = 8
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data" / "flowers"
-IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp"}
 
 # The improved model is saved separately so the original flower_model.keras
 # is never overwritten. Rename it only after you have verified it.
@@ -58,72 +63,19 @@ def main():
             "class folders inside data/flowers/."
         )
 
-    class_dirs = sorted(p for p in DATA_DIR.iterdir() if p.is_dir())
-    class_names = [p.name for p in class_dirs]
-    if len(class_names) < 2:
-        raise RuntimeError(
-            "Expected class folders directly inside data/flowers/. "
-            "For example: data/flowers/daisy, dandelion, rose, sunflower, tulip."
-        )
-
-    paths, labels = [], []
-    for label, folder in enumerate(class_dirs):
-        for path in folder.rglob("*"):
-            if path.suffix.lower() not in IMAGE_EXTENSIONS:
-                continue
-            try:
-                # Verify that the file is a readable image before adding it.
-                image = tf.keras.utils.load_img(path)
-                image.close()
-                paths.append(str(path))
-                labels.append(label)
-            except Exception as exc:
-                print(f"Skipping unreadable image: {path} ({exc})")
-
-    paths = np.asarray(paths)
-    labels = np.asarray(labels, dtype=np.int32)
-    if len(paths) == 0:
-        raise RuntimeError("No readable images found in the dataset folders.")
+    class_names, paths, labels = discover_images(DATA_DIR)
 
     print("\nClasses and image counts:")
     for i, name in enumerate(class_names):
         print(f"  {name}: {int(np.sum(labels == i))}")
 
     # 70% training, 15% validation, 15% testing.
-    train_p, remaining_p, train_y, remaining_y = train_test_split(
-        paths, labels, test_size=0.30, stratify=labels, random_state=SEED
-    )
-    val_p, test_p, val_y, test_y = train_test_split(
-        remaining_p, remaining_y, test_size=0.50,
-        stratify=remaining_y, random_state=SEED
-    )
+    (train_p, train_y), (val_p, val_y), (test_p, test_y) = split_dataset(paths, labels)
 
-    def load_image(path, label):
-        raw = tf.io.read_file(path)
-        image = tf.io.decode_image(raw, channels=3, expand_animations=False)
-        image.set_shape([None, None, 3])
-        image = tf.image.resize(image, IMG_SIZE)
-        return image, label
-
-    augmentation = build_augmentation()
-
-    def make_dataset(image_paths, image_labels, training=False):
-        ds = tf.data.Dataset.from_tensor_slices((image_paths, image_labels))
-        ds = ds.map(load_image, num_parallel_calls=tf.data.AUTOTUNE)
-        if training:
-            ds = ds.shuffle(len(image_paths), seed=SEED)
-        ds = ds.batch(BATCH_SIZE)
-        if training:
-            # Augmentation is applied only to the training data. It runs again
-            # every epoch, so the model sees a new variation of each image
-            # each time. Validation and test images are never changed.
-            ds = ds.map(
-                lambda images, y: (augmentation(images, training=True), y),
-                num_parallel_calls=tf.data.AUTOTUNE,
-            )
-        return ds.prefetch(tf.data.AUTOTUNE)
-
-    train_ds = make_dataset(train_p, train_y, training=True)
+    # Augmentation is applied only to the training data. It runs again every
+    # epoch, so the model sees a new variation of each image each time.
+    # Validation and test images are never changed.
+    train_ds = make_dataset(train_p, train_y, augmentation=build_augmentation())
     val_ds = make_dataset(val_p, val_y)
     test_ds = make_dataset(test_p, test_y)
 

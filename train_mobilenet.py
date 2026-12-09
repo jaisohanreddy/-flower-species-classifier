@@ -17,19 +17,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 import tensorflow as tf
 from sklearn.metrics import classification_report
-from sklearn.model_selection import train_test_split
 
-# Reuse the exact settings and augmentation from the V2 CNN so the only
-# difference between the experiments is the model. Importing train.py also
-# sets the same random seeds; it does not start training.
-from train import (
-    BATCH_SIZE,
-    DATA_DIR,
-    IMAGE_EXTENSIONS,
-    IMG_SIZE,
-    SEED,
-    build_augmentation,
-)
+# The split and image pipeline are shared with every other script, so the
+# training, validation and test images are the same as for the CNNs.
+# load_split and make_dataset are also re-exported from this module for
+# scripts that import them from here.
+from flower_data import DATA_DIR, IMG_SIZE, SEED, load_split, make_dataset
+
+# Reuse the exact augmentation from the V2 CNN so the only difference
+# between the experiments is the model. Importing train.py also sets the
+# same random seeds; it does not start training.
+from train import build_augmentation
 
 EPOCHS = 30
 EARLY_STOPPING_PATIENCE = 5
@@ -41,68 +39,6 @@ REPORT_OUT = BASE_DIR / "classification_report_mobilenet.txt"
 CLASSES_PATH = BASE_DIR / "classes.json"
 
 tf.keras.utils.set_random_seed(SEED)
-
-
-def load_split():
-    """Find images and make the same 70/15/15 split as train.py.
-
-    The file discovery order, seed and split calls are identical to
-    train.py, so the training, validation and test images are the same.
-    """
-    class_dirs = sorted(p for p in DATA_DIR.iterdir() if p.is_dir())
-    class_names = [p.name for p in class_dirs]
-    if len(class_names) < 2:
-        raise RuntimeError("Expected class folders directly inside data/flowers/.")
-
-    paths, labels = [], []
-    for label, folder in enumerate(class_dirs):
-        for path in folder.rglob("*"):
-            if path.suffix.lower() not in IMAGE_EXTENSIONS:
-                continue
-            try:
-                image = tf.keras.utils.load_img(path)
-                image.close()
-                paths.append(str(path))
-                labels.append(label)
-            except Exception as exc:
-                print(f"Skipping unreadable image: {path} ({exc})")
-
-    paths = np.asarray(paths)
-    labels = np.asarray(labels, dtype=np.int32)
-    if len(paths) == 0:
-        raise RuntimeError("No readable images found in the dataset folders.")
-
-    train_p, remaining_p, train_y, remaining_y = train_test_split(
-        paths, labels, test_size=0.30, stratify=labels, random_state=SEED
-    )
-    val_p, test_p, val_y, test_y = train_test_split(
-        remaining_p, remaining_y, test_size=0.50,
-        stratify=remaining_y, random_state=SEED
-    )
-    return class_names, (train_p, train_y), (val_p, val_y), (test_p, test_y)
-
-
-def make_dataset(image_paths, image_labels, augmentation=None):
-    """Build a tf.data pipeline. Only pass `augmentation` for training data."""
-
-    def load_image(path, label):
-        raw = tf.io.read_file(path)
-        image = tf.io.decode_image(raw, channels=3, expand_animations=False)
-        image.set_shape([None, None, 3])
-        image = tf.image.resize(image, IMG_SIZE)
-        return image, label
-
-    ds = tf.data.Dataset.from_tensor_slices((image_paths, image_labels))
-    ds = ds.map(load_image, num_parallel_calls=tf.data.AUTOTUNE)
-    if augmentation is not None:
-        ds = ds.shuffle(len(image_paths), seed=SEED)
-    ds = ds.batch(BATCH_SIZE)
-    if augmentation is not None:
-        ds = ds.map(
-            lambda images, y: (augmentation(images, training=True), y),
-            num_parallel_calls=tf.data.AUTOTUNE,
-        )
-    return ds.prefetch(tf.data.AUTOTUNE)
 
 
 def build_model(num_classes):

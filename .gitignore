@@ -8,6 +8,7 @@
 !/requirements.txt
 !/requirements-dev.txt
 !/classes.json
+!/flower_data.py
 !/train.py
 !/train_mobilenet.py
 !/train_mobilenet_finetune.py

@@ -85,8 +85,9 @@ the web.
 
 **Split.** Stratified 70/15/15 split with `sklearn.model_selection.train_test_split`
 and seed 42: 3,021 training, 648 validation and 648 test images. Every
-training script uses the same split procedure, so all models see the same test
-images. Early stopping and model selection use the validation set only.
+training script uses the same split function (`flower_data.load_split`), so
+all models see the same test images. Early stopping and model selection use
+the validation set only.
 
 ## Architecture and training
 
@@ -119,6 +120,7 @@ trains the augmented model and saves it as `flower_model_v2.keras`.
 
 ```text
 .
+├── flower_data.py               dataset discovery, split and image pipeline (shared)
 ├── train.py                     CNN with augmentation (writes flower_model_v2.keras)
 ├── train_mobilenet.py           MobileNetV2 transfer learning, frozen base
 ├── train_mobilenet_finetune.py  MobileNetV2 fine-tuning (needs the frozen model)
@@ -199,9 +201,12 @@ python -m pytest
 The tests generate their own images in memory and need no dataset or
 trained model. They cover image preprocessing (output shape and pixel range,
 EXIF rotation, decoding identical to the training pipeline, rejection of
-unreadable files), the ranking of class scores, and the web app's endpoints
-(using a tiny stand-in Keras model): successful predictions, missing or
-unreadable uploads, size limits, and missing or mismatched model files.
+unreadable files), the ranking of class scores, dataset discovery, the
+stratified split and the data pipeline, and the web app's endpoints (using a
+tiny stand-in Keras model): successful predictions, missing or unreadable
+uploads, size limits, and missing or mismatched model files. When the dataset
+is present, one more test checks that the split still reproduces the exact
+648-image test set recorded in `results/evaluation_cnn.json`.
 
 ## Limitations
 
