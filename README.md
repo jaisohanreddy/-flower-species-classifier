@@ -23,7 +23,7 @@ serves the models through a command-line tool and a local Flask web app.
 | MobileNetV2 fine-tuning (`train_mobilenet_finetune.py`) | Completed, evaluated |
 | Command-line prediction (`predict.py`) | Working |
 | Local web app (`path.py`, Flask) | Working |
-| Open-set rejection ("not a supported flower") | **Planned. Not implemented in this repository; the binary flower gate has not been trained.** |
+| Open-set rejection: flower gate + unknown-flower rejection (`predict.py --open-set`) | **Experimental.** Works end to end, but most unseen flower species are still given a supported name; see [Open-set rejection](#open-set-rejection-experimental) |
 
 Trained model files (`*.keras`) are not included; they are produced by the
 training scripts.
@@ -127,8 +127,14 @@ trains the augmented model and saves it as `flower_model_v2.keras`.
 ├── evaluate_cnn.py              evaluation-only script for the two CNN models
 ├── predict.py                   command-line prediction; shared preprocessing
 ├── path.py                      local Flask web app
+├── open_set.py                  open-set pipeline: gate + specialist + unknown-flower rejection
+├── open_set_eval.py             data roles and metrics for the two scripts below
+├── calibrate_open_set.py        fit and choose the rejection method (validation data only)
+├── evaluate_open_set.py         one-time test evaluation of the frozen open-set system
+├── gate_threshold.json          flower-gate decision threshold
 ├── classes.json                 class order used by all models
 ├── results/                     metrics, classification reports, training curves
+├── open_set_data/stage3/        open-set calibration config, validation and test reports
 ├── tests/                       unit tests (no dataset or trained model needed)
 ├── data/flowers/README.txt      where to put the dataset
 ├── requirements.txt
@@ -190,6 +196,76 @@ python path.py --model v2 --port 5001
 
 On macOS, port 5000 may be taken by the AirPlay Receiver; use `--port 5001`.
 The app accepts JPG, PNG and WEBP images up to 12 MB and runs locally only.
+The web app uses the closed-set classifier only.
+
+## Open-set rejection (experimental)
+
+`predict.py --open-set` gives one of three answers: **not a flower**,
+**unknown flower** (not one of the five species), or a **supported species**.
+
+1. **Flower gate** (`flower_gate.keras`): a binary flower / not-a-flower
+   classifier on a frozen MobileNetV2 base. Images scoring below the threshold
+   in `gate_threshold.json` (0.8841, chosen for 5% flower rejection on
+   validation) are reported as not a flower.
+2. **Species specialist**: the fine-tuned MobileNetV2
+   (`flower_mobilenet_finetuned.keras`).
+3. **Unknown-flower rejection** (`open_set.py`): the entropy of the
+   specialist's softmax output. Above 0.9291 the image is reported as an
+   unknown flower; otherwise the top species is returned.
+
+```bash
+python predict.py path/to/flower.jpg --open-set
+```
+
+**How the method and threshold were chosen.** Calibration
+(`calibrate_open_set.py`) used only the Kaggle training and validation images,
+plus 21 Oxford 102 species held out for validation. It compared five methods:
+
+- confidence-based: maximum softmax probability, margin and entropy;
+- embedding-based: Mahalanobis distance and k-nearest-neighbour distance on the
+  specialist's 1280-d features.
+
+Each method's threshold was set so that 5% of known validation flowers are
+rejected. Entropy rejected the most unknown flowers on validation (26%). The
+embedding methods were close to chance: AUROC 0.45 and 0.62.
+
+**Test results.** `evaluate_open_set.py` was run once, with everything frozen,
+on 647 Kaggle test images, 1,383 images of 20 further Oxford species (used for
+nothing else) and 2,109 non-flower images:
+
+| | Correct answer | Main error |
+|---|---|---|
+| Supported flowers | 78.5% correct species | 14.4% rejected (8.5% by the gate, 5.9% as unknown); 7.1% wrong species |
+| Unknown flowers | 17.1% "unknown flower" | **79.8% given a supported species** (mostly rose or tulip) |
+| Non-flowers | 99.8% "not a flower" | 0.24% given a species |
+
+Unknown-flower rejection alone: 17.7% of unknown flowers rejected, against
+7.4% of known flowers (AUROC 0.75). The specialist was trained on five classes
+only and confidently assigns most unseen species to one of them. Full results,
+per class and per species, are in `open_set_data/stage3/STAGE3_REPORT.md`.
+
+**What is included and what must be supplied.**
+
+- **Included:** the pipeline code (`open_set.py`), the gate threshold
+  (`gate_threshold.json`) and the calibration result
+  (`open_set_data/stage3/open_set_config.json`, which holds the selected
+  method and every method's threshold). The calibration and evaluation scripts
+  and their reports (`validation_report.json`, `test_report.json`) are in
+  the same folder.
+- **Supplied separately:** two model files, which go in the project folder.
+  - `flower_mobilenet_finetuned.keras` is produced by
+    `train_mobilenet_finetune.py`.
+  - `flower_gate.keras` was trained separately; its training script and
+    dataset manifests are not part of this repository.
+- **Not included:** the rejector parameters (class means, covariance and
+  nearest-neighbour bank, 30 MB). They are needed only for the embedding
+  methods, not for the selected entropy method.
+
+`calibrate_open_set.py` and `evaluate_open_set.py` show exactly how the
+reported numbers were produced. Re-running them needs more than this
+repository: the Oxford 102 and Caltech-256 images, plus the local
+data-preparation files that define the species-disjoint splits and the gate's
+input checks.
 
 ## Tests
 
@@ -208,6 +284,16 @@ uploads, size limits, and missing or mismatched model files. When the dataset
 is present, one more test checks that the split still reproduces the exact
 648-image test set recorded in `results/evaluation_cnn.json`.
 
+`tests/test_open_set.py` covers the open-set pipeline with stand-in models:
+- supported, unknown and non-flower decisions;
+- behaviour exactly at each threshold;
+- the confidence and distance scores;
+- loading, with clear errors for missing or mismatched files;
+- the `--open-set` command-line mode, including unreadable images.
+
+When the trained models and calibration files are present, one more test loads
+and runs the real system.
+
 ## Limitations
 
 - **Possible leakage across splits.** The 23 candidate near-duplicate pairs
@@ -218,9 +304,11 @@ is present, one more test checks that the split still reproduces the exact
   models were trained.
 - **Label conflicts.** Four byte-identical images appear in both the `rose`
   and `tulip` folders, all in the training split.
-- **Closed-set behaviour.** The model always returns one of the five classes,
-  even for photos of other flowers or of objects that are not flowers. The
-  displayed score is a softmax output, not a calibrated probability.
+- **Closed-set behaviour.** Without `--open-set`, the model always returns one
+  of the five classes, even for photos of other flowers or of objects that are
+  not flowers. With `--open-set`, non-flowers are mostly rejected, but about
+  80% of unseen flower species are still given a supported name. The displayed
+  score is a softmax output, not a calibrated probability.
 - **Small test set and single run.** There are 648 test images and one training
   run per model (seed 42). With no repeated runs or cross-validation,
   run-to-run variance is not measured.
@@ -233,11 +321,11 @@ is present, one more test checks that the split still reproduces the exact
 
 ## Planned work
 
-- **Open-set rejection.** A binary "flower / not a flower" gate in front of the
-  species classifier, plus detection of flower species outside the five
-  classes. Design and dataset preparation have been explored, but **the binary
-  gate has not been trained and no results exist**. It is not part of this
-  repository.
+- **Better unknown-flower rejection.** Retrain the specialist with an explicit
+  "other flower" class or outlier exposure, using the Oxford training species
+  that were held back for this purpose (disjoint from the validation and test
+  species). Evaluate it on a fresh held-out set, because the current Oxford
+  test species have now been used once.
 - A de-duplicated, group-aware split to remove the leakage described above.
 - Repeated runs with different seeds to report variance.
 

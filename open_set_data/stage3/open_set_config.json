@@ -1,0 +1,58 @@
+{
+  "selected_method": "entropy",
+  "thresholds": {
+    "msp": 0.44315405189991,
+    "margin": 0.7735314145684242,
+    "entropy": 0.9290598363928799,
+    "mahalanobis": 3184.00099261389,
+    "knn": 0.5210927634477772
+  },
+  "target_known_frr": 0.05,
+  "reject_if": "unknown score > threshold (after the gate accepts: gate score >= gate threshold)",
+  "knn_k": 10,
+  "class_names": [
+    "daisy",
+    "dandelion",
+    "rose",
+    "sunflower",
+    "tulip"
+  ],
+  "fitted_on": {
+    "known_train": 2982
+  },
+  "calibrated_on": {
+    "known_val": 646,
+    "unknown_val": 1628,
+    "unknown_val_species": [
+      "artichoke",
+      "bird of paradise",
+      "blanket flower",
+      "buttercup",
+      "californian poppy",
+      "cape flower",
+      "carnation",
+      "corn poppy",
+      "desert-rose",
+      "frangipani",
+      "globe thistle",
+      "globe-flower",
+      "lotus",
+      "love in the mist",
+      "magnolia",
+      "osteospermum",
+      "pincushion flower",
+      "purple coneflower",
+      "spear thistle",
+      "tree poppy",
+      "water lily"
+    ]
+  },
+  "inputs_sha256": {
+    "flower_mobilenet_finetuned.keras": "f195614387e8f1d4530fd350e7f488b07193979f898c920e35799fceffdefaf0",
+    "flower_gate.keras": "c63fb0456ff352bad226f6ba0bb302af33db14587d3637ca57e32c00567e3f4a",
+    "gate_threshold.json": "002f26896e0203f32868d7535530ceb7527f8594210416b8827c572b48b4ed8e",
+    "eligibility_v6.csv": "7948aa557b9e9a3b756a8186f55a8409bd7bea2065b8d38eae2d141363e763ba"
+  },
+  "rejector_sha256": "e27efd83faba65c6ba0261fd3a5d144c8d1a5909f1f6471123fab93d644d0599",
+  "created": "2026-12-10"
+}

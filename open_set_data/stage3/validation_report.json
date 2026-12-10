@@ -1,0 +1,1800 @@
+{
+  "target_known_frr": 0.05,
+  "methods": {
+    "msp": {
+      "threshold": 0.44315405189991,
+      "known_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "unknown_rejection": {
+        "k": 333,
+        "n": 1628,
+        "rate_ci95": [
+          20.45,
+          18.57,
+          22.48
+        ]
+      },
+      "auroc_unknown_vs_known": 0.7825,
+      "auprc_unknown_positive": 0.8842,
+      "auprc_unknown_positive_base_rate": 0.7159,
+      "per_known_class": {
+        "daisy": {
+          "n": 114,
+          "falsely_rejected": 7,
+          "false_rejection_ci95": [
+            6.14,
+            3.01,
+            12.13
+          ],
+          "accepted": 107,
+          "accepted_correct_species": 95,
+          "accepted_accuracy_ci95": [
+            88.79,
+            81.41,
+            93.47
+          ]
+        },
+        "dandelion": {
+          "n": 157,
+          "falsely_rejected": 5,
+          "false_rejection_ci95": [
+            3.18,
+            1.37,
+            7.24
+          ],
+          "accepted": 152,
+          "accepted_correct_species": 142,
+          "accepted_accuracy_ci95": [
+            93.42,
+            88.31,
+            96.39
+          ]
+        },
+        "rose": {
+          "n": 117,
+          "falsely_rejected": 6,
+          "false_rejection_ci95": [
+            5.13,
+            2.37,
+            10.74
+          ],
+          "accepted": 111,
+          "accepted_correct_species": 93,
+          "accepted_accuracy_ci95": [
+            83.78,
+            75.82,
+            89.49
+          ]
+        },
+        "sunflower": {
+          "n": 110,
+          "falsely_rejected": 7,
+          "false_rejection_ci95": [
+            6.36,
+            3.12,
+            12.56
+          ],
+          "accepted": 103,
+          "accepted_correct_species": 93,
+          "accepted_accuracy_ci95": [
+            90.29,
+            83.04,
+            94.64
+          ]
+        },
+        "tulip": {
+          "n": 148,
+          "falsely_rejected": 8,
+          "false_rejection_ci95": [
+            5.41,
+            2.76,
+            10.3
+          ],
+          "accepted": 140,
+          "accepted_correct_species": 119,
+          "accepted_accuracy_ci95": [
+            85.0,
+            78.16,
+            89.98
+          ]
+        }
+      },
+      "per_unknown_species": {
+        "artichoke": {
+          "n": 71,
+          "rejected": 27,
+          "rate_ci95": [
+            38.03,
+            27.63,
+            49.66
+          ]
+        },
+        "bird of paradise": {
+          "n": 83,
+          "rejected": 5,
+          "rate_ci95": [
+            6.02,
+            2.6,
+            13.34
+          ]
+        },
+        "blanket flower": {
+          "n": 49,
+          "rejected": 14,
+          "rate_ci95": [
+            28.57,
+            17.85,
+            42.41
+          ]
+        },
+        "buttercup": {
+          "n": 71,
+          "rejected": 31,
+          "rate_ci95": [
+            43.66,
+            32.75,
+            55.23
+          ]
+        },
+        "californian poppy": {
+          "n": 102,
+          "rejected": 45,
+          "rate_ci95": [
+            44.12,
+            34.87,
+            53.79
+          ]
+        },
+        "cape flower": {
+          "n": 108,
+          "rejected": 10,
+          "rate_ci95": [
+            9.26,
+            5.11,
+            16.21
+          ]
+        },
+        "carnation": {
+          "n": 51,
+          "rejected": 6,
+          "rate_ci95": [
+            11.76,
+            5.5,
+            23.38
+          ]
+        },
+        "corn poppy": {
+          "n": 41,
+          "rejected": 7,
+          "rate_ci95": [
+            17.07,
+            8.53,
+            31.26
+          ]
+        },
+        "desert-rose": {
+          "n": 63,
+          "rejected": 3,
+          "rate_ci95": [
+            4.76,
+            1.63,
+            13.09
+          ]
+        },
+        "frangipani": {
+          "n": 164,
+          "rejected": 7,
+          "rate_ci95": [
+            4.27,
+            2.08,
+            8.55
+          ]
+        },
+        "globe thistle": {
+          "n": 42,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            8.38
+          ]
+        },
+        "globe-flower": {
+          "n": 41,
+          "rejected": 6,
+          "rate_ci95": [
+            14.63,
+            6.88,
+            28.44
+          ]
+        },
+        "lotus": {
+          "n": 128,
+          "rejected": 16,
+          "rate_ci95": [
+            12.5,
+            7.84,
+            19.34
+          ]
+        },
+        "love in the mist": {
+          "n": 46,
+          "rejected": 15,
+          "rate_ci95": [
+            32.61,
+            20.87,
+            47.03
+          ]
+        },
+        "magnolia": {
+          "n": 63,
+          "rejected": 9,
+          "rate_ci95": [
+            14.29,
+            7.7,
+            24.97
+          ]
+        },
+        "osteospermum": {
+          "n": 61,
+          "rejected": 15,
+          "rate_ci95": [
+            24.59,
+            15.51,
+            36.68
+          ]
+        },
+        "pincushion flower": {
+          "n": 59,
+          "rejected": 12,
+          "rate_ci95": [
+            20.34,
+            12.04,
+            32.27
+          ]
+        },
+        "purple coneflower": {
+          "n": 85,
+          "rejected": 33,
+          "rate_ci95": [
+            38.82,
+            29.16,
+            49.45
+          ]
+        },
+        "spear thistle": {
+          "n": 44,
+          "rejected": 23,
+          "rate_ci95": [
+            52.27,
+            37.94,
+            66.25
+          ]
+        },
+        "tree poppy": {
+          "n": 62,
+          "rejected": 14,
+          "rate_ci95": [
+            22.58,
+            13.96,
+            34.41
+          ]
+        },
+        "water lily": {
+          "n": 194,
+          "rejected": 35,
+          "rate_ci95": [
+            18.04,
+            13.27,
+            24.06
+          ]
+        }
+      },
+      "known_accepted_species_accuracy": [
+        88.42,
+        85.64,
+        90.72
+      ]
+    },
+    "margin": {
+      "threshold": 0.7735314145684242,
+      "known_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "unknown_rejection": {
+        "k": 323,
+        "n": 1628,
+        "rate_ci95": [
+          19.84,
+          17.98,
+          21.85
+        ]
+      },
+      "auroc_unknown_vs_known": 0.7799,
+      "auprc_unknown_positive": 0.8753,
+      "auprc_unknown_positive_base_rate": 0.7159,
+      "per_known_class": {
+        "daisy": {
+          "n": 114,
+          "falsely_rejected": 6,
+          "false_rejection_ci95": [
+            5.26,
+            2.43,
+            11.01
+          ],
+          "accepted": 108,
+          "accepted_correct_species": 95,
+          "accepted_accuracy_ci95": [
+            87.96,
+            80.49,
+            92.83
+          ]
+        },
+        "dandelion": {
+          "n": 157,
+          "falsely_rejected": 6,
+          "false_rejection_ci95": [
+            3.82,
+            1.76,
+            8.09
+          ],
+          "accepted": 151,
+          "accepted_correct_species": 141,
+          "accepted_accuracy_ci95": [
+            93.38,
+            88.24,
+            96.36
+          ]
+        },
+        "rose": {
+          "n": 117,
+          "falsely_rejected": 7,
+          "false_rejection_ci95": [
+            5.98,
+            2.93,
+            11.84
+          ],
+          "accepted": 110,
+          "accepted_correct_species": 92,
+          "accepted_accuracy_ci95": [
+            83.64,
+            75.61,
+            89.39
+          ]
+        },
+        "sunflower": {
+          "n": 110,
+          "falsely_rejected": 3,
+          "false_rejection_ci95": [
+            2.73,
+            0.93,
+            7.71
+          ],
+          "accepted": 107,
+          "accepted_correct_species": 95,
+          "accepted_accuracy_ci95": [
+            88.79,
+            81.41,
+            93.47
+          ]
+        },
+        "tulip": {
+          "n": 148,
+          "falsely_rejected": 11,
+          "false_rejection_ci95": [
+            7.43,
+            4.2,
+            12.82
+          ],
+          "accepted": 137,
+          "accepted_correct_species": 118,
+          "accepted_accuracy_ci95": [
+            86.13,
+            79.35,
+            90.94
+          ]
+        }
+      },
+      "per_unknown_species": {
+        "artichoke": {
+          "n": 71,
+          "rejected": 17,
+          "rate_ci95": [
+            23.94,
+            15.52,
+            35.04
+          ]
+        },
+        "bird of paradise": {
+          "n": 83,
+          "rejected": 6,
+          "rate_ci95": [
+            7.23,
+            3.35,
+            14.89
+          ]
+        },
+        "blanket flower": {
+          "n": 49,
+          "rejected": 12,
+          "rate_ci95": [
+            24.49,
+            14.6,
+            38.09
+          ]
+        },
+        "buttercup": {
+          "n": 71,
+          "rejected": 23,
+          "rate_ci95": [
+            32.39,
+            22.66,
+            43.94
+          ]
+        },
+        "californian poppy": {
+          "n": 102,
+          "rejected": 39,
+          "rate_ci95": [
+            38.24,
+            29.39,
+            47.93
+          ]
+        },
+        "cape flower": {
+          "n": 108,
+          "rejected": 18,
+          "rate_ci95": [
+            16.67,
+            10.81,
+            24.81
+          ]
+        },
+        "carnation": {
+          "n": 51,
+          "rejected": 5,
+          "rate_ci95": [
+            9.8,
+            4.26,
+            20.98
+          ]
+        },
+        "corn poppy": {
+          "n": 41,
+          "rejected": 8,
+          "rate_ci95": [
+            19.51,
+            10.23,
+            34.01
+          ]
+        },
+        "desert-rose": {
+          "n": 63,
+          "rejected": 11,
+          "rate_ci95": [
+            17.46,
+            10.04,
+            28.62
+          ]
+        },
+        "frangipani": {
+          "n": 164,
+          "rejected": 9,
+          "rate_ci95": [
+            5.49,
+            2.91,
+            10.1
+          ]
+        },
+        "globe thistle": {
+          "n": 42,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            8.38
+          ]
+        },
+        "globe-flower": {
+          "n": 41,
+          "rejected": 12,
+          "rate_ci95": [
+            29.27,
+            17.61,
+            44.48
+          ]
+        },
+        "lotus": {
+          "n": 128,
+          "rejected": 21,
+          "rate_ci95": [
+            16.41,
+            10.99,
+            23.78
+          ]
+        },
+        "love in the mist": {
+          "n": 46,
+          "rejected": 16,
+          "rate_ci95": [
+            34.78,
+            22.68,
+            49.23
+          ]
+        },
+        "magnolia": {
+          "n": 63,
+          "rejected": 14,
+          "rate_ci95": [
+            22.22,
+            13.72,
+            33.91
+          ]
+        },
+        "osteospermum": {
+          "n": 61,
+          "rejected": 9,
+          "rate_ci95": [
+            14.75,
+            7.96,
+            25.72
+          ]
+        },
+        "pincushion flower": {
+          "n": 59,
+          "rejected": 11,
+          "rate_ci95": [
+            18.64,
+            10.74,
+            30.38
+          ]
+        },
+        "purple coneflower": {
+          "n": 85,
+          "rejected": 31,
+          "rate_ci95": [
+            36.47,
+            27.03,
+            47.08
+          ]
+        },
+        "spear thistle": {
+          "n": 44,
+          "rejected": 19,
+          "rate_ci95": [
+            43.18,
+            29.68,
+            57.78
+          ]
+        },
+        "tree poppy": {
+          "n": 62,
+          "rejected": 11,
+          "rate_ci95": [
+            17.74,
+            10.21,
+            29.04
+          ]
+        },
+        "water lily": {
+          "n": 194,
+          "rejected": 31,
+          "rate_ci95": [
+            15.98,
+            11.49,
+            21.79
+          ]
+        }
+      },
+      "known_accepted_species_accuracy": [
+        88.25,
+        85.46,
+        90.57
+      ]
+    },
+    "entropy": {
+      "threshold": 0.9290598363928799,
+      "known_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "unknown_rejection": {
+        "k": 425,
+        "n": 1628,
+        "rate_ci95": [
+          26.11,
+          24.03,
+          28.29
+        ]
+      },
+      "auroc_unknown_vs_known": 0.7846,
+      "auprc_unknown_positive": 0.8893,
+      "auprc_unknown_positive_base_rate": 0.7159,
+      "per_known_class": {
+        "daisy": {
+          "n": 114,
+          "falsely_rejected": 11,
+          "false_rejection_ci95": [
+            9.65,
+            5.47,
+            16.46
+          ],
+          "accepted": 103,
+          "accepted_correct_species": 93,
+          "accepted_accuracy_ci95": [
+            90.29,
+            83.04,
+            94.64
+          ]
+        },
+        "dandelion": {
+          "n": 157,
+          "falsely_rejected": 5,
+          "false_rejection_ci95": [
+            3.18,
+            1.37,
+            7.24
+          ],
+          "accepted": 152,
+          "accepted_correct_species": 141,
+          "accepted_accuracy_ci95": [
+            92.76,
+            87.51,
+            95.91
+          ]
+        },
+        "rose": {
+          "n": 117,
+          "falsely_rejected": 4,
+          "false_rejection_ci95": [
+            3.42,
+            1.34,
+            8.46
+          ],
+          "accepted": 113,
+          "accepted_correct_species": 94,
+          "accepted_accuracy_ci95": [
+            83.19,
+            75.23,
+            88.96
+          ]
+        },
+        "sunflower": {
+          "n": 110,
+          "falsely_rejected": 9,
+          "false_rejection_ci95": [
+            8.18,
+            4.36,
+            14.82
+          ],
+          "accepted": 101,
+          "accepted_correct_species": 93,
+          "accepted_accuracy_ci95": [
+            92.08,
+            85.14,
+            95.93
+          ]
+        },
+        "tulip": {
+          "n": 148,
+          "falsely_rejected": 4,
+          "false_rejection_ci95": [
+            2.7,
+            1.06,
+            6.74
+          ],
+          "accepted": 144,
+          "accepted_correct_species": 123,
+          "accepted_accuracy_ci95": [
+            85.42,
+            78.73,
+            90.26
+          ]
+        }
+      },
+      "per_unknown_species": {
+        "artichoke": {
+          "n": 71,
+          "rejected": 49,
+          "rate_ci95": [
+            69.01,
+            57.52,
+            78.56
+          ]
+        },
+        "bird of paradise": {
+          "n": 83,
+          "rejected": 7,
+          "rate_ci95": [
+            8.43,
+            4.15,
+            16.4
+          ]
+        },
+        "blanket flower": {
+          "n": 49,
+          "rejected": 22,
+          "rate_ci95": [
+            44.9,
+            31.85,
+            58.69
+          ]
+        },
+        "buttercup": {
+          "n": 71,
+          "rejected": 41,
+          "rate_ci95": [
+            57.75,
+            46.15,
+            68.55
+          ]
+        },
+        "californian poppy": {
+          "n": 102,
+          "rejected": 69,
+          "rate_ci95": [
+            67.65,
+            58.07,
+            75.94
+          ]
+        },
+        "cape flower": {
+          "n": 108,
+          "rejected": 4,
+          "rate_ci95": [
+            3.7,
+            1.45,
+            9.14
+          ]
+        },
+        "carnation": {
+          "n": 51,
+          "rejected": 7,
+          "rate_ci95": [
+            13.73,
+            6.81,
+            25.72
+          ]
+        },
+        "corn poppy": {
+          "n": 41,
+          "rejected": 8,
+          "rate_ci95": [
+            19.51,
+            10.23,
+            34.01
+          ]
+        },
+        "desert-rose": {
+          "n": 63,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            5.75
+          ]
+        },
+        "frangipani": {
+          "n": 164,
+          "rejected": 4,
+          "rate_ci95": [
+            2.44,
+            0.95,
+            6.1
+          ]
+        },
+        "globe thistle": {
+          "n": 42,
+          "rejected": 1,
+          "rate_ci95": [
+            2.38,
+            0.42,
+            12.32
+          ]
+        },
+        "globe-flower": {
+          "n": 41,
+          "rejected": 8,
+          "rate_ci95": [
+            19.51,
+            10.23,
+            34.01
+          ]
+        },
+        "lotus": {
+          "n": 128,
+          "rejected": 7,
+          "rate_ci95": [
+            5.47,
+            2.67,
+            10.86
+          ]
+        },
+        "love in the mist": {
+          "n": 46,
+          "rejected": 16,
+          "rate_ci95": [
+            34.78,
+            22.68,
+            49.23
+          ]
+        },
+        "magnolia": {
+          "n": 63,
+          "rejected": 2,
+          "rate_ci95": [
+            3.17,
+            0.87,
+            10.86
+          ]
+        },
+        "osteospermum": {
+          "n": 61,
+          "rejected": 22,
+          "rate_ci95": [
+            36.07,
+            25.17,
+            48.61
+          ]
+        },
+        "pincushion flower": {
+          "n": 59,
+          "rejected": 23,
+          "rate_ci95": [
+            38.98,
+            27.58,
+            51.73
+          ]
+        },
+        "purple coneflower": {
+          "n": 85,
+          "rejected": 42,
+          "rate_ci95": [
+            49.41,
+            39.04,
+            59.83
+          ]
+        },
+        "spear thistle": {
+          "n": 44,
+          "rejected": 29,
+          "rate_ci95": [
+            65.91,
+            51.14,
+            78.12
+          ]
+        },
+        "tree poppy": {
+          "n": 62,
+          "rejected": 20,
+          "rate_ci95": [
+            32.26,
+            21.95,
+            44.63
+          ]
+        },
+        "water lily": {
+          "n": 194,
+          "rejected": 44,
+          "rate_ci95": [
+            22.68,
+            17.35,
+            29.07
+          ]
+        }
+      },
+      "known_accepted_species_accuracy": [
+        88.74,
+        86.0,
+        91.01
+      ]
+    },
+    "mahalanobis": {
+      "threshold": 3184.00099261389,
+      "known_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "unknown_rejection": {
+        "k": 26,
+        "n": 1628,
+        "rate_ci95": [
+          1.6,
+          1.09,
+          2.33
+        ]
+      },
+      "auroc_unknown_vs_known": 0.4485,
+      "auprc_unknown_positive": 0.6558,
+      "auprc_unknown_positive_base_rate": 0.7159,
+      "per_known_class": {
+        "daisy": {
+          "n": 114,
+          "falsely_rejected": 3,
+          "false_rejection_ci95": [
+            2.63,
+            0.9,
+            7.45
+          ],
+          "accepted": 111,
+          "accepted_correct_species": 98,
+          "accepted_accuracy_ci95": [
+            88.29,
+            80.99,
+            93.03
+          ]
+        },
+        "dandelion": {
+          "n": 157,
+          "falsely_rejected": 6,
+          "false_rejection_ci95": [
+            3.82,
+            1.76,
+            8.09
+          ],
+          "accepted": 151,
+          "accepted_correct_species": 139,
+          "accepted_accuracy_ci95": [
+            92.05,
+            86.62,
+            95.4
+          ]
+        },
+        "rose": {
+          "n": 117,
+          "falsely_rejected": 12,
+          "false_rejection_ci95": [
+            10.26,
+            5.96,
+            17.07
+          ],
+          "accepted": 105,
+          "accepted_correct_species": 87,
+          "accepted_accuracy_ci95": [
+            82.86,
+            74.52,
+            88.87
+          ]
+        },
+        "sunflower": {
+          "n": 110,
+          "falsely_rejected": 2,
+          "false_rejection_ci95": [
+            1.82,
+            0.5,
+            6.39
+          ],
+          "accepted": 108,
+          "accepted_correct_species": 96,
+          "accepted_accuracy_ci95": [
+            88.89,
+            81.58,
+            93.53
+          ]
+        },
+        "tulip": {
+          "n": 148,
+          "falsely_rejected": 10,
+          "false_rejection_ci95": [
+            6.76,
+            3.71,
+            11.99
+          ],
+          "accepted": 138,
+          "accepted_correct_species": 119,
+          "accepted_accuracy_ci95": [
+            86.23,
+            79.5,
+            91.01
+          ]
+        }
+      },
+      "per_unknown_species": {
+        "artichoke": {
+          "n": 71,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            5.13
+          ]
+        },
+        "bird of paradise": {
+          "n": 83,
+          "rejected": 20,
+          "rate_ci95": [
+            24.1,
+            16.17,
+            34.31
+          ]
+        },
+        "blanket flower": {
+          "n": 49,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            7.27
+          ]
+        },
+        "buttercup": {
+          "n": 71,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            5.13
+          ]
+        },
+        "californian poppy": {
+          "n": 102,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            3.63
+          ]
+        },
+        "cape flower": {
+          "n": 108,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            3.43
+          ]
+        },
+        "carnation": {
+          "n": 51,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            7.0
+          ]
+        },
+        "corn poppy": {
+          "n": 41,
+          "rejected": 1,
+          "rate_ci95": [
+            2.44,
+            0.43,
+            12.6
+          ]
+        },
+        "desert-rose": {
+          "n": 63,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            5.75
+          ]
+        },
+        "frangipani": {
+          "n": 164,
+          "rejected": 1,
+          "rate_ci95": [
+            0.61,
+            0.11,
+            3.37
+          ]
+        },
+        "globe thistle": {
+          "n": 42,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            8.38
+          ]
+        },
+        "globe-flower": {
+          "n": 41,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            8.57
+          ]
+        },
+        "lotus": {
+          "n": 128,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            2.91
+          ]
+        },
+        "love in the mist": {
+          "n": 46,
+          "rejected": 1,
+          "rate_ci95": [
+            2.17,
+            0.38,
+            11.34
+          ]
+        },
+        "magnolia": {
+          "n": 63,
+          "rejected": 1,
+          "rate_ci95": [
+            1.59,
+            0.28,
+            8.46
+          ]
+        },
+        "osteospermum": {
+          "n": 61,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            5.92
+          ]
+        },
+        "pincushion flower": {
+          "n": 59,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            6.11
+          ]
+        },
+        "purple coneflower": {
+          "n": 85,
+          "rejected": 1,
+          "rate_ci95": [
+            1.18,
+            0.21,
+            6.37
+          ]
+        },
+        "spear thistle": {
+          "n": 44,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            8.03
+          ]
+        },
+        "tree poppy": {
+          "n": 62,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            5.83
+          ]
+        },
+        "water lily": {
+          "n": 194,
+          "rejected": 1,
+          "rate_ci95": [
+            0.52,
+            0.09,
+            2.86
+          ]
+        }
+      },
+      "known_accepted_species_accuracy": [
+        87.93,
+        85.11,
+        90.27
+      ]
+    },
+    "knn": {
+      "threshold": 0.5210927634477772,
+      "known_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "unknown_rejection": {
+        "k": 91,
+        "n": 1628,
+        "rate_ci95": [
+          5.59,
+          4.57,
+          6.81
+        ]
+      },
+      "auroc_unknown_vs_known": 0.623,
+      "auprc_unknown_positive": 0.7598,
+      "auprc_unknown_positive_base_rate": 0.7159,
+      "per_known_class": {
+        "daisy": {
+          "n": 114,
+          "falsely_rejected": 6,
+          "false_rejection_ci95": [
+            5.26,
+            2.43,
+            11.01
+          ],
+          "accepted": 108,
+          "accepted_correct_species": 96,
+          "accepted_accuracy_ci95": [
+            88.89,
+            81.58,
+            93.53
+          ]
+        },
+        "dandelion": {
+          "n": 157,
+          "falsely_rejected": 4,
+          "false_rejection_ci95": [
+            2.55,
+            1.0,
+            6.37
+          ],
+          "accepted": 153,
+          "accepted_correct_species": 142,
+          "accepted_accuracy_ci95": [
+            92.81,
+            87.59,
+            95.94
+          ]
+        },
+        "rose": {
+          "n": 117,
+          "falsely_rejected": 11,
+          "false_rejection_ci95": [
+            9.4,
+            5.33,
+            16.05
+          ],
+          "accepted": 106,
+          "accepted_correct_species": 89,
+          "accepted_accuracy_ci95": [
+            83.96,
+            75.81,
+            89.74
+          ]
+        },
+        "sunflower": {
+          "n": 110,
+          "falsely_rejected": 2,
+          "false_rejection_ci95": [
+            1.82,
+            0.5,
+            6.39
+          ],
+          "accepted": 108,
+          "accepted_correct_species": 95,
+          "accepted_accuracy_ci95": [
+            87.96,
+            80.49,
+            92.83
+          ]
+        },
+        "tulip": {
+          "n": 148,
+          "falsely_rejected": 10,
+          "false_rejection_ci95": [
+            6.76,
+            3.71,
+            11.99
+          ],
+          "accepted": 138,
+          "accepted_correct_species": 119,
+          "accepted_accuracy_ci95": [
+            86.23,
+            79.5,
+            91.01
+          ]
+        }
+      },
+      "per_unknown_species": {
+        "artichoke": {
+          "n": 71,
+          "rejected": 40,
+          "rate_ci95": [
+            56.34,
+            44.77,
+            67.25
+          ]
+        },
+        "bird of paradise": {
+          "n": 83,
+          "rejected": 19,
+          "rate_ci95": [
+            22.89,
+            15.17,
+            33.01
+          ]
+        },
+        "blanket flower": {
+          "n": 49,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            7.27
+          ]
+        },
+        "buttercup": {
+          "n": 71,
+          "rejected": 2,
+          "rate_ci95": [
+            2.82,
+            0.78,
+            9.7
+          ]
+        },
+        "californian poppy": {
+          "n": 102,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            3.63
+          ]
+        },
+        "cape flower": {
+          "n": 108,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            3.43
+          ]
+        },
+        "carnation": {
+          "n": 51,
+          "rejected": 1,
+          "rate_ci95": [
+            1.96,
+            0.35,
+            10.3
+          ]
+        },
+        "corn poppy": {
+          "n": 41,
+          "rejected": 4,
+          "rate_ci95": [
+            9.76,
+            3.86,
+            22.55
+          ]
+        },
+        "desert-rose": {
+          "n": 63,
+          "rejected": 1,
+          "rate_ci95": [
+            1.59,
+            0.28,
+            8.46
+          ]
+        },
+        "frangipani": {
+          "n": 164,
+          "rejected": 2,
+          "rate_ci95": [
+            1.22,
+            0.34,
+            4.34
+          ]
+        },
+        "globe thistle": {
+          "n": 42,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            8.38
+          ]
+        },
+        "globe-flower": {
+          "n": 41,
+          "rejected": 5,
+          "rate_ci95": [
+            12.2,
+            5.32,
+            25.54
+          ]
+        },
+        "lotus": {
+          "n": 128,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            2.91
+          ]
+        },
+        "love in the mist": {
+          "n": 46,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            7.71
+          ]
+        },
+        "magnolia": {
+          "n": 63,
+          "rejected": 1,
+          "rate_ci95": [
+            1.59,
+            0.28,
+            8.46
+          ]
+        },
+        "osteospermum": {
+          "n": 61,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            5.92
+          ]
+        },
+        "pincushion flower": {
+          "n": 59,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            6.11
+          ]
+        },
+        "purple coneflower": {
+          "n": 85,
+          "rejected": 1,
+          "rate_ci95": [
+            1.18,
+            0.21,
+            6.37
+          ]
+        },
+        "spear thistle": {
+          "n": 44,
+          "rejected": 14,
+          "rate_ci95": [
+            31.82,
+            20.0,
+            46.56
+          ]
+        },
+        "tree poppy": {
+          "n": 62,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            5.83
+          ]
+        },
+        "water lily": {
+          "n": 194,
+          "rejected": 1,
+          "rate_ci95": [
+            0.52,
+            0.09,
+            2.86
+          ]
+        }
+      },
+      "known_accepted_species_accuracy": [
+        88.25,
+        85.46,
+        90.57
+      ]
+    }
+  },
+  "selection": {
+    "rule": "highest validation unknown rejection at 5% known FRR; within 1.0 pp prefer the simpler method (order ['msp', 'margin', 'entropy', 'mahalanobis', 'knn'])",
+    "unknown_rejection_by_method_pct": {
+      "msp": 20.45,
+      "margin": 19.84,
+      "entropy": 26.11,
+      "mahalanobis": 1.6,
+      "knn": 5.59
+    },
+    "selected": "entropy",
+    "best_confidence_method": "entropy",
+    "best_embedding_method": "knn"
+  },
+  "specialist_val_accuracy_all_known": [
+    86.53,
+    83.68,
+    88.95
+  ],
+  "end_to_end_validation": {
+    "entropy": {
+      "confusion_matrix_rows_truth_cols_prediction": {
+        "daisy": {
+          "daisy": 92,
+          "dandelion": 2,
+          "rose": 2,
+          "sunflower": 3,
+          "tulip": 2,
+          "unknown_flower": 8,
+          "non_flower": 5
+        },
+        "dandelion": {
+          "daisy": 1,
+          "dandelion": 133,
+          "rose": 0,
+          "sunflower": 7,
+          "tulip": 1,
+          "unknown_flower": 2,
+          "non_flower": 13
+        },
+        "rose": {
+          "daisy": 1,
+          "dandelion": 0,
+          "rose": 81,
+          "sunflower": 2,
+          "tulip": 13,
+          "unknown_flower": 3,
+          "non_flower": 17
+        },
+        "sunflower": {
+          "daisy": 1,
+          "dandelion": 4,
+          "rose": 1,
+          "sunflower": 90,
+          "tulip": 1,
+          "unknown_flower": 9,
+          "non_flower": 4
+        },
+        "tulip": {
+          "daisy": 0,
+          "dandelion": 1,
+          "rose": 12,
+          "sunflower": 3,
+          "tulip": 112,
+          "unknown_flower": 1,
+          "non_flower": 19
+        },
+        "unknown_flower": {
+          "daisy": 113,
+          "dandelion": 140,
+          "rose": 311,
+          "sunflower": 54,
+          "tulip": 545,
+          "unknown_flower": 409,
+          "non_flower": 56
+        },
+        "non_flower": {
+          "daisy": 3,
+          "dandelion": 17,
+          "rose": 1,
+          "sunflower": 1,
+          "tulip": 2,
+          "unknown_flower": 3,
+          "non_flower": 2130
+        }
+      },
+      "supported_flowers": {
+        "n": 646,
+        "correct_species": [
+          78.64,
+          75.31,
+          81.62
+        ],
+        "wrong_species": [
+          8.82,
+          6.87,
+          11.26
+        ],
+        "rejected_total": [
+          12.54,
+          10.2,
+          15.32
+        ],
+        "rejected_by_gate": [
+          8.98,
+          7.01,
+          11.43
+        ],
+        "rejected_as_unknown": [
+          3.56,
+          2.38,
+          5.29
+        ]
+      },
+      "unknown_flowers": {
+        "n": 1628,
+        "labelled_unknown": [
+          25.12,
+          23.08,
+          27.29
+        ],
+        "labelled_non_flower": [
+          3.44,
+          2.66,
+          4.44
+        ],
+        "given_a_supported_species": [
+          71.44,
+          69.19,
+          73.58
+        ]
+      },
+      "non_flowers": {
+        "n": 2157,
+        "labelled_non_flower": [
+          98.75,
+          98.18,
+          99.14
+        ],
+        "labelled_unknown_flower": [
+          0.14,
+          0.05,
+          0.41
+        ],
+        "given_a_supported_species": [
+          1.11,
+          0.75,
+          1.65
+        ]
+      },
+      "note": "Rates in percent: [estimate, lower 95%, upper 95%] (Wilson)."
+    },
+    "knn": {
+      "confusion_matrix_rows_truth_cols_prediction": {
+        "daisy": {
+          "daisy": 95,
+          "dandelion": 2,
+          "rose": 2,
+          "sunflower": 6,
+          "tulip": 2,
+          "unknown_flower": 2,
+          "non_flower": 5
+        },
+        "dandelion": {
+          "daisy": 1,
+          "dandelion": 133,
+          "rose": 1,
+          "sunflower": 6,
+          "tulip": 1,
+          "unknown_flower": 2,
+          "non_flower": 13
+        },
+        "rose": {
+          "daisy": 0,
+          "dandelion": 0,
+          "rose": 81,
+          "sunflower": 2,
+          "tulip": 13,
+          "unknown_flower": 4,
+          "non_flower": 17
+        },
+        "sunflower": {
+          "daisy": 1,
+          "dandelion": 7,
+          "rose": 1,
+          "sunflower": 94,
+          "tulip": 3,
+          "unknown_flower": 0,
+          "non_flower": 4
+        },
+        "tulip": {
+          "daisy": 0,
+          "dandelion": 1,
+          "rose": 11,
+          "sunflower": 3,
+          "tulip": 112,
+          "unknown_flower": 2,
+          "non_flower": 19
+        },
+        "unknown_flower": {
+          "daisy": 177,
+          "dandelion": 216,
+          "rose": 413,
+          "sunflower": 101,
+          "tulip": 608,
+          "unknown_flower": 57,
+          "non_flower": 56
+        },
+        "non_flower": {
+          "daisy": 0,
+          "dandelion": 14,
+          "rose": 1,
+          "sunflower": 0,
+          "tulip": 1,
+          "unknown_flower": 11,
+          "non_flower": 2130
+        }
+      },
+      "supported_flowers": {
+        "n": 646,
+        "correct_species": [
+          79.72,
+          76.45,
+          82.64
+        ],
+        "wrong_species": [
+          9.75,
+          7.7,
+          12.28
+        ],
+        "rejected_total": [
+          10.53,
+          8.39,
+          13.13
+        ],
+        "rejected_by_gate": [
+          8.98,
+          7.01,
+          11.43
+        ],
+        "rejected_as_unknown": [
+          1.55,
+          0.84,
+          2.83
+        ]
+      },
+      "unknown_flowers": {
+        "n": 1628,
+        "labelled_unknown": [
+          3.5,
+          2.71,
+          4.51
+        ],
+        "labelled_non_flower": [
+          3.44,
+          2.66,
+          4.44
+        ],
+        "given_a_supported_species": [
+          93.06,
+          91.72,
+          94.19
+        ]
+      },
+      "non_flowers": {
+        "n": 2157,
+        "labelled_non_flower": [
+          98.75,
+          98.18,
+          99.14
+        ],
+        "labelled_unknown_flower": [
+          0.51,
+          0.28,
+          0.91
+        ],
+        "given_a_supported_species": [
+          0.74,
+          0.46,
+          1.2
+        ]
+      },
+      "note": "Rates in percent: [estimate, lower 95%, upper 95%] (Wilson)."
+    }
+  },
+  "note": "Validation figures are optimistic: thresholds and the method were chosen on these images, and the specialist used known_val for early stopping."
+}

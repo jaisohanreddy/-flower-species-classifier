@@ -18,6 +18,22 @@
 !/results/
 !/tests/
 
+# Stage 3: open-set rejection (code, thresholds and calibration results only;
+# models, datasets and the rejector parameters are not included)
+!/open_set.py
+!/open_set_eval.py
+!/calibrate_open_set.py
+!/evaluate_open_set.py
+!/gate_threshold.json
+!/open_set_data/
+/open_set_data/*
+!/open_set_data/stage3/
+/open_set_data/stage3/*
+!/open_set_data/stage3/STAGE3_REPORT.md
+!/open_set_data/stage3/open_set_config.json
+!/open_set_data/stage3/validation_report.json
+!/open_set_data/stage3/test_report.json
+
 # Local development log (kept out of the repository)
 /DEVELOPMENT_LOG.md
 
@@ -35,6 +51,7 @@ __pycache__/
 *.keras
 *.h5
 *.npy
+*.npz
 *.tgz
 *.tar
 *.zip

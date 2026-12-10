@@ -99,6 +99,37 @@ def rank_scores(model, class_names, batch):
     )
 
 
+def open_set_lines(result):
+    """Text lines for a three-way open-set result (see open_set.decide)."""
+    gate_line = (f"Flower gate score: {result['gate_score']:.4f} "
+                 f"(threshold {result['gate_threshold']:.4f})")
+    if result["decision"] == "non_flower":
+        lines = ["Decision: not a flower", gate_line]
+    else:
+        lines = ["Decision: " + ("unknown flower (not one of the five supported species)"
+                                 if result["decision"] == "unknown_flower"
+                                 else f"supported flower: {result['species']}"),
+                 gate_line,
+                 (f"Unknown-flower score: {result['unknown_score']:.4f} "
+                  f"(rejected above {result['unknown_threshold']:.4f})")]
+    lines.append("\nSpecialist class scores:")
+    lines += [f"{name:15s} {score:.2%}" for name, score in result["class_scores"]]
+    return lines
+
+
+def run_open_set(batch):
+    """Gate -> specialist -> unknown-flower rejection. Exits on load errors."""
+    import open_set
+    try:
+        system = open_set.load_system()
+    except open_set.OpenSetLoadError as error:
+        sys.exit(f"Error: {error}")
+    result = system.classify(batch)[0]
+    print(f"Open-set mode: flower gate + {open_set.SPECIALIST_MODEL.name} "
+          f"+ {system.method} rejection")
+    print("\n".join(open_set_lines(result)))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Classify a flower image.")
     parser.add_argument("image", help="Path to a JPG, JPEG, or PNG image")
@@ -106,6 +137,11 @@ def main():
         "--model", default=DEFAULT_MODEL,
         help=f"One of {', '.join(MODELS)} or a .keras file in the project "
              f"folder (default: {DEFAULT_MODEL} = {MODELS[DEFAULT_MODEL]})",
+    )
+    parser.add_argument(
+        "--open-set", action="store_true",
+        help="three-way decision: not a flower / unknown flower / supported "
+             "species (flower gate + fine-tuned MobileNetV2; --model is ignored)",
     )
     args = parser.parse_args()
 
@@ -118,6 +154,10 @@ def main():
     except (UnidentifiedImageError, OSError, SyntaxError, ValueError,
             tf.errors.InvalidArgumentError):
         sys.exit(f"Error: {image_path.name} is not a readable image file.")
+
+    if args.open_set:
+        run_open_set(batch)
+        return
 
     model_path = resolve_model_path(args.model)
     try:
