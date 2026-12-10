@@ -178,7 +178,19 @@ def test_scripts_reexport_the_shared_functions():
 
 # ------------------------------------------- regression on the real dataset
 
-@pytest.mark.skipif(not flower_data.DATA_DIR.is_dir(), reason="dataset not downloaded")
+def real_dataset_present():
+    """True only if every class folder listed in classes.json exists and holds
+    at least one image. A fresh clone has data/flowers/ with just README.txt."""
+    names = json.loads((PROJECT / "classes.json").read_text())
+    folders = [flower_data.DATA_DIR / name for name in names]
+    return all(
+        folder.is_dir() and any(p.suffix.lower() in flower_data.IMAGE_EXTENSIONS
+                                for p in folder.rglob("*"))
+        for folder in folders
+    )
+
+
+@pytest.mark.skipif(not real_dataset_present(), reason="dataset not downloaded")
 def test_real_test_split_matches_recorded_fingerprint():
     record = json.loads((PROJECT / "results" / "evaluation_cnn.json").read_text())["test_set"]
     names, (tr_p, _), (va_p, _), (te_p, te_y) = load_split()
