@@ -1,0 +1,148 @@
+{
+  "protocol": "STAGE4_PROTOCOL.md section 4 / stage4_protocol_r2.json",
+  "variant": "control5",
+  "score": "entropy of softmax (nats)",
+  "target_known_frr": 0.05,
+  "threshold_rule": "open_set.threshold_for_frr(entropy on known_val, 0.05); reject as unknown if entropy > threshold",
+  "data": {
+    "role": "known_val",
+    "n": 646,
+    "image_ids_sha256": "48de6fbaf17716257d6c18f78be875e116cc7c5a0b43419e740f5555db624112"
+  },
+  "seed_aggregation": "none (the protocol defines none); one threshold per seed",
+  "seeds": {
+    "42": {
+      "model": "open_set_data/stage4/runs_r2/control5/seed_42/control5.keras",
+      "model_sha256": "8ed2fc11da23dee692023ed18d3bbea23633278b1f0b2f851f33558510d867f1",
+      "threshold": 0.884910395188032,
+      "known_val_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "known_val_acceptance_rate_pct": 94.89,
+      "accepted_species_accuracy_ci95": [
+        88.91,
+        86.17,
+        91.15
+      ],
+      "per_class_false_rejected": {
+        "daisy": [
+          11,
+          114
+        ],
+        "dandelion": [
+          6,
+          157
+        ],
+        "rose": [
+          7,
+          117
+        ],
+        "sunflower": [
+          6,
+          110
+        ],
+        "tulip": [
+          3,
+          148
+        ]
+      }
+    },
+    "43": {
+      "model": "open_set_data/stage4/runs_r2/control5/seed_43/control5.keras",
+      "model_sha256": "c6e25a7bc6b0bb3493cbfe19653fdc3adf68897f8c834e670b096e7ab96d4f9a",
+      "threshold": 0.9880378494751529,
+      "known_val_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "known_val_acceptance_rate_pct": 94.89,
+      "accepted_species_accuracy_ci95": [
+        89.72,
+        87.07,
+        91.88
+      ],
+      "per_class_false_rejected": {
+        "daisy": [
+          4,
+          114
+        ],
+        "dandelion": [
+          8,
+          157
+        ],
+        "rose": [
+          5,
+          117
+        ],
+        "sunflower": [
+          11,
+          110
+        ],
+        "tulip": [
+          5,
+          148
+        ]
+      }
+    },
+    "44": {
+      "model": "open_set_data/stage4/runs_r2/control5/seed_44/control5.keras",
+      "model_sha256": "f937895f0d8a1af1711d07397cf8ff24d0a3f0a05af0fca4bd88894b5c7aa685",
+      "threshold": 0.8073960612211585,
+      "known_val_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "known_val_acceptance_rate_pct": 94.89,
+      "accepted_species_accuracy_ci95": [
+        89.89,
+        87.25,
+        92.03
+      ],
+      "per_class_false_rejected": {
+        "daisy": [
+          5,
+          114
+        ],
+        "dandelion": [
+          7,
+          157
+        ],
+        "rose": [
+          5,
+          117
+        ],
+        "sunflower": [
+          9,
+          110
+        ],
+        "tulip": [
+          7,
+          148
+        ]
+      }
+    }
+  },
+  "inputs_sha256": {
+    "stage4_manifest_r2.csv": "8d4e4e9f08f576bea336682b33aa1974ee8363e8a1e63df7b641e89efa193c69",
+    "open_set.py": "fe401bfe2ad1189e6d5e73fcaf4d0b093a7bc1a4b39c553e3c34716349420751",
+    "train_stage4.py": "5052284b02c5ee6e49d440b6204cd900bab3e865b707e6bfd091729b7686e9cc",
+    "calibrate_control5_r2.py": "0b0a35da6e1383a7cd440128f3013b1d104e94860349776245996be726a96f58"
+  },
+  "created": "2026-12-11T00:50:00"
+}

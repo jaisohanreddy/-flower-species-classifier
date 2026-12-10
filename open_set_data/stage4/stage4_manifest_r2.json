@@ -1,0 +1,182 @@
+{
+  "stage": 4,
+  "revision": "r2",
+  "derived_from": {
+    "stage4_manifest.csv": "8b18cb6d5229aaca5ac460282017e15f5e1c4800a15c6d8c1f473d3f363c3e03",
+    "stage4_manifest.json": "64d87c86ac38f02c24c5a82afdbd0c7f9189e5a325f181d704c436c9630129c9"
+  },
+  "class_names": [
+    "daisy",
+    "dandelion",
+    "rose",
+    "sunflower",
+    "tulip",
+    "other"
+  ],
+  "diagnostic_split_seed": 20261212,
+  "changes_from_r1": {
+    "excluded_unverified_label": {
+      "species": "bolero deep blue",
+      "images": 40,
+      "previous_role": "other_val",
+      "evidence": "Oxford 102 files hold numeric labels only (imagelabels.mat class 45); the name comes from an external mapping and is flagged unverified_name in eligibility v6; no dataset file confirms it."
+    },
+    "source_diagnostic_split": {
+      "seed": 20261212,
+      "internal_near_duplicate_pairs": [
+        "P00070",
+        "P00104",
+        "P00225",
+        "P01114",
+        "P38071"
+      ],
+      "per_species": {
+        "common dandelion": {
+          "diagnostic_permanent": 46,
+          "variant_b_pool": 46
+        },
+        "oxeye daisy": {
+          "diagnostic_permanent": 25,
+          "variant_b_pool": 24
+        },
+        "rose": {
+          "diagnostic_permanent": 85,
+          "variant_b_pool": 86
+        },
+        "sunflower": {
+          "diagnostic_permanent": 30,
+          "variant_b_pool": 31
+        }
+      }
+    }
+  },
+  "species": {
+    "other_train": [
+      "alpine sea holly",
+      "anthurium",
+      "azalea",
+      "ball moss",
+      "balloon flower",
+      "bougainvillea",
+      "columbine",
+      "cyclamen",
+      "daffodil",
+      "fire lily",
+      "garden phlox",
+      "geranium",
+      "grape hyacinth",
+      "hippeastrum",
+      "mallow",
+      "mexican petunia",
+      "morning glory",
+      "passion flower",
+      "pink primrose",
+      "silverbush",
+      "stemless gentian",
+      "sweet pea",
+      "thorn apple",
+      "tiger lily",
+      "tree mallow",
+      "trumpet creeper",
+      "wallflower",
+      "wild pansy"
+    ],
+    "other_val": [
+      "bee balm",
+      "bromelia",
+      "fritillary",
+      "great masterwort",
+      "hibiscus",
+      "king protea",
+      "peruvian lily",
+      "petunia",
+      "yellow iris"
+    ],
+    "other_test": [
+      "bearded iris",
+      "canterbury bells",
+      "clematis",
+      "giant white arum lily",
+      "pelargonium",
+      "poinsettia",
+      "primula",
+      "snapdragon",
+      "toad lily",
+      "watercress"
+    ],
+    "hard_negative_reserved": [
+      "bishop of llandaff",
+      "english marigold",
+      "gazania",
+      "japanese anemone",
+      "marigold",
+      "orange dahlia",
+      "pink-yellow dahlia",
+      "spring crocus",
+      "windflower"
+    ]
+  },
+  "small_species_flag_below": 50,
+  "small_species": {
+    "other_val": {
+      "bromelia": 20,
+      "king protea": 48,
+      "yellow iris": 49
+    },
+    "other_test": {
+      "canterbury bells": 40,
+      "poinsettia": 23,
+      "toad lily": 41
+    }
+  },
+  "role_counts": {
+    "diagnostic_permanent": 186,
+    "excluded_near_duplicate_rule": 1,
+    "excluded_unverified_label": 40,
+    "hard_negative_reserved": 645,
+    "known_test": 647,
+    "known_train": 2982,
+    "known_val": 646,
+    "other_cap_excess": 626,
+    "other_test": 665,
+    "other_train": 1947,
+    "other_val": 611,
+    "unknown_test": 1383,
+    "unknown_val": 1628,
+    "variant_b_pool": 187
+  },
+  "inherited_unverified_name_flags": {
+    "unknown_test|cautleya spicata": 50,
+    "unknown_val|cape flower": 108
+  },
+  "evaluation_boundaries": {
+    "other_test": "fresh species; specialist-only evaluation (the Stage 3 gate was trained on these species as flowers)",
+    "unknown_test": "previously used once in Stage 3; not an untouched independent test",
+    "diagnostic_permanent": "untouched; evaluation only (source-bias check)",
+    "variant_b_pool": "unused unless variant A fails the predeclared source-bias check"
+  },
+  "checks": {
+    "r1_rows_unchanged_except_two_changes": true,
+    "unverified_species_fully_excluded": true,
+    "no_stage4_defined_role_flagged_unverified_name": true,
+    "all_373_diagnostic_images_assigned": true,
+    "near_duplicate_groups_kept_together": true,
+    "five_internal_near_duplicate_pairs": true,
+    "species_halves_differ_by_at_most_largest_group": true,
+    "no_species_overlap_between_roles": true,
+    "no_near_duplicate_pair_across_used_roles": true,
+    "no_sha256_in_two_used_roles": true,
+    "image_paths_unique": true,
+    "all_used_sha256_match": true
+  },
+  "inputs_sha256": {
+    "stage4_manifest.csv": "8b18cb6d5229aaca5ac460282017e15f5e1c4800a15c6d8c1f473d3f363c3e03",
+    "eligibility_v6.csv": "7948aa557b9e9a3b756a8186f55a8409bd7bea2065b8d38eae2d141363e763ba",
+    "duplicate_pairs.csv": "c96b54fb1158959c4209b67d3192f42f43d5e7d8e9e66144a0d2ace3a168d3cf",
+    "build_stage4_manifest_r2.py": "4c3646e5b953959549b5a38699a31d86344d843a1123fce0b93e43b9ae815c6f"
+  },
+  "outputs_sha256": {
+    "stage4_manifest_r2.csv": "8d4e4e9f08f576bea336682b33aa1974ee8363e8a1e63df7b641e89efa193c69",
+    "diagnostic_split_r2.csv": "f05d8dd92cf4d9a95768d79851d21a1984ec24898163f17e78b63b1733229a25"
+  }
+}

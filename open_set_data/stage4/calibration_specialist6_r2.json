@@ -1,0 +1,315 @@
+{
+  "protocol": "STAGE4_PROTOCOL.md section 4 / stage4_protocol_r2.json",
+  "variant": "specialist6",
+  "score": "P(other)",
+  "target_known_frr": 0.05,
+  "threshold_rule": "np.quantile(P(other) on known_val, 1 - target, linear); reject as unknown if P(other) > threshold (open_set.threshold_for_frr / is_unknown); accepted images get the top known class",
+  "data": {
+    "role": "known_val",
+    "n": 646,
+    "per_class": {
+      "daisy": 114,
+      "dandelion": 157,
+      "rose": 117,
+      "sunflower": 110,
+      "tulip": 148
+    },
+    "image_ids_sha256": "48de6fbaf17716257d6c18f78be875e116cc7c5a0b43419e740f5555db624112"
+  },
+  "seed_aggregation": "none (the protocol defines none); one threshold per seed",
+  "seeds": {
+    "42": {
+      "model": "open_set_data/stage4/runs_r2/specialist6/seed_42/specialist6.keras",
+      "model_sha256": "99c3ca6d2ffc2735657de0e80aabdbeef42e300d4c597b6bf48f848c5a92de75",
+      "threshold": 0.08527981862425804,
+      "known_val_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "known_val_acceptance_rate_pct": 94.89,
+      "accepted_species_accuracy_ci95": [
+        89.23,
+        86.53,
+        91.45
+      ],
+      "per_class": {
+        "daisy": {
+          "n": 114,
+          "false_rejected": 5,
+          "false_rejection_ci95": [
+            4.39,
+            1.89,
+            9.86
+          ],
+          "accepted_correct_species": 100,
+          "accepted": 109
+        },
+        "dandelion": {
+          "n": 157,
+          "false_rejected": 0,
+          "false_rejection_ci95": [
+            0.0,
+            0.0,
+            2.39
+          ],
+          "accepted_correct_species": 137,
+          "accepted": 157
+        },
+        "rose": {
+          "n": 117,
+          "false_rejected": 13,
+          "false_rejection_ci95": [
+            11.11,
+            6.61,
+            18.09
+          ],
+          "accepted_correct_species": 87,
+          "accepted": 104
+        },
+        "sunflower": {
+          "n": 110,
+          "false_rejected": 1,
+          "false_rejection_ci95": [
+            0.91,
+            0.16,
+            4.97
+          ],
+          "accepted_correct_species": 101,
+          "accepted": 109
+        },
+        "tulip": {
+          "n": 148,
+          "false_rejected": 14,
+          "false_rejection_ci95": [
+            9.46,
+            5.72,
+            15.25
+          ],
+          "accepted_correct_species": 122,
+          "accepted": 134
+        }
+      },
+      "p_other_quantiles_known_val": {
+        "0.5": 6.33394556643907e-05,
+        "0.9": 0.017016934230923653,
+        "0.95": 0.08527981862425804,
+        "0.99": 0.6703922569751739
+      },
+      "top_class_decision_reference": {
+        "rule": "unknown if argmax over six classes is 'other'",
+        "known_val_false_rejection": {
+          "k": 11,
+          "n": 646,
+          "rate_ci95": [
+            1.7,
+            0.95,
+            3.02
+          ]
+        }
+      }
+    },
+    "43": {
+      "model": "open_set_data/stage4/runs_r2/specialist6/seed_43/specialist6.keras",
+      "model_sha256": "032d4bb45c854917cf7f95220ccefc4ad8aa42f03d2f560e7c8595175795ec99",
+      "threshold": 0.1253436617553234,
+      "known_val_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "known_val_acceptance_rate_pct": 94.89,
+      "accepted_species_accuracy_ci95": [
+        86.95,
+        84.05,
+        89.39
+      ],
+      "per_class": {
+        "daisy": {
+          "n": 114,
+          "false_rejected": 3,
+          "false_rejection_ci95": [
+            2.63,
+            0.9,
+            7.45
+          ],
+          "accepted_correct_species": 98,
+          "accepted": 111
+        },
+        "dandelion": {
+          "n": 157,
+          "false_rejected": 2,
+          "false_rejection_ci95": [
+            1.27,
+            0.35,
+            4.53
+          ],
+          "accepted_correct_species": 133,
+          "accepted": 155
+        },
+        "rose": {
+          "n": 117,
+          "false_rejected": 12,
+          "false_rejection_ci95": [
+            10.26,
+            5.96,
+            17.07
+          ],
+          "accepted_correct_species": 95,
+          "accepted": 105
+        },
+        "sunflower": {
+          "n": 110,
+          "false_rejected": 3,
+          "false_rejection_ci95": [
+            2.73,
+            0.93,
+            7.71
+          ],
+          "accepted_correct_species": 95,
+          "accepted": 107
+        },
+        "tulip": {
+          "n": 148,
+          "false_rejected": 13,
+          "false_rejection_ci95": [
+            8.78,
+            5.21,
+            14.45
+          ],
+          "accepted_correct_species": 112,
+          "accepted": 135
+        }
+      },
+      "p_other_quantiles_known_val": {
+        "0.5": 0.00022087495017331094,
+        "0.9": 0.0294761648401618,
+        "0.95": 0.1253436617553234,
+        "0.99": 0.8120250105857844
+      },
+      "top_class_decision_reference": {
+        "rule": "unknown if argmax over six classes is 'other'",
+        "known_val_false_rejection": {
+          "k": 11,
+          "n": 646,
+          "rate_ci95": [
+            1.7,
+            0.95,
+            3.02
+          ]
+        }
+      }
+    },
+    "44": {
+      "model": "open_set_data/stage4/runs_r2/specialist6/seed_44/specialist6.keras",
+      "model_sha256": "c7c40c080b70ef2c692df04e2e885e4ab6c7769d68beb3e2e5f85a70b4b46ca1",
+      "threshold": 0.13186798989772797,
+      "known_val_false_rejection": {
+        "k": 33,
+        "n": 646,
+        "rate_ci95": [
+          5.11,
+          3.66,
+          7.09
+        ]
+      },
+      "known_val_acceptance_rate_pct": 94.89,
+      "accepted_species_accuracy_ci95": [
+        87.77,
+        84.93,
+        90.13
+      ],
+      "per_class": {
+        "daisy": {
+          "n": 114,
+          "false_rejected": 5,
+          "false_rejection_ci95": [
+            4.39,
+            1.89,
+            9.86
+          ],
+          "accepted_correct_species": 94,
+          "accepted": 109
+        },
+        "dandelion": {
+          "n": 157,
+          "false_rejected": 1,
+          "false_rejection_ci95": [
+            0.64,
+            0.11,
+            3.52
+          ],
+          "accepted_correct_species": 137,
+          "accepted": 156
+        },
+        "rose": {
+          "n": 117,
+          "false_rejected": 10,
+          "false_rejection_ci95": [
+            8.55,
+            4.71,
+            15.02
+          ],
+          "accepted_correct_species": 89,
+          "accepted": 107
+        },
+        "sunflower": {
+          "n": 110,
+          "false_rejected": 1,
+          "false_rejection_ci95": [
+            0.91,
+            0.16,
+            4.97
+          ],
+          "accepted_correct_species": 102,
+          "accepted": 109
+        },
+        "tulip": {
+          "n": 148,
+          "false_rejected": 16,
+          "false_rejection_ci95": [
+            10.81,
+            6.76,
+            16.84
+          ],
+          "accepted_correct_species": 116,
+          "accepted": 132
+        }
+      },
+      "p_other_quantiles_known_val": {
+        "0.5": 0.00014083040150580928,
+        "0.9": 0.03293934836983681,
+        "0.95": 0.13186798989772797,
+        "0.99": 0.6300076365470875
+      },
+      "top_class_decision_reference": {
+        "rule": "unknown if argmax over six classes is 'other'",
+        "known_val_false_rejection": {
+          "k": 12,
+          "n": 646,
+          "rate_ci95": [
+            1.86,
+            1.07,
+            3.22
+          ]
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "stage4_manifest_r2.csv": "8d4e4e9f08f576bea336682b33aa1974ee8363e8a1e63df7b641e89efa193c69",
+    "train_stage4.py": "5052284b02c5ee6e49d440b6204cd900bab3e865b707e6bfd091729b7686e9cc",
+    "open_set.py": "fe401bfe2ad1189e6d5e73fcaf4d0b093a7bc1a4b39c553e3c34716349420751",
+    "calibrate_specialist6_r2.py": "22c992ed796ab0eac294ef1e201ba77a691699025cd49a7bb49909c793c589d3"
+  },
+  "created": "2026-12-11T00:00:12",
+  "note": "Validation-only calibration. known_val was also used for early stopping, so these figures are optimistic. No test, diagnostic, variant-B or unknown_* data was loaded."
+}

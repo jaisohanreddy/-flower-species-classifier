@@ -1,0 +1,201 @@
+{
+  "stage": 4,
+  "class_names": [
+    "daisy",
+    "dandelion",
+    "rose",
+    "sunflower",
+    "tulip",
+    "other"
+  ],
+  "split_seed": 20261210,
+  "cap_seed": 20261211,
+  "cap_per_species": 100,
+  "near_duplicate_rule": "exact or pHash <= 6 or cosine >= 0.9",
+  "species": {
+    "other_train": [
+      "alpine sea holly",
+      "anthurium",
+      "azalea",
+      "ball moss",
+      "balloon flower",
+      "bougainvillea",
+      "columbine",
+      "cyclamen",
+      "daffodil",
+      "fire lily",
+      "garden phlox",
+      "geranium",
+      "grape hyacinth",
+      "hippeastrum",
+      "mallow",
+      "mexican petunia",
+      "morning glory",
+      "passion flower",
+      "pink primrose",
+      "silverbush",
+      "stemless gentian",
+      "sweet pea",
+      "thorn apple",
+      "tiger lily",
+      "tree mallow",
+      "trumpet creeper",
+      "wallflower",
+      "wild pansy"
+    ],
+    "other_val": [
+      "bee balm",
+      "bolero deep blue",
+      "bromelia",
+      "fritillary",
+      "great masterwort",
+      "hibiscus",
+      "king protea",
+      "peruvian lily",
+      "petunia",
+      "yellow iris"
+    ],
+    "other_test": [
+      "bearded iris",
+      "canterbury bells",
+      "clematis",
+      "giant white arum lily",
+      "pelargonium",
+      "poinsettia",
+      "primula",
+      "snapdragon",
+      "toad lily",
+      "watercress"
+    ],
+    "hard_negative_reserved": [
+      "bishop of llandaff",
+      "english marigold",
+      "gazania",
+      "japanese anemone",
+      "marigold",
+      "orange dahlia",
+      "pink-yellow dahlia",
+      "spring crocus",
+      "windflower"
+    ]
+  },
+  "images_per_other_species_after_cap": {
+    "other_train": {
+      "alpine sea holly": 27,
+      "anthurium": 100,
+      "azalea": 96,
+      "ball moss": 26,
+      "balloon flower": 49,
+      "bougainvillea": 95,
+      "columbine": 85,
+      "cyclamen": 100,
+      "daffodil": 59,
+      "fire lily": 40,
+      "garden phlox": 45,
+      "geranium": 100,
+      "grape hyacinth": 41,
+      "hippeastrum": 76,
+      "mallow": 66,
+      "mexican petunia": 82,
+      "morning glory": 100,
+      "passion flower": 100,
+      "pink primrose": 40,
+      "silverbush": 52,
+      "stemless gentian": 66,
+      "sweet pea": 56,
+      "thorn apple": 100,
+      "tiger lily": 45,
+      "tree mallow": 58,
+      "trumpet creeper": 58,
+      "wallflower": 100,
+      "wild pansy": 85
+    },
+    "other_val": {
+      "bee balm": 66,
+      "bolero deep blue": 40,
+      "bromelia": 20,
+      "fritillary": 90,
+      "great masterwort": 56,
+      "hibiscus": 100,
+      "king protea": 48,
+      "peruvian lily": 82,
+      "petunia": 100,
+      "yellow iris": 49
+    },
+    "other_test": {
+      "bearded iris": 54,
+      "canterbury bells": 40,
+      "clematis": 100,
+      "giant white arum lily": 56,
+      "pelargonium": 71,
+      "poinsettia": 23,
+      "primula": 93,
+      "snapdragon": 87,
+      "toad lily": 41,
+      "watercress": 100
+    }
+  },
+  "role_counts": {
+    "excluded_near_duplicate_rule": 1,
+    "hard_negative_reserved": 645,
+    "known_test": 647,
+    "known_train": 2982,
+    "known_val": 646,
+    "other_cap_excess": 626,
+    "other_test": 665,
+    "other_train": 1947,
+    "other_val": 651,
+    "source_diagnostic": 373,
+    "unknown_test": 1383,
+    "unknown_val": 1628
+  },
+  "class_counts_train": {
+    "daisy": 531,
+    "dandelion": 730,
+    "other": 1947,
+    "rose": 542,
+    "sunflower": 505,
+    "tulip": 674
+  },
+  "excluded_by_near_duplicate_rule": [
+    {
+      "pair_id": "P00064",
+      "excluded": "open_set_data/oxford_102/jpg/image_02538.jpg",
+      "role_before": "other_train",
+      "other_image": "open_set_data/oxford_102/jpg/image_06539.jpg",
+      "phash_distance": 6,
+      "cosine": -0.0261
+    }
+  ],
+  "checks": {
+    "species_split_37_10_10": true,
+    "all_57_reserved_species_assigned": true,
+    "lookalike_species_held_back": true,
+    "lookalike_species_not_in_used_roles": true,
+    "no_species_overlap_between_roles": true,
+    "oxford_overlap_species_only_in_source_diagnostic": true,
+    "source_diagnostic_is_373_images": true,
+    "cap_respected": true,
+    "image_paths_unique": true,
+    "no_sha256_in_two_used_roles": true,
+    "no_near_duplicate_pair_across_used_roles": true,
+    "known_roles_match_eligibility": true,
+    "all_files_present": true,
+    "all_used_sha256_match": true
+  },
+  "inputs_sha256": {
+    "eligibility_v6.csv": "7948aa557b9e9a3b756a8186f55a8409bd7bea2065b8d38eae2d141363e763ba",
+    "audit_v6.json": "40ef1397404aece8195f84586254fb1117a05c9e9eedadcbdc92f067185348c1",
+    "duplicate_pairs.csv": "c96b54fb1158959c4209b67d3192f42f43d5e7d8e9e66144a0d2ace3a168d3cf",
+    "build_stage4_manifest.py": "99e920a85b323b619ea2c41c9f43e0876b512f9a60bccc27c585333d8ac3b96a"
+  },
+  "outputs_sha256": {
+    "stage4_manifest.csv": "8b18cb6d5229aaca5ac460282017e15f5e1c4800a15c6d8c1f473d3f363c3e03"
+  },
+  "notes": [
+    "Training may read only known_train, other_train (fit) and known_val, other_val (early stopping).",
+    "unknown_val: calibration and method selection only. Test roles and source_diagnostic: final evaluation only.",
+    "unknown_test was already used once in Stage 3; any Stage 4 use is its second use.",
+    "other_test species were seen by the flower gate during its training (as flowers); use them for specialist-level metrics, not end-to-end gate metrics."
+  ]
+}

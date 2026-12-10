@@ -1,0 +1,50 @@
+{
+  "roles_accessed": {
+    "diagnostic_permanent": 186,
+    "known_test": 647,
+    "other_test": 665,
+    "unknown_test": 1383
+  },
+  "models": {
+    "control5/seed_42": {
+      "path": "open_set_data/stage4/runs_r2/control5/seed_42/control5.keras",
+      "sha256": "8ed2fc11da23dee692023ed18d3bbea23633278b1f0b2f851f33558510d867f1"
+    },
+    "control5/seed_43": {
+      "path": "open_set_data/stage4/runs_r2/control5/seed_43/control5.keras",
+      "sha256": "c6e25a7bc6b0bb3493cbfe19653fdc3adf68897f8c834e670b096e7ab96d4f9a"
+    },
+    "control5/seed_44": {
+      "path": "open_set_data/stage4/runs_r2/control5/seed_44/control5.keras",
+      "sha256": "f937895f0d8a1af1711d07397cf8ff24d0a3f0a05af0fca4bd88894b5c7aa685"
+    },
+    "specialist6/seed_42": {
+      "path": "open_set_data/stage4/runs_r2/specialist6/seed_42/specialist6.keras",
+      "sha256": "99c3ca6d2ffc2735657de0e80aabdbeef42e300d4c597b6bf48f848c5a92de75"
+    },
+    "specialist6/seed_43": {
+      "path": "open_set_data/stage4/runs_r2/specialist6/seed_43/specialist6.keras",
+      "sha256": "032d4bb45c854917cf7f95220ccefc4ad8aa42f03d2f560e7c8595175795ec99"
+    },
+    "specialist6/seed_44": {
+      "path": "open_set_data/stage4/runs_r2/specialist6/seed_44/specialist6.keras",
+      "sha256": "c7c40c080b70ef2c692df04e2e885e4ab6c7769d68beb3e2e5f85a70b4b46ca1"
+    },
+    "gate": {
+      "path": "flower_gate.keras",
+      "sha256": "c63fb0456ff352bad226f6ba0bb302af33db14587d3637ca57e32c00567e3f4a"
+    }
+  },
+  "calibration_files_sha256": {
+    "calibration_specialist6_r2.json": "755815b1ea4893b562b40efcfcdd37ef906b19447b7c1867a02487ea2817e0c5",
+    "calibration_control5_r2.json": "8db11f1a51b812f43d8be40f76275b9c6267974300dd27ca48717e9ce25b1ff6"
+  },
+  "manifest_sha256": "8d4e4e9f08f576bea336682b33aa1974ee8363e8a1e63df7b641e89efa193c69",
+  "diagnostic_split_sha256": "f05d8dd92cf4d9a95768d79851d21a1984ec24898163f17e78b63b1733229a25",
+  "outputs_sha256": {
+    "evaluation_r2_predictions.csv": "f5b5e695c18b3632bde0647078965c564c8b8a1f7b69ceb33a4defb80dc843ee"
+  },
+  "script_sha256": "58827492be30bc5fc7c13f9c36a0f9b194e7e38b08e15b98caa9a801e89d63ef",
+  "tensorflow": "2.22.0-rc0",
+  "created": "2026-12-11T00:55:00"
+}

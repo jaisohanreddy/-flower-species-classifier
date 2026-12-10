@@ -1,0 +1,4070 @@
+{
+  "protocol": "STAGE4_PROTOCOL.md / stage4_protocol_r2.json (r2)",
+  "thresholds": {
+    "control5/seed_42": 0.884910395188032,
+    "control5/seed_43": 0.9880378494751529,
+    "control5/seed_44": 0.8073960612211585,
+    "specialist6/seed_42": 0.08527981862425804,
+    "specialist6/seed_43": 0.1253436617553234,
+    "specialist6/seed_44": 0.13186798989772797
+  },
+  "threshold_files_sha256": {
+    "calibration_specialist6_r2.json": "755815b1ea4893b562b40efcfcdd37ef906b19447b7c1867a02487ea2817e0c5",
+    "calibration_control5_r2.json": "8db11f1a51b812f43d8be40f76275b9c6267974300dd27ca48717e9ce25b1ff6"
+  },
+  "gate_threshold": 0.8840813636779785,
+  "roles_analysed": {
+    "known_test": 647,
+    "other_test": 665,
+    "unknown_test": 1383,
+    "diagnostic_permanent": 186
+  },
+  "models": {
+    "control5/seed_42": {
+      "path": "open_set_data/stage4/runs_r2/control5/seed_42/control5.keras",
+      "sha256": "8ed2fc11da23dee692023ed18d3bbea23633278b1f0b2f851f33558510d867f1"
+    },
+    "control5/seed_43": {
+      "path": "open_set_data/stage4/runs_r2/control5/seed_43/control5.keras",
+      "sha256": "c6e25a7bc6b0bb3493cbfe19653fdc3adf68897f8c834e670b096e7ab96d4f9a"
+    },
+    "control5/seed_44": {
+      "path": "open_set_data/stage4/runs_r2/control5/seed_44/control5.keras",
+      "sha256": "f937895f0d8a1af1711d07397cf8ff24d0a3f0a05af0fca4bd88894b5c7aa685"
+    },
+    "specialist6/seed_42": {
+      "path": "open_set_data/stage4/runs_r2/specialist6/seed_42/specialist6.keras",
+      "sha256": "99c3ca6d2ffc2735657de0e80aabdbeef42e300d4c597b6bf48f848c5a92de75"
+    },
+    "specialist6/seed_43": {
+      "path": "open_set_data/stage4/runs_r2/specialist6/seed_43/specialist6.keras",
+      "sha256": "032d4bb45c854917cf7f95220ccefc4ad8aa42f03d2f560e7c8595175795ec99"
+    },
+    "specialist6/seed_44": {
+      "path": "open_set_data/stage4/runs_r2/specialist6/seed_44/specialist6.keras",
+      "sha256": "c7c40c080b70ef2c692df04e2e885e4ab6c7769d68beb3e2e5f85a70b4b46ca1"
+    },
+    "gate": {
+      "path": "flower_gate.keras",
+      "sha256": "c63fb0456ff352bad226f6ba0bb302af33db14587d3637ca57e32c00567e3f4a"
+    }
+  },
+  "A_known_test": {
+    "control5/seed_42": {
+      "closed_set": {
+        "accuracy": 0.8670788253477589,
+        "macro_precision": 0.8694342376240691,
+        "macro_recall": 0.8631089501153195,
+        "macro_f1": 0.8652670884444145,
+        "per_class": {
+          "daisy": {
+            "precision": 0.8932038834951457,
+            "recall": 0.8,
+            "f1": 0.8440366972477065,
+            "n": 115
+          },
+          "dandelion": {
+            "precision": 0.9,
+            "recall": 0.9171974522292994,
+            "f1": 0.9085173501577287,
+            "n": 157
+          },
+          "rose": {
+            "precision": 0.8818181818181818,
+            "recall": 0.8290598290598291,
+            "f1": 0.8546255506607929,
+            "n": 117
+          },
+          "sunflower": {
+            "precision": 0.8596491228070176,
+            "recall": 0.8909090909090909,
+            "f1": 0.875,
+            "n": 110
+          },
+          "tulip": {
+            "precision": 0.8125,
+            "recall": 0.8783783783783784,
+            "f1": 0.8441558441558441,
+            "n": 148
+          }
+        },
+        "confusion": [
+          [
+            92,
+            8,
+            1,
+            9,
+            5
+          ],
+          [
+            3,
+            144,
+            1,
+            4,
+            5
+          ],
+          [
+            2,
+            1,
+            97,
+            1,
+            16
+          ],
+          [
+            1,
+            5,
+            2,
+            98,
+            4
+          ],
+          [
+            5,
+            2,
+            9,
+            2,
+            130
+          ]
+        ]
+      },
+      "open_set": {
+        "false_rejection": [
+          6.49,
+          4.84,
+          8.66
+        ],
+        "false_rejected": 42,
+        "accepted_species_accuracy": [
+          90.41,
+          87.81,
+          92.51
+        ],
+        "correct_and_accepted": [
+          84.54,
+          81.56,
+          87.12
+        ],
+        "per_class_false_rejected": {
+          "daisy": [
+            13,
+            115
+          ],
+          "dandelion": [
+            5,
+            157
+          ],
+          "rose": [
+            9,
+            117
+          ],
+          "sunflower": [
+            7,
+            110
+          ],
+          "tulip": [
+            8,
+            148
+          ]
+        },
+        "metrics_unknown_counted_as_error": {
+          "accuracy": 0.8454404945904173,
+          "macro_precision": 0.906980816324071,
+          "macro_recall": 0.8392290260720058,
+          "macro_f1": 0.870583268100791
+        },
+        "confusion_cols_5_classes_plus_unknown": [
+          [
+            89,
+            4,
+            0,
+            5,
+            4,
+            13
+          ],
+          [
+            2,
+            143,
+            1,
+            4,
+            2,
+            5
+          ],
+          [
+            0,
+            0,
+            94,
+            0,
+            14,
+            9
+          ],
+          [
+            1,
+            5,
+            2,
+            92,
+            3,
+            7
+          ],
+          [
+            3,
+            1,
+            7,
+            0,
+            129,
+            8
+          ]
+        ]
+      }
+    },
+    "control5/seed_43": {
+      "closed_set": {
+        "accuracy": 0.8500772797527048,
+        "macro_precision": 0.84710057384476,
+        "macro_recall": 0.8477728945604881,
+        "macro_f1": 0.8469496136393566,
+        "per_class": {
+          "daisy": {
+            "precision": 0.8482142857142857,
+            "recall": 0.8260869565217391,
+            "f1": 0.8370044052863436,
+            "n": 115
+          },
+          "dandelion": {
+            "precision": 0.9090909090909091,
+            "recall": 0.89171974522293,
+            "f1": 0.9003215434083601,
+            "n": 157
+          },
+          "rose": {
+            "precision": 0.7906976744186046,
+            "recall": 0.8717948717948718,
+            "f1": 0.8292682926829268,
+            "n": 117
+          },
+          "sunflower": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8181818181818182,
+            "f1": 0.8256880733944955,
+            "n": 110
+          },
+          "tulip": {
+            "precision": 0.8541666666666666,
+            "recall": 0.831081081081081,
+            "f1": 0.8424657534246576,
+            "n": 148
+          }
+        },
+        "confusion": [
+          [
+            95,
+            3,
+            3,
+            11,
+            3
+          ],
+          [
+            8,
+            140,
+            1,
+            5,
+            3
+          ],
+          [
+            3,
+            1,
+            102,
+            0,
+            11
+          ],
+          [
+            2,
+            7,
+            7,
+            90,
+            4
+          ],
+          [
+            4,
+            3,
+            16,
+            2,
+            123
+          ]
+        ]
+      },
+      "open_set": {
+        "false_rejection": [
+          6.34,
+          4.71,
+          8.48
+        ],
+        "false_rejected": 41,
+        "accepted_species_accuracy": [
+          88.78,
+          86.02,
+          91.05
+        ],
+        "correct_and_accepted": [
+          83.15,
+          80.08,
+          85.84
+        ],
+        "per_class_false_rejected": {
+          "daisy": [
+            8,
+            115
+          ],
+          "dandelion": [
+            12,
+            157
+          ],
+          "rose": [
+            5,
+            117
+          ],
+          "sunflower": [
+            8,
+            110
+          ],
+          "tulip": [
+            8,
+            148
+          ]
+        },
+        "metrics_unknown_counted_as_error": {
+          "accuracy": 0.8315301391035549,
+          "macro_precision": 0.8845890849099405,
+          "macro_recall": 0.8295977399162112,
+          "macro_f1": 0.85570264500954
+        },
+        "confusion_cols_5_classes_plus_unknown": [
+          [
+            92,
+            2,
+            3,
+            9,
+            1,
+            8
+          ],
+          [
+            5,
+            135,
+            0,
+            4,
+            1,
+            12
+          ],
+          [
+            2,
+            1,
+            100,
+            0,
+            9,
+            5
+          ],
+          [
+            2,
+            5,
+            4,
+            89,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            14,
+            0,
+            122,
+            8
+          ]
+        ]
+      }
+    },
+    "control5/seed_44": {
+      "closed_set": {
+        "accuracy": 0.8732612055641422,
+        "macro_precision": 0.8748397951926824,
+        "macro_recall": 0.8704692781818231,
+        "macro_f1": 0.8715618672837323,
+        "per_class": {
+          "daisy": {
+            "precision": 0.9056603773584906,
+            "recall": 0.8347826086956521,
+            "f1": 0.8687782805429864,
+            "n": 115
+          },
+          "dandelion": {
+            "precision": 0.9285714285714286,
+            "recall": 0.910828025477707,
+            "f1": 0.9196141479099679,
+            "n": 157
+          },
+          "rose": {
+            "precision": 0.8703703703703703,
+            "recall": 0.8034188034188035,
+            "f1": 0.8355555555555556,
+            "n": 117
+          },
+          "sunflower": {
+            "precision": 0.8559322033898306,
+            "recall": 0.9181818181818182,
+            "f1": 0.8859649122807017,
+            "n": 110
+          },
+          "tulip": {
+            "precision": 0.8136645962732919,
+            "recall": 0.8851351351351351,
+            "f1": 0.8478964401294499,
+            "n": 148
+          }
+        },
+        "confusion": [
+          [
+            96,
+            4,
+            4,
+            8,
+            3
+          ],
+          [
+            3,
+            143,
+            1,
+            4,
+            6
+          ],
+          [
+            1,
+            0,
+            94,
+            4,
+            18
+          ],
+          [
+            1,
+            5,
+            0,
+            101,
+            3
+          ],
+          [
+            5,
+            2,
+            9,
+            1,
+            131
+          ]
+        ]
+      },
+      "open_set": {
+        "false_rejection": [
+          6.18,
+          4.57,
+          8.31
+        ],
+        "false_rejected": 40,
+        "accepted_species_accuracy": [
+          91.1,
+          88.57,
+          93.12
+        ],
+        "correct_and_accepted": [
+          85.47,
+          82.55,
+          87.98
+        ],
+        "per_class_false_rejected": {
+          "daisy": [
+            14,
+            115
+          ],
+          "dandelion": [
+            4,
+            157
+          ],
+          "rose": [
+            7,
+            117
+          ],
+          "sunflower": [
+            7,
+            110
+          ],
+          "tulip": [
+            8,
+            148
+          ]
+        },
+        "metrics_unknown_counted_as_error": {
+          "accuracy": 0.8547140649149922,
+          "macro_precision": 0.9133415120529131,
+          "macro_recall": 0.8501678457064777,
+          "macro_f1": 0.8791470605224146
+        },
+        "confusion_cols_5_classes_plus_unknown": [
+          [
+            90,
+            3,
+            1,
+            5,
+            2,
+            14
+          ],
+          [
+            2,
+            143,
+            0,
+            4,
+            4,
+            4
+          ],
+          [
+            0,
+            0,
+            93,
+            2,
+            15,
+            7
+          ],
+          [
+            1,
+            3,
+            0,
+            98,
+            1,
+            7
+          ],
+          [
+            2,
+            1,
+            7,
+            1,
+            129,
+            8
+          ]
+        ]
+      }
+    },
+    "specialist6/seed_42": {
+      "closed_set": {
+        "accuracy": 0.8686244204018547,
+        "macro_precision": 0.870171308018179,
+        "macro_recall": 0.8682644842905158,
+        "macro_f1": 0.8679944203826164,
+        "per_class": {
+          "daisy": {
+            "precision": 0.9326923076923077,
+            "recall": 0.8434782608695652,
+            "f1": 0.8858447488584474,
+            "n": 115
+          },
+          "dandelion": {
+            "precision": 0.9324324324324325,
+            "recall": 0.8789808917197452,
+            "f1": 0.9049180327868852,
+            "n": 157
+          },
+          "rose": {
+            "precision": 0.8362068965517241,
+            "recall": 0.8290598290598291,
+            "f1": 0.8326180257510729,
+            "n": 117
+          },
+          "sunflower": {
+            "precision": 0.8278688524590164,
+            "recall": 0.9181818181818182,
+            "f1": 0.8706896551724138,
+            "n": 110
+          },
+          "tulip": {
+            "precision": 0.821656050955414,
+            "recall": 0.8716216216216216,
+            "f1": 0.8459016393442623,
+            "n": 148
+          }
+        },
+        "confusion": [
+          [
+            97,
+            3,
+            3,
+            8,
+            4
+          ],
+          [
+            2,
+            138,
+            4,
+            6,
+            7
+          ],
+          [
+            0,
+            0,
+            97,
+            5,
+            15
+          ],
+          [
+            1,
+            5,
+            1,
+            101,
+            2
+          ],
+          [
+            4,
+            2,
+            11,
+            2,
+            129
+          ]
+        ]
+      },
+      "open_set": {
+        "false_rejection": [
+          5.56,
+          4.05,
+          7.61
+        ],
+        "false_rejected": 36,
+        "accepted_species_accuracy": [
+          87.73,
+          84.88,
+          90.09
+        ],
+        "correct_and_accepted": [
+          82.84,
+          79.75,
+          85.55
+        ],
+        "per_class_false_rejected": {
+          "daisy": [
+            4,
+            115
+          ],
+          "dandelion": [
+            4,
+            157
+          ],
+          "rose": [
+            14,
+            117
+          ],
+          "sunflower": [
+            0,
+            110
+          ],
+          "tulip": [
+            14,
+            148
+          ]
+        },
+        "metrics_unknown_counted_as_error": {
+          "accuracy": 0.8284389489953632,
+          "macro_precision": 0.8765195210665482,
+          "macro_recall": 0.8284629743256163,
+          "macro_f1": 0.8505216713208631
+        },
+        "confusion_cols_5_classes_plus_unknown": [
+          [
+            94,
+            3,
+            3,
+            8,
+            3,
+            4
+          ],
+          [
+            2,
+            137,
+            3,
+            6,
+            5,
+            4
+          ],
+          [
+            0,
+            0,
+            87,
+            4,
+            12,
+            14
+          ],
+          [
+            1,
+            5,
+            1,
+            101,
+            2,
+            0
+          ],
+          [
+            4,
+            2,
+            10,
+            1,
+            117,
+            14
+          ]
+        ]
+      },
+      "top_class_other_on_known": [
+        1.39,
+        0.73,
+        2.62
+      ]
+    },
+    "specialist6/seed_43": {
+      "closed_set": {
+        "accuracy": 0.8701700154559505,
+        "macro_precision": 0.8704717832572261,
+        "macro_recall": 0.8682056585268991,
+        "macro_f1": 0.8681579631768781,
+        "per_class": {
+          "daisy": {
+            "precision": 0.9215686274509803,
+            "recall": 0.8173913043478261,
+            "f1": 0.8663594470046083,
+            "n": 115
+          },
+          "dandelion": {
+            "precision": 0.9407894736842105,
+            "recall": 0.910828025477707,
+            "f1": 0.9255663430420712,
+            "n": 157
+          },
+          "rose": {
+            "precision": 0.7692307692307693,
+            "recall": 0.8547008547008547,
+            "f1": 0.8097165991902834,
+            "n": 117
+          },
+          "sunflower": {
+            "precision": 0.868421052631579,
+            "recall": 0.9,
+            "f1": 0.8839285714285714,
+            "n": 110
+          },
+          "tulip": {
+            "precision": 0.8523489932885906,
+            "recall": 0.8581081081081081,
+            "f1": 0.8552188552188552,
+            "n": 148
+          }
+        },
+        "confusion": [
+          [
+            94,
+            4,
+            6,
+            9,
+            2
+          ],
+          [
+            3,
+            143,
+            3,
+            4,
+            4
+          ],
+          [
+            1,
+            0,
+            100,
+            2,
+            14
+          ],
+          [
+            1,
+            5,
+            3,
+            99,
+            2
+          ],
+          [
+            3,
+            0,
+            18,
+            0,
+            127
+          ]
+        ]
+      },
+      "open_set": {
+        "false_rejection": [
+          5.26,
+          3.78,
+          7.25
+        ],
+        "false_rejected": 34,
+        "accepted_species_accuracy": [
+          87.77,
+          84.93,
+          90.13
+        ],
+        "correct_and_accepted": [
+          83.15,
+          80.08,
+          85.84
+        ],
+        "per_class_false_rejected": {
+          "daisy": [
+            4,
+            115
+          ],
+          "dandelion": [
+            2,
+            157
+          ],
+          "rose": [
+            15,
+            117
+          ],
+          "sunflower": [
+            3,
+            110
+          ],
+          "tulip": [
+            10,
+            148
+          ]
+        },
+        "metrics_unknown_counted_as_error": {
+          "accuracy": 0.8315301391035549,
+          "macro_precision": 0.8752885616074592,
+          "macro_recall": 0.8285725687304198,
+          "macro_f1": 0.850422128292007
+        },
+        "confusion_cols_5_classes_plus_unknown": [
+          [
+            91,
+            4,
+            6,
+            9,
+            1,
+            4
+          ],
+          [
+            3,
+            142,
+            3,
+            4,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            88,
+            2,
+            12,
+            15
+          ],
+          [
+            1,
+            5,
+            2,
+            98,
+            1,
+            3
+          ],
+          [
+            3,
+            0,
+            16,
+            0,
+            119,
+            10
+          ]
+        ]
+      },
+      "top_class_other_on_known": [
+        1.7,
+        0.95,
+        3.02
+      ]
+    },
+    "specialist6/seed_44": {
+      "closed_set": {
+        "accuracy": 0.8670788253477589,
+        "macro_precision": 0.8676157858782604,
+        "macro_recall": 0.8652849996826735,
+        "macro_f1": 0.8641965084850922,
+        "per_class": {
+          "daisy": {
+            "precision": 0.912621359223301,
+            "recall": 0.8173913043478261,
+            "f1": 0.8623853211009175,
+            "n": 115
+          },
+          "dandelion": {
+            "precision": 0.9056603773584906,
+            "recall": 0.9171974522292994,
+            "f1": 0.9113924050632911,
+            "n": 157
+          },
+          "rose": {
+            "precision": 0.8738738738738738,
+            "recall": 0.8290598290598291,
+            "f1": 0.8508771929824561,
+            "n": 117
+          },
+          "sunflower": {
+            "precision": 0.7593984962406015,
+            "recall": 0.9181818181818182,
+            "f1": 0.831275720164609,
+            "n": 110
+          },
+          "tulip": {
+            "precision": 0.8865248226950354,
+            "recall": 0.8445945945945946,
+            "f1": 0.8650519031141869,
+            "n": 148
+          }
+        },
+        "confusion": [
+          [
+            94,
+            4,
+            2,
+            14,
+            1
+          ],
+          [
+            4,
+            144,
+            0,
+            6,
+            3
+          ],
+          [
+            0,
+            1,
+            97,
+            8,
+            11
+          ],
+          [
+            2,
+            5,
+            1,
+            101,
+            1
+          ],
+          [
+            3,
+            5,
+            11,
+            4,
+            125
+          ]
+        ]
+      },
+      "open_set": {
+        "false_rejection": [
+          6.34,
+          4.71,
+          8.48
+        ],
+        "false_rejected": 41,
+        "accepted_species_accuracy": [
+          87.29,
+          84.41,
+          89.71
+        ],
+        "correct_and_accepted": [
+          81.76,
+          78.6,
+          84.55
+        ],
+        "per_class_false_rejected": {
+          "daisy": [
+            5,
+            115
+          ],
+          "dandelion": [
+            4,
+            157
+          ],
+          "rose": [
+            16,
+            117
+          ],
+          "sunflower": [
+            1,
+            110
+          ],
+          "tulip": [
+            15,
+            148
+          ]
+        },
+        "metrics_unknown_counted_as_error": {
+          "accuracy": 0.8176197836166924,
+          "macro_precision": 0.8727070312953197,
+          "macro_recall": 0.8154466209852529,
+          "macro_f1": 0.8396998818576955
+        },
+        "confusion_cols_5_classes_plus_unknown": [
+          [
+            90,
+            4,
+            2,
+            13,
+            1,
+            5
+          ],
+          [
+            4,
+            143,
+            0,
+            4,
+            2,
+            4
+          ],
+          [
+            0,
+            1,
+            84,
+            7,
+            9,
+            16
+          ],
+          [
+            2,
+            5,
+            1,
+            100,
+            1,
+            1
+          ],
+          [
+            3,
+            5,
+            10,
+            3,
+            112,
+            15
+          ]
+        ]
+      },
+      "top_class_other_on_known": [
+        2.63,
+        1.65,
+        4.17
+      ]
+    },
+    "mcnemar_control5_vs_specialist6": {
+      "seed_42": {
+        "open_set_correct_and_accepted": {
+          "control5_only_correct": 43,
+          "specialist6_only_correct": 32,
+          "exact_p": 0.24804574189252784
+        },
+        "closed_set_correct": {
+          "control5_only_correct": 20,
+          "specialist6_only_correct": 21,
+          "exact_p": 1.0
+        }
+      },
+      "seed_43": {
+        "open_set_correct_and_accepted": {
+          "control5_only_correct": 32,
+          "specialist6_only_correct": 32,
+          "exact_p": 1.0
+        },
+        "closed_set_correct": {
+          "control5_only_correct": 15,
+          "specialist6_only_correct": 28,
+          "exact_p": 0.0659940344557981
+        }
+      },
+      "seed_44": {
+        "open_set_correct_and_accepted": {
+          "control5_only_correct": 43,
+          "specialist6_only_correct": 19,
+          "exact_p": 0.0031560602510210594
+        },
+        "closed_set_correct": {
+          "control5_only_correct": 19,
+          "specialist6_only_correct": 15,
+          "exact_p": 0.6075913612730801
+        }
+      }
+    },
+    "seed_summary": {
+      "control5": {
+        "closed_set_accuracy": {
+          "mean": 0.8635,
+          "min": 0.8501,
+          "max": 0.8733
+        },
+        "closed_set_macro_f1": {
+          "mean": 0.8613,
+          "min": 0.8469,
+          "max": 0.8716
+        },
+        "open_set_false_rejection_pct": {
+          "mean": 6.3367,
+          "min": 6.18,
+          "max": 6.49
+        },
+        "open_set_accepted_species_accuracy_pct": {
+          "mean": 90.0967,
+          "min": 88.78,
+          "max": 91.1
+        },
+        "open_set_correct_and_accepted_pct": {
+          "mean": 84.3867,
+          "min": 83.15,
+          "max": 85.47
+        }
+      },
+      "specialist6": {
+        "closed_set_accuracy": {
+          "mean": 0.8686,
+          "min": 0.8671,
+          "max": 0.8702
+        },
+        "closed_set_macro_f1": {
+          "mean": 0.8668,
+          "min": 0.8642,
+          "max": 0.8682
+        },
+        "open_set_false_rejection_pct": {
+          "mean": 5.72,
+          "min": 5.26,
+          "max": 6.34
+        },
+        "open_set_accepted_species_accuracy_pct": {
+          "mean": 87.5967,
+          "min": 87.29,
+          "max": 87.77
+        },
+        "open_set_correct_and_accepted_pct": {
+          "mean": 82.5833,
+          "min": 81.76,
+          "max": 83.15
+        }
+      }
+    }
+  },
+  "B_other_test": {
+    "control5/seed_42": {
+      "rejected_as_unknown": [
+        19.4,
+        16.57,
+        22.58
+      ],
+      "given_a_known_class": [
+        80.6,
+        77.42,
+        83.43
+      ],
+      "known_class_distribution": {
+        "daisy": 5,
+        "dandelion": 8,
+        "rose": 277,
+        "sunflower": 37,
+        "tulip": 209
+      },
+      "per_species_rejected": {
+        "bearded iris": {
+          "n": 54,
+          "rejected": 7,
+          "rate_ci95": [
+            12.96,
+            6.42,
+            24.42
+          ]
+        },
+        "canterbury bells": {
+          "n": 40,
+          "rejected": 2,
+          "rate_ci95": [
+            5.0,
+            1.38,
+            16.5
+          ]
+        },
+        "clematis": {
+          "n": 100,
+          "rejected": 25,
+          "rate_ci95": [
+            25.0,
+            17.55,
+            34.3
+          ]
+        },
+        "giant white arum lily": {
+          "n": 56,
+          "rejected": 10,
+          "rate_ci95": [
+            17.86,
+            10.0,
+            29.84
+          ]
+        },
+        "pelargonium": {
+          "n": 71,
+          "rejected": 25,
+          "rate_ci95": [
+            35.21,
+            25.12,
+            46.82
+          ]
+        },
+        "poinsettia": {
+          "n": 23,
+          "rejected": 5,
+          "rate_ci95": [
+            21.74,
+            9.66,
+            41.9
+          ]
+        },
+        "primula": {
+          "n": 93,
+          "rejected": 16,
+          "rate_ci95": [
+            17.2,
+            10.88,
+            26.13
+          ]
+        },
+        "snapdragon": {
+          "n": 87,
+          "rejected": 1,
+          "rate_ci95": [
+            1.15,
+            0.2,
+            6.23
+          ]
+        },
+        "toad lily": {
+          "n": 41,
+          "rejected": 16,
+          "rate_ci95": [
+            39.02,
+            25.66,
+            54.27
+          ]
+        },
+        "watercress": {
+          "n": 100,
+          "rejected": 22,
+          "rate_ci95": [
+            22.0,
+            15.0,
+            31.07
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.8115
+    },
+    "control5/seed_43": {
+      "rejected_as_unknown": [
+        18.5,
+        15.73,
+        21.63
+      ],
+      "given_a_known_class": [
+        81.5,
+        78.37,
+        84.27
+      ],
+      "known_class_distribution": {
+        "daisy": 10,
+        "dandelion": 7,
+        "rose": 415,
+        "sunflower": 16,
+        "tulip": 94
+      },
+      "per_species_rejected": {
+        "bearded iris": {
+          "n": 54,
+          "rejected": 3,
+          "rate_ci95": [
+            5.56,
+            1.91,
+            15.11
+          ]
+        },
+        "canterbury bells": {
+          "n": 40,
+          "rejected": 2,
+          "rate_ci95": [
+            5.0,
+            1.38,
+            16.5
+          ]
+        },
+        "clematis": {
+          "n": 100,
+          "rejected": 29,
+          "rate_ci95": [
+            29.0,
+            21.01,
+            38.54
+          ]
+        },
+        "giant white arum lily": {
+          "n": 56,
+          "rejected": 16,
+          "rate_ci95": [
+            28.57,
+            18.42,
+            41.48
+          ]
+        },
+        "pelargonium": {
+          "n": 71,
+          "rejected": 18,
+          "rate_ci95": [
+            25.35,
+            16.68,
+            36.55
+          ]
+        },
+        "poinsettia": {
+          "n": 23,
+          "rejected": 5,
+          "rate_ci95": [
+            21.74,
+            9.66,
+            41.9
+          ]
+        },
+        "primula": {
+          "n": 93,
+          "rejected": 19,
+          "rate_ci95": [
+            20.43,
+            13.49,
+            29.72
+          ]
+        },
+        "snapdragon": {
+          "n": 87,
+          "rejected": 2,
+          "rate_ci95": [
+            2.3,
+            0.63,
+            8.0
+          ]
+        },
+        "toad lily": {
+          "n": 41,
+          "rejected": 8,
+          "rate_ci95": [
+            19.51,
+            10.23,
+            34.01
+          ]
+        },
+        "watercress": {
+          "n": 100,
+          "rejected": 21,
+          "rate_ci95": [
+            21.0,
+            14.17,
+            29.98
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.7616
+    },
+    "control5/seed_44": {
+      "rejected_as_unknown": [
+        22.86,
+        19.83,
+        26.2
+      ],
+      "given_a_known_class": [
+        77.14,
+        73.8,
+        80.17
+      ],
+      "known_class_distribution": {
+        "daisy": 13,
+        "dandelion": 7,
+        "rose": 315,
+        "sunflower": 25,
+        "tulip": 153
+      },
+      "per_species_rejected": {
+        "bearded iris": {
+          "n": 54,
+          "rejected": 8,
+          "rate_ci95": [
+            14.81,
+            7.7,
+            26.6
+          ]
+        },
+        "canterbury bells": {
+          "n": 40,
+          "rejected": 3,
+          "rate_ci95": [
+            7.5,
+            2.58,
+            19.86
+          ]
+        },
+        "clematis": {
+          "n": 100,
+          "rejected": 37,
+          "rate_ci95": [
+            37.0,
+            28.18,
+            46.78
+          ]
+        },
+        "giant white arum lily": {
+          "n": 56,
+          "rejected": 13,
+          "rate_ci95": [
+            23.21,
+            14.1,
+            35.77
+          ]
+        },
+        "pelargonium": {
+          "n": 71,
+          "rejected": 18,
+          "rate_ci95": [
+            25.35,
+            16.68,
+            36.55
+          ]
+        },
+        "poinsettia": {
+          "n": 23,
+          "rejected": 7,
+          "rate_ci95": [
+            30.43,
+            15.6,
+            50.87
+          ]
+        },
+        "primula": {
+          "n": 93,
+          "rejected": 20,
+          "rate_ci95": [
+            21.51,
+            14.37,
+            30.9
+          ]
+        },
+        "snapdragon": {
+          "n": 87,
+          "rejected": 1,
+          "rate_ci95": [
+            1.15,
+            0.2,
+            6.23
+          ]
+        },
+        "toad lily": {
+          "n": 41,
+          "rejected": 17,
+          "rate_ci95": [
+            41.46,
+            27.76,
+            56.63
+          ]
+        },
+        "watercress": {
+          "n": 100,
+          "rejected": 28,
+          "rate_ci95": [
+            28.0,
+            20.14,
+            37.49
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.8018
+    },
+    "specialist6/seed_42": {
+      "rejected_as_unknown": [
+        93.68,
+        91.57,
+        95.29
+      ],
+      "given_a_known_class": [
+        6.32,
+        4.71,
+        8.43
+      ],
+      "known_class_distribution": {
+        "daisy": 1,
+        "dandelion": 1,
+        "rose": 27,
+        "sunflower": 2,
+        "tulip": 11
+      },
+      "per_species_rejected": {
+        "bearded iris": {
+          "n": 54,
+          "rejected": 53,
+          "rate_ci95": [
+            98.15,
+            90.23,
+            99.67
+          ]
+        },
+        "canterbury bells": {
+          "n": 40,
+          "rejected": 35,
+          "rate_ci95": [
+            87.5,
+            73.89,
+            94.54
+          ]
+        },
+        "clematis": {
+          "n": 100,
+          "rejected": 100,
+          "rate_ci95": [
+            100.0,
+            96.3,
+            100.0
+          ]
+        },
+        "giant white arum lily": {
+          "n": 56,
+          "rejected": 50,
+          "rate_ci95": [
+            89.29,
+            78.53,
+            95.0
+          ]
+        },
+        "pelargonium": {
+          "n": 71,
+          "rejected": 66,
+          "rate_ci95": [
+            92.96,
+            84.55,
+            96.95
+          ]
+        },
+        "poinsettia": {
+          "n": 23,
+          "rejected": 22,
+          "rate_ci95": [
+            95.65,
+            79.01,
+            99.23
+          ]
+        },
+        "primula": {
+          "n": 93,
+          "rejected": 91,
+          "rate_ci95": [
+            97.85,
+            92.49,
+            99.41
+          ]
+        },
+        "snapdragon": {
+          "n": 87,
+          "rejected": 67,
+          "rate_ci95": [
+            77.01,
+            67.14,
+            84.6
+          ]
+        },
+        "toad lily": {
+          "n": 41,
+          "rejected": 41,
+          "rate_ci95": [
+            100.0,
+            91.43,
+            100.0
+          ]
+        },
+        "watercress": {
+          "n": 100,
+          "rejected": 98,
+          "rate_ci95": [
+            98.0,
+            93.0,
+            99.45
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.9881,
+      "top_class_prediction_distribution": {
+        "daisy": 1,
+        "dandelion": 2,
+        "rose": 81,
+        "sunflower": 4,
+        "tulip": 34,
+        "other": 543
+      },
+      "top_class_other_rate": [
+        81.65,
+        78.53,
+        84.41
+      ]
+    },
+    "specialist6/seed_43": {
+      "rejected_as_unknown": [
+        93.53,
+        91.4,
+        95.16
+      ],
+      "given_a_known_class": [
+        6.47,
+        4.84,
+        8.6
+      ],
+      "known_class_distribution": {
+        "daisy": 1,
+        "dandelion": 1,
+        "rose": 34,
+        "sunflower": 1,
+        "tulip": 6
+      },
+      "per_species_rejected": {
+        "bearded iris": {
+          "n": 54,
+          "rejected": 53,
+          "rate_ci95": [
+            98.15,
+            90.23,
+            99.67
+          ]
+        },
+        "canterbury bells": {
+          "n": 40,
+          "rejected": 39,
+          "rate_ci95": [
+            97.5,
+            87.12,
+            99.56
+          ]
+        },
+        "clematis": {
+          "n": 100,
+          "rejected": 100,
+          "rate_ci95": [
+            100.0,
+            96.3,
+            100.0
+          ]
+        },
+        "giant white arum lily": {
+          "n": 56,
+          "rejected": 51,
+          "rate_ci95": [
+            91.07,
+            80.74,
+            96.13
+          ]
+        },
+        "pelargonium": {
+          "n": 71,
+          "rejected": 62,
+          "rate_ci95": [
+            87.32,
+            77.63,
+            93.19
+          ]
+        },
+        "poinsettia": {
+          "n": 23,
+          "rejected": 23,
+          "rate_ci95": [
+            100.0,
+            85.69,
+            100.0
+          ]
+        },
+        "primula": {
+          "n": 93,
+          "rejected": 92,
+          "rate_ci95": [
+            98.92,
+            94.16,
+            99.81
+          ]
+        },
+        "snapdragon": {
+          "n": 87,
+          "rejected": 65,
+          "rate_ci95": [
+            74.71,
+            64.67,
+            82.67
+          ]
+        },
+        "toad lily": {
+          "n": 41,
+          "rejected": 38,
+          "rate_ci95": [
+            92.68,
+            80.57,
+            97.48
+          ]
+        },
+        "watercress": {
+          "n": 100,
+          "rejected": 99,
+          "rate_ci95": [
+            99.0,
+            94.55,
+            99.82
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.9863,
+      "top_class_prediction_distribution": {
+        "daisy": 2,
+        "dandelion": 3,
+        "rose": 97,
+        "sunflower": 3,
+        "tulip": 21,
+        "other": 539
+      },
+      "top_class_other_rate": [
+        81.05,
+        77.9,
+        83.85
+      ]
+    },
+    "specialist6/seed_44": {
+      "rejected_as_unknown": [
+        94.29,
+        92.25,
+        95.81
+      ],
+      "given_a_known_class": [
+        5.71,
+        4.19,
+        7.75
+      ],
+      "known_class_distribution": {
+        "daisy": 0,
+        "dandelion": 4,
+        "rose": 24,
+        "sunflower": 5,
+        "tulip": 5
+      },
+      "per_species_rejected": {
+        "bearded iris": {
+          "n": 54,
+          "rejected": 53,
+          "rate_ci95": [
+            98.15,
+            90.23,
+            99.67
+          ]
+        },
+        "canterbury bells": {
+          "n": 40,
+          "rejected": 39,
+          "rate_ci95": [
+            97.5,
+            87.12,
+            99.56
+          ]
+        },
+        "clematis": {
+          "n": 100,
+          "rejected": 100,
+          "rate_ci95": [
+            100.0,
+            96.3,
+            100.0
+          ]
+        },
+        "giant white arum lily": {
+          "n": 56,
+          "rejected": 50,
+          "rate_ci95": [
+            89.29,
+            78.53,
+            95.0
+          ]
+        },
+        "pelargonium": {
+          "n": 71,
+          "rejected": 63,
+          "rate_ci95": [
+            88.73,
+            79.31,
+            94.18
+          ]
+        },
+        "poinsettia": {
+          "n": 23,
+          "rejected": 22,
+          "rate_ci95": [
+            95.65,
+            79.01,
+            99.23
+          ]
+        },
+        "primula": {
+          "n": 93,
+          "rejected": 90,
+          "rate_ci95": [
+            96.77,
+            90.94,
+            98.9
+          ]
+        },
+        "snapdragon": {
+          "n": 87,
+          "rejected": 74,
+          "rate_ci95": [
+            85.06,
+            76.1,
+            91.05
+          ]
+        },
+        "toad lily": {
+          "n": 41,
+          "rejected": 38,
+          "rate_ci95": [
+            92.68,
+            80.57,
+            97.48
+          ]
+        },
+        "watercress": {
+          "n": 100,
+          "rejected": 98,
+          "rate_ci95": [
+            98.0,
+            93.0,
+            99.45
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.9866,
+      "top_class_prediction_distribution": {
+        "daisy": 1,
+        "dandelion": 7,
+        "rose": 63,
+        "sunflower": 6,
+        "tulip": 20,
+        "other": 568
+      },
+      "top_class_other_rate": [
+        85.41,
+        82.53,
+        87.89
+      ]
+    },
+    "paired_species_bootstrap_specialist6_minus_control5": {
+      "seed_42": {
+        "difference_pct": 74.29,
+        "ci95_pct": [
+          68.81,
+          78.52
+        ],
+        "resamples": 10000,
+        "seed": 20261211,
+        "unit": "species"
+      },
+      "seed_43": {
+        "difference_pct": 75.04,
+        "ci95_pct": [
+          69.97,
+          80.8
+        ],
+        "resamples": 10000,
+        "seed": 20261211,
+        "unit": "species"
+      },
+      "seed_44": {
+        "difference_pct": 71.43,
+        "ci95_pct": [
+          65.43,
+          77.73
+        ],
+        "resamples": 10000,
+        "seed": 20261211,
+        "unit": "species"
+      },
+      "mean_of_seeds": {
+        "difference_pct": 73.58,
+        "ci95_pct": [
+          68.73,
+          78.35
+        ],
+        "resamples": 10000,
+        "seed": 20261211,
+        "unit": "species"
+      }
+    },
+    "seed_summary_rejected_pct": {
+      "control5": {
+        "mean": 20.2533,
+        "min": 18.5,
+        "max": 22.86
+      },
+      "specialist6": {
+        "mean": 93.8333,
+        "min": 93.53,
+        "max": 94.29
+      }
+    },
+    "n_images": 665,
+    "n_species": 10,
+    "note": "Specialist-level only (no gate). The Stage 3 gate was trained on these species as flowers, so this cannot establish end-to-end performance."
+  },
+  "C_source_bias_check": {
+    "rule": "variant A FAILS if overall other_rate_difference_pp > 10 OR overall mean_other_probability_difference > 0.10 (strictly greater, mean over seeds)",
+    "status": "project-specific thresholds set before training; NOT established scientific standards",
+    "per_seed": {
+      "seed_42": {
+        "per_species": {
+          "oxeye daisy vs daisy": {
+            "n_oxford": 25,
+            "n_kaggle": 115,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              13.32
+            ],
+            "other_rate_kaggle": [
+              1.74,
+              0.48,
+              6.12
+            ],
+            "other_rate_difference_pp": -1.74,
+            "mean_p_other_oxford": 0.0059,
+            "mean_p_other_kaggle": 0.0148,
+            "mean_p_other_difference": -0.0089,
+            "info_calibrated_rejection_oxford": [
+              4.0,
+              0.71,
+              19.54
+            ],
+            "info_calibrated_rejection_kaggle": [
+              3.48,
+              1.36,
+              8.6
+            ],
+            "info_control5_rejection_difference_pp": -11.3,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "common dandelion vs dandelion": {
+            "n_oxford": 46,
+            "n_kaggle": 157,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              7.71
+            ],
+            "other_rate_kaggle": [
+              0.0,
+              0.0,
+              2.39
+            ],
+            "other_rate_difference_pp": 0.0,
+            "mean_p_other_oxford": 0.0004,
+            "mean_p_other_kaggle": 0.0045,
+            "mean_p_other_difference": -0.0041,
+            "info_calibrated_rejection_oxford": [
+              0.0,
+              0.0,
+              7.71
+            ],
+            "info_calibrated_rejection_kaggle": [
+              2.55,
+              1.0,
+              6.37
+            ],
+            "info_control5_rejection_difference_pp": -3.18,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "rose vs rose": {
+            "n_oxford": 85,
+            "n_kaggle": 117,
+            "other_rate_oxford": [
+              9.41,
+              4.85,
+              17.49
+            ],
+            "other_rate_kaggle": [
+              1.71,
+              0.47,
+              6.02
+            ],
+            "other_rate_difference_pp": 7.7,
+            "mean_p_other_oxford": 0.1099,
+            "mean_p_other_kaggle": 0.0426,
+            "mean_p_other_difference": 0.0673,
+            "info_calibrated_rejection_oxford": [
+              22.35,
+              14.8,
+              32.29
+            ],
+            "info_calibrated_rejection_kaggle": [
+              11.97,
+              7.26,
+              19.09
+            ],
+            "info_control5_rejection_difference_pp": -7.69,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "sunflower vs sunflower": {
+            "n_oxford": 30,
+            "n_kaggle": 110,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              11.35
+            ],
+            "other_rate_kaggle": [
+              0.0,
+              0.0,
+              3.37
+            ],
+            "other_rate_difference_pp": 0.0,
+            "mean_p_other_oxford": 0.0027,
+            "mean_p_other_kaggle": 0.0013,
+            "mean_p_other_difference": 0.0014,
+            "info_calibrated_rejection_oxford": [
+              0.0,
+              0.0,
+              11.35
+            ],
+            "info_calibrated_rejection_kaggle": [
+              0.0,
+              0.0,
+              3.37
+            ],
+            "info_control5_rejection_difference_pp": -6.36,
+            "flag_rate": false,
+            "flag_prob": false
+          }
+        },
+        "overall_other_rate_difference_pp": 1.49,
+        "overall_mean_p_other_difference": 0.0139
+      },
+      "seed_43": {
+        "per_species": {
+          "oxeye daisy vs daisy": {
+            "n_oxford": 25,
+            "n_kaggle": 115,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              13.32
+            ],
+            "other_rate_kaggle": [
+              1.74,
+              0.48,
+              6.12
+            ],
+            "other_rate_difference_pp": -1.74,
+            "mean_p_other_oxford": 0.0133,
+            "mean_p_other_kaggle": 0.0237,
+            "mean_p_other_difference": -0.0104,
+            "info_calibrated_rejection_oxford": [
+              4.0,
+              0.71,
+              19.54
+            ],
+            "info_calibrated_rejection_kaggle": [
+              3.48,
+              1.36,
+              8.6
+            ],
+            "info_control5_rejection_difference_pp": -6.96,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "common dandelion vs dandelion": {
+            "n_oxford": 46,
+            "n_kaggle": 157,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              7.71
+            ],
+            "other_rate_kaggle": [
+              0.0,
+              0.0,
+              2.39
+            ],
+            "other_rate_difference_pp": 0.0,
+            "mean_p_other_oxford": 0.0026,
+            "mean_p_other_kaggle": 0.0067,
+            "mean_p_other_difference": -0.0041,
+            "info_calibrated_rejection_oxford": [
+              0.0,
+              0.0,
+              7.71
+            ],
+            "info_calibrated_rejection_kaggle": [
+              1.27,
+              0.35,
+              4.53
+            ],
+            "info_control5_rejection_difference_pp": -7.64,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "rose vs rose": {
+            "n_oxford": 85,
+            "n_kaggle": 117,
+            "other_rate_oxford": [
+              9.41,
+              4.85,
+              17.49
+            ],
+            "other_rate_kaggle": [
+              3.42,
+              1.34,
+              8.46
+            ],
+            "other_rate_difference_pp": 5.99,
+            "mean_p_other_oxford": 0.1132,
+            "mean_p_other_kaggle": 0.0546,
+            "mean_p_other_difference": 0.0585,
+            "info_calibrated_rejection_oxford": [
+              17.65,
+              11.0,
+              27.1
+            ],
+            "info_calibrated_rejection_kaggle": [
+              12.82,
+              7.93,
+              20.08
+            ],
+            "info_control5_rejection_difference_pp": -4.27,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "sunflower vs sunflower": {
+            "n_oxford": 30,
+            "n_kaggle": 110,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              11.35
+            ],
+            "other_rate_kaggle": [
+              0.0,
+              0.0,
+              3.37
+            ],
+            "other_rate_difference_pp": 0.0,
+            "mean_p_other_oxford": 0.0084,
+            "mean_p_other_kaggle": 0.0121,
+            "mean_p_other_difference": -0.0037,
+            "info_calibrated_rejection_oxford": [
+              3.33,
+              0.59,
+              16.67
+            ],
+            "info_calibrated_rejection_kaggle": [
+              2.73,
+              0.93,
+              7.71
+            ],
+            "info_control5_rejection_difference_pp": -7.27,
+            "flag_rate": false,
+            "flag_prob": false
+          }
+        },
+        "overall_other_rate_difference_pp": 1.06,
+        "overall_mean_p_other_difference": 0.0101
+      },
+      "seed_44": {
+        "per_species": {
+          "oxeye daisy vs daisy": {
+            "n_oxford": 25,
+            "n_kaggle": 115,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              13.32
+            ],
+            "other_rate_kaggle": [
+              1.74,
+              0.48,
+              6.12
+            ],
+            "other_rate_difference_pp": -1.74,
+            "mean_p_other_oxford": 0.0063,
+            "mean_p_other_kaggle": 0.0191,
+            "mean_p_other_difference": -0.0128,
+            "info_calibrated_rejection_oxford": [
+              0.0,
+              0.0,
+              13.32
+            ],
+            "info_calibrated_rejection_kaggle": [
+              4.35,
+              1.87,
+              9.78
+            ],
+            "info_control5_rejection_difference_pp": -12.17,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "common dandelion vs dandelion": {
+            "n_oxford": 46,
+            "n_kaggle": 157,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              7.71
+            ],
+            "other_rate_kaggle": [
+              0.0,
+              0.0,
+              2.39
+            ],
+            "other_rate_difference_pp": 0.0,
+            "mean_p_other_oxford": 0.0009,
+            "mean_p_other_kaggle": 0.0075,
+            "mean_p_other_difference": -0.0066,
+            "info_calibrated_rejection_oxford": [
+              0.0,
+              0.0,
+              7.71
+            ],
+            "info_calibrated_rejection_kaggle": [
+              2.55,
+              1.0,
+              6.37
+            ],
+            "info_control5_rejection_difference_pp": -2.55,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "rose vs rose": {
+            "n_oxford": 85,
+            "n_kaggle": 117,
+            "other_rate_oxford": [
+              12.94,
+              7.38,
+              21.7
+            ],
+            "other_rate_kaggle": [
+              7.69,
+              4.1,
+              13.98
+            ],
+            "other_rate_difference_pp": 5.25,
+            "mean_p_other_oxford": 0.1547,
+            "mean_p_other_kaggle": 0.0758,
+            "mean_p_other_difference": 0.079,
+            "info_calibrated_rejection_oxford": [
+              23.53,
+              15.78,
+              33.57
+            ],
+            "info_calibrated_rejection_kaggle": [
+              13.68,
+              8.6,
+              21.06
+            ],
+            "info_control5_rejection_difference_pp": -4.81,
+            "flag_rate": false,
+            "flag_prob": false
+          },
+          "sunflower vs sunflower": {
+            "n_oxford": 30,
+            "n_kaggle": 110,
+            "other_rate_oxford": [
+              0.0,
+              0.0,
+              11.35
+            ],
+            "other_rate_kaggle": [
+              0.0,
+              0.0,
+              3.37
+            ],
+            "other_rate_difference_pp": 0.0,
+            "mean_p_other_oxford": 0.0031,
+            "mean_p_other_kaggle": 0.0054,
+            "mean_p_other_difference": -0.0023,
+            "info_calibrated_rejection_oxford": [
+              0.0,
+              0.0,
+              11.35
+            ],
+            "info_calibrated_rejection_kaggle": [
+              0.91,
+              0.16,
+              4.97
+            ],
+            "info_control5_rejection_difference_pp": -6.36,
+            "flag_rate": false,
+            "flag_prob": false
+          }
+        },
+        "overall_other_rate_difference_pp": 0.88,
+        "overall_mean_p_other_difference": 0.0143
+      }
+    },
+    "decision": {
+      "mean_over_seeds_other_rate_difference_pp": 1.14,
+      "mean_over_seeds_mean_p_other_difference": 0.0128,
+      "threshold_other_rate_pp": 10,
+      "threshold_mean_p_other": 0.1,
+      "criterion_rate_exceeded": false,
+      "criterion_prob_exceeded": false,
+      "variant_A_fails": false
+    }
+  },
+  "D_unknown_test_second_use": {
+    "control5/seed_42": {
+      "rejected_as_unknown": [
+        13.09,
+        11.41,
+        14.97
+      ],
+      "given_a_known_class": [
+        86.91,
+        85.03,
+        88.59
+      ],
+      "known_class_distribution": {
+        "daisy": 53,
+        "dandelion": 80,
+        "rose": 515,
+        "sunflower": 134,
+        "tulip": 420
+      },
+      "per_species_rejected": {
+        "barbeton daisy": {
+          "n": 126,
+          "rejected": 32,
+          "rate_ci95": [
+            25.4,
+            18.6,
+            33.65
+          ]
+        },
+        "black-eyed susan": {
+          "n": 54,
+          "rejected": 14,
+          "rate_ci95": [
+            25.93,
+            16.12,
+            38.93
+          ]
+        },
+        "blackberry lily": {
+          "n": 48,
+          "rejected": 1,
+          "rate_ci95": [
+            2.08,
+            0.37,
+            10.9
+          ]
+        },
+        "camellia": {
+          "n": 91,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            4.05
+          ]
+        },
+        "canna lily": {
+          "n": 82,
+          "rejected": 6,
+          "rate_ci95": [
+            7.32,
+            3.4,
+            15.06
+          ]
+        },
+        "cautleya spicata": {
+          "n": 50,
+          "rejected": 16,
+          "rate_ci95": [
+            32.0,
+            20.76,
+            45.81
+          ]
+        },
+        "colt's foot": {
+          "n": 84,
+          "rejected": 3,
+          "rate_ci95": [
+            3.57,
+            1.22,
+            9.98
+          ]
+        },
+        "foxglove": {
+          "n": 160,
+          "rejected": 2,
+          "rate_ci95": [
+            1.25,
+            0.34,
+            4.44
+          ]
+        },
+        "gaura": {
+          "n": 67,
+          "rejected": 13,
+          "rate_ci95": [
+            19.4,
+            11.71,
+            30.42
+          ]
+        },
+        "hard-leaved pocket orchid": {
+          "n": 58,
+          "rejected": 14,
+          "rate_ci95": [
+            24.14,
+            14.96,
+            36.53
+          ]
+        },
+        "lenten rose": {
+          "n": 67,
+          "rejected": 16,
+          "rate_ci95": [
+            23.88,
+            15.27,
+            35.33
+          ]
+        },
+        "mexican aster": {
+          "n": 40,
+          "rejected": 18,
+          "rate_ci95": [
+            45.0,
+            30.71,
+            60.17
+          ]
+        },
+        "monkshood": {
+          "n": 46,
+          "rejected": 10,
+          "rate_ci95": [
+            21.74,
+            12.26,
+            35.57
+          ]
+        },
+        "moon orchid": {
+          "n": 40,
+          "rejected": 4,
+          "rate_ci95": [
+            10.0,
+            3.96,
+            23.05
+          ]
+        },
+        "prince of wales feathers": {
+          "n": 40,
+          "rejected": 6,
+          "rate_ci95": [
+            15.0,
+            7.06,
+            29.07
+          ]
+        },
+        "red ginger": {
+          "n": 1,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            79.35
+          ]
+        },
+        "ruby-lipped cattleya": {
+          "n": 75,
+          "rejected": 2,
+          "rate_ci95": [
+            2.67,
+            0.73,
+            9.21
+          ]
+        },
+        "siam tulip": {
+          "n": 39,
+          "rejected": 1,
+          "rate_ci95": [
+            2.56,
+            0.45,
+            13.18
+          ]
+        },
+        "sweet william": {
+          "n": 85,
+          "rejected": 18,
+          "rate_ci95": [
+            21.18,
+            13.84,
+            31.01
+          ]
+        },
+        "sword lily": {
+          "n": 130,
+          "rejected": 5,
+          "rate_ci95": [
+            3.85,
+            1.65,
+            8.69
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.7639
+    },
+    "control5/seed_43": {
+      "rejected_as_unknown": [
+        14.53,
+        12.77,
+        16.49
+      ],
+      "given_a_known_class": [
+        85.47,
+        83.51,
+        87.23
+      ],
+      "known_class_distribution": {
+        "daisy": 72,
+        "dandelion": 86,
+        "rose": 743,
+        "sunflower": 102,
+        "tulip": 179
+      },
+      "per_species_rejected": {
+        "barbeton daisy": {
+          "n": 126,
+          "rejected": 40,
+          "rate_ci95": [
+            31.75,
+            24.26,
+            40.31
+          ]
+        },
+        "black-eyed susan": {
+          "n": 54,
+          "rejected": 15,
+          "rate_ci95": [
+            27.78,
+            17.62,
+            40.89
+          ]
+        },
+        "blackberry lily": {
+          "n": 48,
+          "rejected": 7,
+          "rate_ci95": [
+            14.58,
+            7.25,
+            27.17
+          ]
+        },
+        "camellia": {
+          "n": 91,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            4.05
+          ]
+        },
+        "canna lily": {
+          "n": 82,
+          "rejected": 6,
+          "rate_ci95": [
+            7.32,
+            3.4,
+            15.06
+          ]
+        },
+        "cautleya spicata": {
+          "n": 50,
+          "rejected": 19,
+          "rate_ci95": [
+            38.0,
+            25.86,
+            51.85
+          ]
+        },
+        "colt's foot": {
+          "n": 84,
+          "rejected": 7,
+          "rate_ci95": [
+            8.33,
+            4.1,
+            16.22
+          ]
+        },
+        "foxglove": {
+          "n": 160,
+          "rejected": 4,
+          "rate_ci95": [
+            2.5,
+            0.98,
+            6.25
+          ]
+        },
+        "gaura": {
+          "n": 67,
+          "rejected": 7,
+          "rate_ci95": [
+            10.45,
+            5.15,
+            20.03
+          ]
+        },
+        "hard-leaved pocket orchid": {
+          "n": 58,
+          "rejected": 21,
+          "rate_ci95": [
+            36.21,
+            25.05,
+            49.07
+          ]
+        },
+        "lenten rose": {
+          "n": 67,
+          "rejected": 15,
+          "rate_ci95": [
+            22.39,
+            14.06,
+            33.71
+          ]
+        },
+        "mexican aster": {
+          "n": 40,
+          "rejected": 20,
+          "rate_ci95": [
+            50.0,
+            35.2,
+            64.8
+          ]
+        },
+        "monkshood": {
+          "n": 46,
+          "rejected": 3,
+          "rate_ci95": [
+            6.52,
+            2.24,
+            17.5
+          ]
+        },
+        "moon orchid": {
+          "n": 40,
+          "rejected": 9,
+          "rate_ci95": [
+            22.5,
+            12.32,
+            37.5
+          ]
+        },
+        "prince of wales feathers": {
+          "n": 40,
+          "rejected": 3,
+          "rate_ci95": [
+            7.5,
+            2.58,
+            19.86
+          ]
+        },
+        "red ginger": {
+          "n": 1,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            79.35
+          ]
+        },
+        "ruby-lipped cattleya": {
+          "n": 75,
+          "rejected": 1,
+          "rate_ci95": [
+            1.33,
+            0.24,
+            7.17
+          ]
+        },
+        "siam tulip": {
+          "n": 39,
+          "rejected": 1,
+          "rate_ci95": [
+            2.56,
+            0.45,
+            13.18
+          ]
+        },
+        "sweet william": {
+          "n": 85,
+          "rejected": 21,
+          "rate_ci95": [
+            24.71,
+            16.76,
+            34.83
+          ]
+        },
+        "sword lily": {
+          "n": 130,
+          "rejected": 2,
+          "rate_ci95": [
+            1.54,
+            0.42,
+            5.44
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.7192
+    },
+    "control5/seed_44": {
+      "rejected_as_unknown": [
+        14.24,
+        12.5,
+        16.19
+      ],
+      "given_a_known_class": [
+        85.76,
+        83.81,
+        87.5
+      ],
+      "known_class_distribution": {
+        "daisy": 73,
+        "dandelion": 74,
+        "rose": 608,
+        "sunflower": 144,
+        "tulip": 287
+      },
+      "per_species_rejected": {
+        "barbeton daisy": {
+          "n": 126,
+          "rejected": 31,
+          "rate_ci95": [
+            24.6,
+            17.91,
+            32.8
+          ]
+        },
+        "black-eyed susan": {
+          "n": 54,
+          "rejected": 9,
+          "rate_ci95": [
+            16.67,
+            9.02,
+            28.74
+          ]
+        },
+        "blackberry lily": {
+          "n": 48,
+          "rejected": 7,
+          "rate_ci95": [
+            14.58,
+            7.25,
+            27.17
+          ]
+        },
+        "camellia": {
+          "n": 91,
+          "rejected": 1,
+          "rate_ci95": [
+            1.1,
+            0.19,
+            5.97
+          ]
+        },
+        "canna lily": {
+          "n": 82,
+          "rejected": 11,
+          "rate_ci95": [
+            13.41,
+            7.66,
+            22.45
+          ]
+        },
+        "cautleya spicata": {
+          "n": 50,
+          "rejected": 16,
+          "rate_ci95": [
+            32.0,
+            20.76,
+            45.81
+          ]
+        },
+        "colt's foot": {
+          "n": 84,
+          "rejected": 4,
+          "rate_ci95": [
+            4.76,
+            1.87,
+            11.61
+          ]
+        },
+        "foxglove": {
+          "n": 160,
+          "rejected": 3,
+          "rate_ci95": [
+            1.88,
+            0.64,
+            5.37
+          ]
+        },
+        "gaura": {
+          "n": 67,
+          "rejected": 9,
+          "rate_ci95": [
+            13.43,
+            7.23,
+            23.6
+          ]
+        },
+        "hard-leaved pocket orchid": {
+          "n": 58,
+          "rejected": 19,
+          "rate_ci95": [
+            32.76,
+            22.08,
+            45.58
+          ]
+        },
+        "lenten rose": {
+          "n": 67,
+          "rejected": 18,
+          "rate_ci95": [
+            26.87,
+            17.72,
+            38.52
+          ]
+        },
+        "mexican aster": {
+          "n": 40,
+          "rejected": 13,
+          "rate_ci95": [
+            32.5,
+            20.08,
+            47.98
+          ]
+        },
+        "monkshood": {
+          "n": 46,
+          "rejected": 8,
+          "rate_ci95": [
+            17.39,
+            9.09,
+            30.72
+          ]
+        },
+        "moon orchid": {
+          "n": 40,
+          "rejected": 6,
+          "rate_ci95": [
+            15.0,
+            7.06,
+            29.07
+          ]
+        },
+        "prince of wales feathers": {
+          "n": 40,
+          "rejected": 6,
+          "rate_ci95": [
+            15.0,
+            7.06,
+            29.07
+          ]
+        },
+        "red ginger": {
+          "n": 1,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            79.35
+          ]
+        },
+        "ruby-lipped cattleya": {
+          "n": 75,
+          "rejected": 4,
+          "rate_ci95": [
+            5.33,
+            2.09,
+            12.93
+          ]
+        },
+        "siam tulip": {
+          "n": 39,
+          "rejected": 1,
+          "rate_ci95": [
+            2.56,
+            0.45,
+            13.18
+          ]
+        },
+        "sweet william": {
+          "n": 85,
+          "rejected": 25,
+          "rate_ci95": [
+            29.41,
+            20.79,
+            39.82
+          ]
+        },
+        "sword lily": {
+          "n": 130,
+          "rejected": 6,
+          "rate_ci95": [
+            4.62,
+            2.13,
+            9.7
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.7623
+    },
+    "specialist6/seed_42": {
+      "rejected_as_unknown": [
+        73.39,
+        71.0,
+        75.65
+      ],
+      "given_a_known_class": [
+        26.61,
+        24.35,
+        29.0
+      ],
+      "known_class_distribution": {
+        "daisy": 59,
+        "dandelion": 74,
+        "rose": 113,
+        "sunflower": 90,
+        "tulip": 32
+      },
+      "per_species_rejected": {
+        "barbeton daisy": {
+          "n": 126,
+          "rejected": 49,
+          "rate_ci95": [
+            38.89,
+            30.83,
+            47.61
+          ]
+        },
+        "black-eyed susan": {
+          "n": 54,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            6.64
+          ]
+        },
+        "blackberry lily": {
+          "n": 48,
+          "rejected": 44,
+          "rate_ci95": [
+            91.67,
+            80.45,
+            96.71
+          ]
+        },
+        "camellia": {
+          "n": 91,
+          "rejected": 71,
+          "rate_ci95": [
+            78.02,
+            68.48,
+            85.3
+          ]
+        },
+        "canna lily": {
+          "n": 82,
+          "rejected": 80,
+          "rate_ci95": [
+            97.56,
+            91.54,
+            99.33
+          ]
+        },
+        "cautleya spicata": {
+          "n": 50,
+          "rejected": 46,
+          "rate_ci95": [
+            92.0,
+            81.16,
+            96.85
+          ]
+        },
+        "colt's foot": {
+          "n": 84,
+          "rejected": 7,
+          "rate_ci95": [
+            8.33,
+            4.1,
+            16.22
+          ]
+        },
+        "foxglove": {
+          "n": 160,
+          "rejected": 138,
+          "rate_ci95": [
+            86.25,
+            80.06,
+            90.74
+          ]
+        },
+        "gaura": {
+          "n": 67,
+          "rejected": 34,
+          "rate_ci95": [
+            50.75,
+            39.06,
+            62.35
+          ]
+        },
+        "hard-leaved pocket orchid": {
+          "n": 58,
+          "rejected": 57,
+          "rate_ci95": [
+            98.28,
+            90.86,
+            99.7
+          ]
+        },
+        "lenten rose": {
+          "n": 67,
+          "rejected": 63,
+          "rate_ci95": [
+            94.03,
+            85.63,
+            97.65
+          ]
+        },
+        "mexican aster": {
+          "n": 40,
+          "rejected": 34,
+          "rate_ci95": [
+            85.0,
+            70.93,
+            92.94
+          ]
+        },
+        "monkshood": {
+          "n": 46,
+          "rejected": 45,
+          "rate_ci95": [
+            97.83,
+            88.66,
+            99.62
+          ]
+        },
+        "moon orchid": {
+          "n": 40,
+          "rejected": 39,
+          "rate_ci95": [
+            97.5,
+            87.12,
+            99.56
+          ]
+        },
+        "prince of wales feathers": {
+          "n": 40,
+          "rejected": 28,
+          "rate_ci95": [
+            70.0,
+            54.57,
+            81.93
+          ]
+        },
+        "red ginger": {
+          "n": 1,
+          "rejected": 1,
+          "rate_ci95": [
+            100.0,
+            20.65,
+            100.0
+          ]
+        },
+        "ruby-lipped cattleya": {
+          "n": 75,
+          "rejected": 75,
+          "rate_ci95": [
+            100.0,
+            95.13,
+            100.0
+          ]
+        },
+        "siam tulip": {
+          "n": 39,
+          "rejected": 30,
+          "rate_ci95": [
+            76.92,
+            61.66,
+            87.35
+          ]
+        },
+        "sweet william": {
+          "n": 85,
+          "rejected": 68,
+          "rate_ci95": [
+            80.0,
+            70.28,
+            87.12
+          ]
+        },
+        "sword lily": {
+          "n": 130,
+          "rejected": 106,
+          "rate_ci95": [
+            81.54,
+            74.0,
+            87.27
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.9205,
+      "top_class_prediction_distribution": {
+        "daisy": 79,
+        "dandelion": 76,
+        "rose": 229,
+        "sunflower": 129,
+        "tulip": 99,
+        "other": 771
+      },
+      "top_class_other_rate": [
+        55.75,
+        53.12,
+        58.35
+      ]
+    },
+    "specialist6/seed_43": {
+      "rejected_as_unknown": [
+        73.97,
+        71.59,
+        76.21
+      ],
+      "given_a_known_class": [
+        26.03,
+        23.79,
+        28.41
+      ],
+      "known_class_distribution": {
+        "daisy": 37,
+        "dandelion": 67,
+        "rose": 119,
+        "sunflower": 112,
+        "tulip": 25
+      },
+      "per_species_rejected": {
+        "barbeton daisy": {
+          "n": 126,
+          "rejected": 53,
+          "rate_ci95": [
+            42.06,
+            33.8,
+            50.79
+          ]
+        },
+        "black-eyed susan": {
+          "n": 54,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            6.64
+          ]
+        },
+        "blackberry lily": {
+          "n": 48,
+          "rejected": 46,
+          "rate_ci95": [
+            95.83,
+            86.02,
+            98.85
+          ]
+        },
+        "camellia": {
+          "n": 91,
+          "rejected": 72,
+          "rate_ci95": [
+            79.12,
+            69.68,
+            86.21
+          ]
+        },
+        "canna lily": {
+          "n": 82,
+          "rejected": 77,
+          "rate_ci95": [
+            93.9,
+            86.51,
+            97.37
+          ]
+        },
+        "cautleya spicata": {
+          "n": 50,
+          "rejected": 47,
+          "rate_ci95": [
+            94.0,
+            83.78,
+            97.94
+          ]
+        },
+        "colt's foot": {
+          "n": 84,
+          "rejected": 6,
+          "rate_ci95": [
+            7.14,
+            3.31,
+            14.72
+          ]
+        },
+        "foxglove": {
+          "n": 160,
+          "rejected": 139,
+          "rate_ci95": [
+            86.88,
+            80.77,
+            91.25
+          ]
+        },
+        "gaura": {
+          "n": 67,
+          "rejected": 31,
+          "rate_ci95": [
+            46.27,
+            34.86,
+            58.08
+          ]
+        },
+        "hard-leaved pocket orchid": {
+          "n": 58,
+          "rejected": 57,
+          "rate_ci95": [
+            98.28,
+            90.86,
+            99.7
+          ]
+        },
+        "lenten rose": {
+          "n": 67,
+          "rejected": 60,
+          "rate_ci95": [
+            89.55,
+            79.97,
+            94.85
+          ]
+        },
+        "mexican aster": {
+          "n": 40,
+          "rejected": 36,
+          "rate_ci95": [
+            90.0,
+            76.95,
+            96.04
+          ]
+        },
+        "monkshood": {
+          "n": 46,
+          "rejected": 43,
+          "rate_ci95": [
+            93.48,
+            82.5,
+            97.76
+          ]
+        },
+        "moon orchid": {
+          "n": 40,
+          "rejected": 39,
+          "rate_ci95": [
+            97.5,
+            87.12,
+            99.56
+          ]
+        },
+        "prince of wales feathers": {
+          "n": 40,
+          "rejected": 30,
+          "rate_ci95": [
+            75.0,
+            59.81,
+            85.81
+          ]
+        },
+        "red ginger": {
+          "n": 1,
+          "rejected": 1,
+          "rate_ci95": [
+            100.0,
+            20.65,
+            100.0
+          ]
+        },
+        "ruby-lipped cattleya": {
+          "n": 75,
+          "rejected": 75,
+          "rate_ci95": [
+            100.0,
+            95.13,
+            100.0
+          ]
+        },
+        "siam tulip": {
+          "n": 39,
+          "rejected": 27,
+          "rate_ci95": [
+            69.23,
+            53.58,
+            81.43
+          ]
+        },
+        "sweet william": {
+          "n": 85,
+          "rejected": 79,
+          "rate_ci95": [
+            92.94,
+            85.44,
+            96.72
+          ]
+        },
+        "sword lily": {
+          "n": 130,
+          "rejected": 105,
+          "rate_ci95": [
+            80.77,
+            73.15,
+            86.62
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.921,
+      "top_class_prediction_distribution": {
+        "daisy": 52,
+        "dandelion": 67,
+        "rose": 223,
+        "sunflower": 143,
+        "tulip": 56,
+        "other": 842
+      },
+      "top_class_other_rate": [
+        60.88,
+        58.28,
+        63.42
+      ]
+    },
+    "specialist6/seed_44": {
+      "rejected_as_unknown": [
+        75.7,
+        73.38,
+        77.89
+      ],
+      "given_a_known_class": [
+        24.3,
+        22.11,
+        26.62
+      ],
+      "known_class_distribution": {
+        "daisy": 39,
+        "dandelion": 73,
+        "rose": 81,
+        "sunflower": 130,
+        "tulip": 13
+      },
+      "per_species_rejected": {
+        "barbeton daisy": {
+          "n": 126,
+          "rejected": 43,
+          "rate_ci95": [
+            34.13,
+            26.43,
+            42.77
+          ]
+        },
+        "black-eyed susan": {
+          "n": 54,
+          "rejected": 0,
+          "rate_ci95": [
+            0.0,
+            0.0,
+            6.64
+          ]
+        },
+        "blackberry lily": {
+          "n": 48,
+          "rejected": 48,
+          "rate_ci95": [
+            100.0,
+            92.59,
+            100.0
+          ]
+        },
+        "camellia": {
+          "n": 91,
+          "rejected": 72,
+          "rate_ci95": [
+            79.12,
+            69.68,
+            86.21
+          ]
+        },
+        "canna lily": {
+          "n": 82,
+          "rejected": 79,
+          "rate_ci95": [
+            96.34,
+            89.79,
+            98.75
+          ]
+        },
+        "cautleya spicata": {
+          "n": 50,
+          "rejected": 45,
+          "rate_ci95": [
+            90.0,
+            78.64,
+            95.65
+          ]
+        },
+        "colt's foot": {
+          "n": 84,
+          "rejected": 2,
+          "rate_ci95": [
+            2.38,
+            0.66,
+            8.27
+          ]
+        },
+        "foxglove": {
+          "n": 160,
+          "rejected": 148,
+          "rate_ci95": [
+            92.5,
+            87.35,
+            95.66
+          ]
+        },
+        "gaura": {
+          "n": 67,
+          "rejected": 43,
+          "rate_ci95": [
+            64.18,
+            52.22,
+            74.6
+          ]
+        },
+        "hard-leaved pocket orchid": {
+          "n": 58,
+          "rejected": 57,
+          "rate_ci95": [
+            98.28,
+            90.86,
+            99.7
+          ]
+        },
+        "lenten rose": {
+          "n": 67,
+          "rejected": 63,
+          "rate_ci95": [
+            94.03,
+            85.63,
+            97.65
+          ]
+        },
+        "mexican aster": {
+          "n": 40,
+          "rejected": 35,
+          "rate_ci95": [
+            87.5,
+            73.89,
+            94.54
+          ]
+        },
+        "monkshood": {
+          "n": 46,
+          "rejected": 45,
+          "rate_ci95": [
+            97.83,
+            88.66,
+            99.62
+          ]
+        },
+        "moon orchid": {
+          "n": 40,
+          "rejected": 36,
+          "rate_ci95": [
+            90.0,
+            76.95,
+            96.04
+          ]
+        },
+        "prince of wales feathers": {
+          "n": 40,
+          "rejected": 28,
+          "rate_ci95": [
+            70.0,
+            54.57,
+            81.93
+          ]
+        },
+        "red ginger": {
+          "n": 1,
+          "rejected": 1,
+          "rate_ci95": [
+            100.0,
+            20.65,
+            100.0
+          ]
+        },
+        "ruby-lipped cattleya": {
+          "n": 75,
+          "rejected": 75,
+          "rate_ci95": [
+            100.0,
+            95.13,
+            100.0
+          ]
+        },
+        "siam tulip": {
+          "n": 39,
+          "rejected": 38,
+          "rate_ci95": [
+            97.44,
+            86.82,
+            99.55
+          ]
+        },
+        "sweet william": {
+          "n": 85,
+          "rejected": 75,
+          "rate_ci95": [
+            88.24,
+            79.68,
+            93.48
+          ]
+        },
+        "sword lily": {
+          "n": 130,
+          "rejected": 114,
+          "rate_ci95": [
+            87.69,
+            80.94,
+            92.28
+          ]
+        }
+      },
+      "supplementary_auroc_vs_known_test": 0.9181,
+      "top_class_prediction_distribution": {
+        "daisy": 52,
+        "dandelion": 75,
+        "rose": 188,
+        "sunflower": 166,
+        "tulip": 44,
+        "other": 858
+      },
+      "top_class_other_rate": [
+        62.04,
+        59.45,
+        64.56
+      ]
+    },
+    "paired_species_bootstrap_specialist6_minus_control5": {
+      "seed_42": {
+        "difference_pct": 60.3,
+        "ci95_pct": [
+          43.58,
+          74.66
+        ],
+        "resamples": 10000,
+        "seed": 20261211,
+        "unit": "species"
+      },
+      "seed_43": {
+        "difference_pct": 59.44,
+        "ci95_pct": [
+          41.94,
+          74.22
+        ],
+        "resamples": 10000,
+        "seed": 20261211,
+        "unit": "species"
+      },
+      "seed_44": {
+        "difference_pct": 61.46,
+        "ci95_pct": [
+          44.14,
+          76.26
+        ],
+        "resamples": 10000,
+        "seed": 20261211,
+        "unit": "species"
+      },
+      "mean_of_seeds": {
+        "difference_pct": 60.4,
+        "ci95_pct": [
+          43.27,
+          75.02
+        ],
+        "resamples": 10000,
+        "seed": 20261211,
+        "unit": "species"
+      }
+    },
+    "seed_summary_rejected_pct": {
+      "control5": {
+        "mean": 13.9533,
+        "min": 13.09,
+        "max": 14.53
+      },
+      "specialist6": {
+        "mean": 74.3533,
+        "min": 73.39,
+        "max": 75.7
+      }
+    },
+    "n_images": 1383,
+    "n_species": 20,
+    "disclosure": "unknown_test was used once in Stage 3 (test evaluation of the Stage 3 system); this is its second use and not an untouched independent test.",
+    "end_to_end_with_stage3_gate": {
+      "control5/seed_42": {
+        "known_test": {
+          "n": 647,
+          "gate_rejected": [
+            8.5,
+            6.59,
+            10.9
+          ],
+          "labelled_unknown": [
+            5.1,
+            3.65,
+            7.08
+          ],
+          "given_a_species": [
+            86.4,
+            83.54,
+            88.83
+          ],
+          "correct_species": [
+            79.44,
+            76.16,
+            82.38
+          ],
+          "wrong_species": [
+            6.96,
+            5.24,
+            9.18
+          ]
+        },
+        "unknown_test": {
+          "n": 1383,
+          "gate_rejected": [
+            3.04,
+            2.25,
+            4.08
+          ],
+          "labelled_unknown": [
+            12.51,
+            10.87,
+            14.36
+          ],
+          "given_a_species": [
+            84.45,
+            82.45,
+            86.27
+          ]
+        }
+      },
+      "control5/seed_43": {
+        "known_test": {
+          "n": 647,
+          "gate_rejected": [
+            8.5,
+            6.59,
+            10.9
+          ],
+          "labelled_unknown": [
+            4.48,
+            3.14,
+            6.36
+          ],
+          "given_a_species": [
+            87.02,
+            84.21,
+            89.39
+          ],
+          "correct_species": [
+            78.83,
+            75.51,
+            81.8
+          ],
+          "wrong_species": [
+            8.19,
+            6.32,
+            10.56
+          ]
+        },
+        "unknown_test": {
+          "n": 1383,
+          "gate_rejected": [
+            3.04,
+            2.25,
+            4.08
+          ],
+          "labelled_unknown": [
+            14.1,
+            12.36,
+            16.03
+          ],
+          "given_a_species": [
+            82.86,
+            80.79,
+            84.76
+          ]
+        }
+      },
+      "control5/seed_44": {
+        "known_test": {
+          "n": 647,
+          "gate_rejected": [
+            8.5,
+            6.59,
+            10.9
+          ],
+          "labelled_unknown": [
+            4.17,
+            2.88,
+            6.0
+          ],
+          "given_a_species": [
+            87.33,
+            84.54,
+            89.67
+          ],
+          "correct_species": [
+            80.37,
+            77.13,
+            83.25
+          ],
+          "wrong_species": [
+            6.96,
+            5.24,
+            9.18
+          ]
+        },
+        "unknown_test": {
+          "n": 1383,
+          "gate_rejected": [
+            3.04,
+            2.25,
+            4.08
+          ],
+          "labelled_unknown": [
+            13.52,
+            11.82,
+            15.42
+          ],
+          "given_a_species": [
+            83.44,
+            81.39,
+            85.31
+          ]
+        }
+      },
+      "specialist6/seed_42": {
+        "known_test": {
+          "n": 647,
+          "gate_rejected": [
+            8.5,
+            6.59,
+            10.9
+          ],
+          "labelled_unknown": [
+            4.48,
+            3.14,
+            6.36
+          ],
+          "given_a_species": [
+            87.02,
+            84.21,
+            89.39
+          ],
+          "correct_species": [
+            77.9,
+            74.54,
+            80.93
+          ],
+          "wrong_species": [
+            9.12,
+            7.14,
+            11.59
+          ]
+        },
+        "unknown_test": {
+          "n": 1383,
+          "gate_rejected": [
+            3.04,
+            2.25,
+            4.08
+          ],
+          "labelled_unknown": [
+            71.15,
+            68.71,
+            73.48
+          ],
+          "given_a_species": [
+            25.81,
+            23.58,
+            28.18
+          ]
+        }
+      },
+      "specialist6/seed_43": {
+        "known_test": {
+          "n": 647,
+          "gate_rejected": [
+            8.5,
+            6.59,
+            10.9
+          ],
+          "labelled_unknown": [
+            4.48,
+            3.14,
+            6.36
+          ],
+          "given_a_species": [
+            87.02,
+            84.21,
+            89.39
+          ],
+          "correct_species": [
+            77.9,
+            74.54,
+            80.93
+          ],
+          "wrong_species": [
+            9.12,
+            7.14,
+            11.59
+          ]
+        },
+        "unknown_test": {
+          "n": 1383,
+          "gate_rejected": [
+            3.04,
+            2.25,
+            4.08
+          ],
+          "labelled_unknown": [
+            71.8,
+            69.37,
+            74.11
+          ],
+          "given_a_species": [
+            25.16,
+            22.95,
+            27.52
+          ]
+        }
+      },
+      "specialist6/seed_44": {
+        "known_test": {
+          "n": 647,
+          "gate_rejected": [
+            8.5,
+            6.59,
+            10.9
+          ],
+          "labelled_unknown": [
+            5.41,
+            3.92,
+            7.43
+          ],
+          "given_a_species": [
+            86.09,
+            83.21,
+            88.54
+          ],
+          "correct_species": [
+            76.82,
+            73.41,
+            79.9
+          ],
+          "wrong_species": [
+            9.27,
+            7.27,
+            11.76
+          ]
+        },
+        "unknown_test": {
+          "n": 1383,
+          "gate_rejected": [
+            3.04,
+            2.25,
+            4.08
+          ],
+          "labelled_unknown": [
+            73.54,
+            71.15,
+            75.79
+          ],
+          "given_a_species": [
+            23.43,
+            21.27,
+            25.73
+          ]
+        }
+      }
+    },
+    "stage3_reference_end_to_end": {
+      "unknown_flowers": {
+        "n": 1383,
+        "labelled_unknown": [
+          17.14,
+          15.24,
+          19.21
+        ],
+        "labelled_non_flower": [
+          3.04,
+          2.25,
+          4.08
+        ],
+        "given_a_supported_species": [
+          79.83,
+          77.63,
+          81.86
+        ]
+      },
+      "supported_flowers": {
+        "n": 647,
+        "correct_species": [
+          78.52,
+          75.19,
+          81.51
+        ],
+        "wrong_species": [
+          7.11,
+          5.37,
+          9.35
+        ],
+        "rejected_total": [
+          14.37,
+          11.88,
+          17.29
+        ],
+        "rejected_by_gate": [
+          8.5,
+          6.59,
+          10.9
+        ],
+        "rejected_as_unknown": [
+          5.87,
+          4.31,
+          7.96
+        ]
+      }
+    }
+  },
+  "E_summary": {
+    "other_test_rejected_pct": {
+      "control5": {
+        "mean": 20.2533,
+        "min": 18.5,
+        "max": 22.86
+      },
+      "specialist6": {
+        "mean": 93.8333,
+        "min": 93.53,
+        "max": 94.29
+      }
+    },
+    "other_test_difference_mean_of_seeds": {
+      "difference_pct": 73.58,
+      "ci95_pct": [
+        68.73,
+        78.35
+      ],
+      "resamples": 10000,
+      "seed": 20261211,
+      "unit": "species"
+    },
+    "known_test": {
+      "control5": {
+        "closed_set_accuracy": {
+          "mean": 0.8635,
+          "min": 0.8501,
+          "max": 0.8733
+        },
+        "closed_set_macro_f1": {
+          "mean": 0.8613,
+          "min": 0.8469,
+          "max": 0.8716
+        },
+        "open_set_false_rejection_pct": {
+          "mean": 6.3367,
+          "min": 6.18,
+          "max": 6.49
+        },
+        "open_set_accepted_species_accuracy_pct": {
+          "mean": 90.0967,
+          "min": 88.78,
+          "max": 91.1
+        },
+        "open_set_correct_and_accepted_pct": {
+          "mean": 84.3867,
+          "min": 83.15,
+          "max": 85.47
+        }
+      },
+      "specialist6": {
+        "closed_set_accuracy": {
+          "mean": 0.8686,
+          "min": 0.8671,
+          "max": 0.8702
+        },
+        "closed_set_macro_f1": {
+          "mean": 0.8668,
+          "min": 0.8642,
+          "max": 0.8682
+        },
+        "open_set_false_rejection_pct": {
+          "mean": 5.72,
+          "min": 5.26,
+          "max": 6.34
+        },
+        "open_set_accepted_species_accuracy_pct": {
+          "mean": 87.5967,
+          "min": 87.29,
+          "max": 87.77
+        },
+        "open_set_correct_and_accepted_pct": {
+          "mean": 82.5833,
+          "min": 81.76,
+          "max": 83.15
+        }
+      }
+    },
+    "unknown_test_rejected_pct": {
+      "control5": {
+        "mean": 13.9533,
+        "min": 13.09,
+        "max": 14.53
+      },
+      "specialist6": {
+        "mean": 74.3533,
+        "min": 73.39,
+        "max": 75.7
+      }
+    },
+    "source_bias_variant_A_fails": false
+  },
+  "created": "2026-12-11T00:55:08"
+}

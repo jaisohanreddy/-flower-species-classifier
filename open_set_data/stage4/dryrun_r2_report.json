@@ -1,0 +1,162 @@
+{
+  "manifest": {
+    "stage4_manifest_r2.csv": "8d4e4e9f08f576bea336682b33aa1974ee8363e8a1e63df7b641e89efa193c69",
+    "diagnostic_split_r2.csv": "f05d8dd92cf4d9a95768d79851d21a1984ec24898163f17e78b63b1733229a25"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "planned_runs": [
+    "open_set_data/stage4/runs_r2/specialist6/seed_42",
+    "open_set_data/stage4/runs_r2/specialist6/seed_43",
+    "open_set_data/stage4/runs_r2/specialist6/seed_44",
+    "open_set_data/stage4/runs_r2/control5/seed_42",
+    "open_set_data/stage4/runs_r2/control5/seed_43",
+    "open_set_data/stage4/runs_r2/control5/seed_44"
+  ],
+  "counts": {
+    "specialist6": {
+      "fit": {
+        "daisy": 531,
+        "dandelion": 730,
+        "rose": 542,
+        "sunflower": 505,
+        "tulip": 674,
+        "other": 1947,
+        "total": 4929
+      },
+      "early_stop": {
+        "daisy": 114,
+        "dandelion": 157,
+        "rose": 117,
+        "sunflower": 110,
+        "tulip": 148,
+        "other": 611,
+        "total": 1257
+      }
+    },
+    "control5": {
+      "fit": {
+        "daisy": 531,
+        "dandelion": 730,
+        "rose": 542,
+        "sunflower": 505,
+        "tulip": 674,
+        "total": 2982
+      },
+      "early_stop": {
+        "daisy": 114,
+        "dandelion": 157,
+        "rose": 117,
+        "sunflower": 110,
+        "tulip": 148,
+        "total": 646
+      }
+    }
+  },
+  "class_weights": {
+    "specialist6": {
+      "daisy": 1.5471,
+      "dandelion": 1.1253,
+      "rose": 1.5157,
+      "sunflower": 1.6267,
+      "tulip": 1.2188,
+      "other": 0.4219
+    },
+    "control5": {
+      "daisy": 1.1232,
+      "dandelion": 0.817,
+      "rose": 1.1004,
+      "sunflower": 1.181,
+      "tulip": 0.8849
+    }
+  },
+  "roles_read": {
+    "specialist6": {
+      "fit": [
+        "known_train",
+        "other_train"
+      ],
+      "early_stop": [
+        "known_val",
+        "other_val"
+      ]
+    },
+    "control5": {
+      "fit": [
+        "known_train"
+      ],
+      "early_stop": [
+        "known_val"
+      ]
+    }
+  },
+  "images_decoded": 6186,
+  "model_output_shapes": {
+    "specialist6": [
+      null,
+      6
+    ],
+    "control5": [
+      null,
+      5
+    ]
+  },
+  "fine_tuning": {
+    "specialist6": {
+      "layer": "block_14_expand",
+      "index": 125,
+      "trainable_layers": 10
+    },
+    "control5": {
+      "layer": "block_14_expand",
+      "index": 125,
+      "trainable_layers": 10
+    }
+  },
+  "recipe": {
+    "phase1": {
+      "lr": 0.001,
+      "max_epochs": 30,
+      "patience": 5
+    },
+    "phase2": {
+      "lr": 1e-05,
+      "max_epochs": 20,
+      "patience": 5
+    }
+  },
+  "documented_differences": [
+    "Output layer: 6 units (specialist6) vs 5 units (control5); all other layers identical.",
+    "Training data: specialist6 additionally fits on 1,947 other_train images (28 species).",
+    "Early stopping: specialist6 monitors loss on known_val + other_val (1,257 images); control5 on known_val only (646 images). control5 has no 'other' class to validate.",
+    "Class weights: balanced over 6 classes vs 5 classes, from each variant's own training counts.",
+    "Steps per epoch differ because the training sets differ in size (4,929 vs 2,982 images).",
+    "Versus the original five-class baseline (flower_mobilenet_finetuned.keras): known_train has 2,982 images (eligibility v6) instead of 3,021, the baseline used no class weights, a single seed (42) and augmentation seeded 42 in every layer. control5 is the matched comparison; the original baseline is reference only.",
+    "TensorFlow is not fully deterministic, so a repeated seed may not reproduce a run bit for bit."
+  ],
+  "checks": {
+    "known_fit_ids_identical": true,
+    "known_early_stop_ids_identical": true,
+    "control5_reads_only_known_images": true,
+    "no_test_or_unknown_role_read": true,
+    "no_forbidden_image_by_path_or_sha": true,
+    "permanent_diagnostic_never_read": true,
+    "variant_b_pool_never_read": true,
+    "fit_and_early_stop_disjoint": true,
+    "control5_classes_equal_classes_json": true,
+    "specialist6_first_five_equal_control5_and_last_is_other": true,
+    "known_labels_identical_across_variants": true,
+    "other_label_is_5": true,
+    "all_three_seeds_planned": true,
+    "all_output_dirs_free": true,
+    "augmentation_matches_baseline_except_seed": true,
+    "all_read_images_decode": true,
+    "output_shapes_6_and_5": true,
+    "same_fine_tuning_layers": true
+  },
+  "trained": false,
+  "script_sha256": "5052284b02c5ee6e49d440b6204cd900bab3e865b707e6bfd091729b7686e9cc"
+}

@@ -1,0 +1,60 @@
+{
+  "stage": 4,
+  "protocol_revision": "r2",
+  "frozen_on": "2026-12-10",
+  "manifest": {
+    "stage4_manifest_r2.csv": "8d4e4e9f08f576bea336682b33aa1974ee8363e8a1e63df7b641e89efa193c69",
+    "diagnostic_split_r2.csv": "f05d8dd92cf4d9a95768d79851d21a1984ec24898163f17e78b63b1733229a25"
+  },
+  "seeds": [42, 43, 44],
+  "variants": {
+    "specialist6": "variant A: five species + other; fit known_train + other_train; early stop known_val + other_val",
+    "control5": "matched five-class control; fit known_train; early stop known_val",
+    "variant_B": "not implemented; may only be proposed if variant A fails source_bias_check; would add variant_b_pool to known-class training"
+  },
+  "source_bias_check": {
+    "status": "project-specific thresholds set before training; NOT established scientific standards",
+    "applies_to": "specialist6 (variant A)",
+    "oxford_images": "diagnostic_permanent (186 images)",
+    "kaggle_images": "known_test images of the matching classes",
+    "species_matching": {
+      "oxeye daisy": "daisy",
+      "common dandelion": "dandelion",
+      "rose": "rose",
+      "sunflower": "sunflower"
+    },
+    "excluded_class": "tulip (no Oxford tulip images exist)",
+    "metrics": {
+      "other_rate_difference_pp": "100 * (share of Oxford images with argmax = other - share of matching Kaggle known_test images with argmax = other)",
+      "mean_other_probability_difference": "mean P(other) on Oxford images - mean P(other) on matching Kaggle known_test images"
+    },
+    "aggregation": {
+      "per_species": "each metric for each of the four species",
+      "overall": "unweighted mean of the four per-species differences",
+      "seeds": "computed per seed; the decision uses the mean of the three per-seed overall values"
+    },
+    "failure_rule": "variant A FAILS if overall other_rate_difference_pp > 10 OR overall mean_other_probability_difference > 0.10 (strictly greater, mean over seeds)",
+    "thresholds": {
+      "other_rate_difference_pp": 10,
+      "mean_other_probability_difference": 0.10
+    },
+    "per_species_role": "reported with Wilson 95% intervals and flagged when above a threshold; does not by itself decide failure (25-86 Oxford images per species)",
+    "consequence_fail": "variant B may be proposed for separate approval; variant_b_pool becomes eligible for known-class training",
+    "consequence_pass": "variant B is not run; variant_b_pool stays unused",
+    "immutable": "thresholds, metrics and aggregation must not change after any model result is seen"
+  },
+  "evaluation_boundaries": {
+    "known_train": "fit (both variants)",
+    "other_train": "fit (specialist6 only)",
+    "known_val": "early stopping; operating-threshold calibration",
+    "other_val": "early stopping (specialist6); validation reporting",
+    "unknown_val": "method/operating-point selection only (as in Stage 3)",
+    "known_test": "final evaluation; Kaggle side of the source-bias check",
+    "other_test": "fresh species; final specialist-only evaluation (the Stage 3 gate was trained on these species as flowers)",
+    "unknown_test": "previously used once in Stage 3; secondary result, labelled as its second use; only set used for end-to-end gate results",
+    "diagnostic_permanent": "untouched; source-bias check and final reporting only; never training, augmentation fitting, validation, early stopping, threshold calibration or model selection",
+    "variant_b_pool": "unused unless variant A fails source_bias_check",
+    "hard_negative_reserved": "unused; separate hard-negative experiment",
+    "excluded_unverified_label": "unused (bolero deep blue)"
+  }
+}
