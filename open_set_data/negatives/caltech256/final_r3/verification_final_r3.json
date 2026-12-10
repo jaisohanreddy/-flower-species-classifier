@@ -1,0 +1,279 @@
+{
+  "revision": "r3",
+  "created_on": "2026-12-09",
+  "based_on": "r2",
+  "inputs_sha256": {
+    "open_set_data/negatives/caltech256/final_r2/negatives_final_r2.csv": "3f09a19ce0f2306c5b957a427ce22c222b1dd8c28c5d1c1c02f303c415fdf147",
+    "open_set_data/negatives/caltech256/final_r2/excluded_final_r2.csv": "27d2de4364421e368e3d17bdbfcd533957dfc0be233815178ca2e330c65e77a5",
+    "open_set_data/negatives/caltech256/final_r2/verification_final_r2.json": "fee6d39c55c7d374945a9ceed6b4b6b26b709e5d6f7e761e747c83c4301a094e",
+    "open_set_data/negatives/caltech256/final/phase1_unresolved_decisions.csv": "1e196365204271e2da3aba605631e60ab7d6024b407a97d387034a9d89a7960b",
+    "open_set_data/negatives/caltech256/c2/caltech_image_audit_c2.csv": "574f5045d1cb7b2dcd8b5846f6dc8c525a1cd0a557223c7afc4ef0cfd2515331",
+    "open_set_data/negatives/caltech256/c2/duplicate_candidates_c2.csv": "d4a7e7639a82d49cdc00a43d9921dcd65b254eda1e8e83fbed930590a4b36dc7",
+    "open_set_data/negatives/caltech256/c1/inventory_c1.csv": "68b7501399f6b0cb13b42d8aa54adf9a3e25425f3b8a95cf8974a96cbcaacf7d",
+    "open_set_data/revisions/r03/manifest_r03.csv": "97b46cb699e8439aa9525b793f588420d23b48213d0fcefbb06f71489f5d30c3"
+  },
+  "generator_sha256": "419178036d3470f93a728c93285c4469cdd6962adc0119343ca26ad57f082ac8",
+  "decisions": {
+    "phase1_exclusion": "user decision 2026-12-07",
+    "cap_option": "B (seeded trim), user decision 2026-12-09"
+  },
+  "change": {
+    "removed_phase1": 187,
+    "removed_cap_trim": 6,
+    "backfill": "none"
+  },
+  "cap_trim": {
+    "seed": 42,
+    "removed_in_order": [
+      {
+        "image_path": "open_set_data/negatives/caltech256/raw/256_ObjectCategories/097.harmonica/097_0043.jpg",
+        "review_ref": "N097-25",
+        "category": "097.harmonica",
+        "grayscale": true,
+        "plain_background": true
+      },
+      {
+        "image_path": "open_set_data/negatives/caltech256/raw/256_ObjectCategories/014.blimp/014_0082.jpg",
+        "review_ref": "N014-49",
+        "category": "014.blimp",
+        "grayscale": false,
+        "plain_background": true
+      },
+      {
+        "image_path": "open_set_data/negatives/caltech256/raw/256_ObjectCategories/157.pci-card/157_0098.jpg",
+        "review_ref": "N157-47",
+        "category": "157.pci-card",
+        "grayscale": false,
+        "plain_background": true
+      },
+      {
+        "image_path": "open_set_data/negatives/caltech256/raw/256_ObjectCategories/155.paperclip/155_0049.jpg",
+        "review_ref": "N155-27",
+        "category": "155.paperclip",
+        "grayscale": true,
+        "plain_background": true
+      },
+      {
+        "image_path": "open_set_data/negatives/caltech256/raw/256_ObjectCategories/149.necktie/149_0014.jpg",
+        "review_ref": "N149-06",
+        "category": "149.necktie",
+        "grayscale": false,
+        "plain_background": true
+      },
+      {
+        "image_path": "open_set_data/negatives/caltech256/raw/256_ObjectCategories/097.harmonica/097_0040.jpg",
+        "review_ref": "N097-22",
+        "category": "097.harmonica",
+        "grayscale": false,
+        "plain_background": true
+      }
+    ],
+    "iterations": [
+      {
+        "train_N": 5348,
+        "cap_grayscale": 121,
+        "cap_plain": 261,
+        "grayscale": 122,
+        "plain": 267
+      },
+      {
+        "train_N": 5347,
+        "cap_grayscale": 121,
+        "cap_plain": 261,
+        "grayscale": 121,
+        "plain": 266
+      },
+      {
+        "train_N": 5346,
+        "cap_grayscale": 121,
+        "cap_plain": 261,
+        "grayscale": 121,
+        "plain": 265
+      },
+      {
+        "train_N": 5345,
+        "cap_grayscale": 121,
+        "cap_plain": 261,
+        "grayscale": 121,
+        "plain": 264
+      },
+      {
+        "train_N": 5344,
+        "cap_grayscale": 121,
+        "cap_plain": 261,
+        "grayscale": 120,
+        "plain": 263
+      },
+      {
+        "train_N": 5343,
+        "cap_grayscale": 121,
+        "cap_plain": 261,
+        "grayscale": 120,
+        "plain": 262
+      },
+      {
+        "train_N": 5342,
+        "cap_grayscale": 121,
+        "cap_plain": 261,
+        "grayscale": 120,
+        "plain": 261
+      }
+    ],
+    "rule": "while over a cap: candidates are train images that are grayscale (if grayscale is over) or plain (if plain is over), in categories above the 30 floor, sorted by path; if both caps are over, images that are both are preferred; pick with random.Random(42).choice"
+  },
+  "counts": {
+    "train": 5342,
+    "val": 2157,
+    "test": 2109
+  },
+  "categories": {
+    "train": 126,
+    "val": 44,
+    "test": 43
+  },
+  "categories_removed": [
+    "135.mailbox",
+    "165.pram",
+    "217.tennis-court",
+    "222.tombstone",
+    "245.windmill"
+  ],
+  "changed_categories": {
+    "train|014.blimp": {
+      "r2": 45,
+      "r3": 44
+    },
+    "train|097.harmonica": {
+      "r2": 37,
+      "r3": 35
+    },
+    "train|135.mailbox": {
+      "r2": 36,
+      "r3": 0
+    },
+    "train|149.necktie": {
+      "r2": 37,
+      "r3": 36
+    },
+    "train|155.paperclip": {
+      "r2": 32,
+      "r3": 31
+    },
+    "train|157.pci-card": {
+      "r2": 33,
+      "r3": 32
+    },
+    "train|165.pram": {
+      "r2": 41,
+      "r3": 0
+    },
+    "train|217.tennis-court": {
+      "r2": 42,
+      "r3": 0
+    },
+    "train|222.tombstone": {
+      "r2": 32,
+      "r3": 0
+    },
+    "train|245.windmill": {
+      "r2": 36,
+      "r3": 0
+    }
+  },
+  "statistics": {
+    "train": {
+      "images": 5342,
+      "categories": 126,
+      "grayscale": 120,
+      "grayscale_pct": 2.246,
+      "plain_background": 261,
+      "plain_background_pct": 4.886,
+      "both": 35
+    },
+    "val": {
+      "images": 2157,
+      "categories": 44,
+      "grayscale": 165,
+      "grayscale_pct": 7.65,
+      "plain_background": 331,
+      "plain_background_pct": 15.345,
+      "both": 71
+    },
+    "test": {
+      "images": 2109,
+      "categories": 43,
+      "grayscale": 164,
+      "grayscale_pct": 7.776,
+      "plain_background": 380,
+      "plain_background_pct": 18.018,
+      "both": 120
+    },
+    "val_without_stress_test": {
+      "images": 2108,
+      "categories": 43,
+      "grayscale": 116,
+      "grayscale_pct": 5.503,
+      "plain_background": 331,
+      "plain_background_pct": 15.702,
+      "both": 71
+    }
+  },
+  "strategy_d": {
+    "train_N": 5342,
+    "cap_grayscale": 121,
+    "cap_plain": 261,
+    "floor": 30,
+    "min_train_category": [
+      30,
+      "077.french-horn"
+    ]
+  },
+  "screening_basis": {
+    "ai_visual_screening_c3": 9316,
+    "ai_visual_screening_list_b_pass2_provisional": 187,
+    "ai_visual_screening_c4": 105
+  },
+  "screening_note": "Every negative was screened image-by-image by an AI assistant only; none is human-verified. A 300-image human spot-check (human_review/spotcheck_v1) is pending.",
+  "excluded_by_reason": {
+    "not in candidate pool (List A, unreviewed List B, c2 pool exclusion, or not sampled)": 19491,
+    "Strategy D quota (not selected)": 831,
+    "flower/ambiguous": 255,
+    "List B not sampled (max 50 per category)": 185,
+    "List B flower/ambiguous": 28,
+    "List B pass-2 UNCERTAIN": 10,
+    "List B duplicate candidate linked to another category": 2,
+    "List B pass-2 POSSIBLE_FLOWER": 3,
+    "List B redundant same-category duplicate": 1,
+    "Phase 1 fast-track AI retain; excluded by user decision 2026-12-07": 187,
+    "Strategy D cap trim after Phase 1 exclusion (option B, user decision 2026-12-09, seed 42)": 6
+  },
+  "caltech_images_total": 30607,
+  "checks": {
+    "all_images_readable": true,
+    "sha256_match_inventory_and_disk": true,
+    "subset_of_r2_no_backfill": true,
+    "exactly_187_phase1_removed": true,
+    "exactly_6_trimmed": true,
+    "trimmed_only_from_train": true,
+    "removed_count_consistent": true,
+    "no_r2_exclusion_entered": true,
+    "no_candidate_pair_across_splits": true,
+    "no_candidate_pair_with_both_selected": true,
+    "no_selected_image_linked_to_flower_image": true,
+    "no_sha256_in_two_splits": true,
+    "no_duplicate_sha256_selected": true,
+    "no_sha256_overlap_with_kaggle_oxford": true,
+    "category_disjoint_splits": true,
+    "train_categories_min_30": true,
+    "strategy_d_grayscale_within_cap": true,
+    "strategy_d_plain_within_cap": true,
+    "grayscale_plain_flags_match_pixel_audit": true,
+    "every_negative_names_ai_screening": true,
+    "accounting_complete": true
+  },
+  "outputs_sha256": {
+    "negatives_final_r3.csv": "fc0827b39baaf9c50fc51dfe4521e6328b1b734081bc5b7e0bb3bd360bae2f2e",
+    "excluded_final_r3.csv": "b3e953869088a0cedcfdb9a7d7949f93f0e1228372ede225b069334008cd007e",
+    "changes_r2_to_r3.csv": "faf33a18946215571457ab45b008846114002dba01351812800a5241f21fb462"
+  }
+}

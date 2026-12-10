@@ -34,6 +34,64 @@
 !/open_set_data/stage3/validation_report.json
 !/open_set_data/stage3/test_report.json
 
+# Project reports
+!/FINAL_PROJECT_REPORT.md
+!/RELEASE_AUDIT.md
+
+# Flower gate: training script, its metrics and its frozen input manifests
+# (manifests list file paths, checksums and labels only; no images)
+!/train_gate.py
+!/gate_report.json
+!/open_set_data/README.md
+!/open_set_data/eligibility/
+/open_set_data/eligibility/*
+!/open_set_data/eligibility/v6/
+/open_set_data/eligibility/v6/*
+!/open_set_data/eligibility/v6/eligibility_v6.csv
+!/open_set_data/eligibility/v6/audit_v6.json
+!/open_set_data/negatives/
+/open_set_data/negatives/*
+!/open_set_data/negatives/caltech256/
+/open_set_data/negatives/caltech256/*
+!/open_set_data/negatives/caltech256/final_r3/
+/open_set_data/negatives/caltech256/final_r3/*
+!/open_set_data/negatives/caltech256/final_r3/negatives_final_r3.csv
+!/open_set_data/negatives/caltech256/final_r3/verification_final_r3.json
+!/open_set_data/negatives/caltech256/c2/
+/open_set_data/negatives/caltech256/c2/*
+!/open_set_data/negatives/caltech256/c2/positive_image_stats_c2.csv
+!/open_set_data/manifests/
+/open_set_data/manifests/*
+!/open_set_data/manifests/duplicate_pairs.csv
+
+# Stage 4: outlier-exposure experiment (code, protocol, manifests, calibration
+# and evaluation results; the trained runs in runs_r2/ are not included)
+!/train_stage4.py
+!/open_set_data/stage4/
+/open_set_data/stage4/*
+!/open_set_data/stage4/STAGE4_PROTOCOL.md
+!/open_set_data/stage4/stage4_protocol_r2.json
+!/open_set_data/stage4/build_stage4_manifest.py
+!/open_set_data/stage4/stage4_manifest.csv
+!/open_set_data/stage4/stage4_manifest.json
+!/open_set_data/stage4/build_stage4_manifest_r2.py
+!/open_set_data/stage4/stage4_manifest_r2.csv
+!/open_set_data/stage4/stage4_manifest_r2.json
+!/open_set_data/stage4/diagnostic_split_r2.csv
+!/open_set_data/stage4/source_bias_check.py
+!/open_set_data/stage4/source_bias_report.json
+!/open_set_data/stage4/dryrun_r2_report.json
+!/open_set_data/stage4/calibrate_specialist6_r2.py
+!/open_set_data/stage4/calibration_specialist6_r2.json
+!/open_set_data/stage4/calibrate_control5_r2.py
+!/open_set_data/stage4/calibration_control5_r2.json
+!/open_set_data/stage4/evaluate_stage4_r2.py
+!/open_set_data/stage4/evaluation_r2_predictions.csv
+!/open_set_data/stage4/evaluation_r2_predictions.json
+!/open_set_data/stage4/evaluation_r2_results.json
+!/open_set_data/stage4/evaluation_r2_tables.md
+!/open_set_data/stage4/EVALUATION_STAGE4_R2.md
+
 # Local development log (kept out of the repository)
 /DEVELOPMENT_LOG.md
 

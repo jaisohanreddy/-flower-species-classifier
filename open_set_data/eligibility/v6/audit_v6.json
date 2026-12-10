@@ -1,0 +1,75 @@
+{
+  "eligibility_version": "v6",
+  "created_on": "2026-12-09",
+  "based_on": {
+    "eligibility_v5.csv": "24383697521ea91ccb8c4b2ea6bee4dd0867e5bd016acd5bfcbd0fed158c9a29",
+    "negatives_final_r3.csv": "fc0827b39baaf9c50fc51dfe4521e6328b1b734081bc5b7e0bb3bd360bae2f2e",
+    "verification_final_r3.json": "5a77b533ee18b67724ef0b9d162ccc5bd12d405a98f2d355b9377e38d1c56fbc"
+  },
+  "generator_sha256": "a64dc06fb4cd2ef0fb838d3c64efc2a80b9c595df583308aa51feab5f58f421f",
+  "decisions": {
+    "phase1_exclusion": "user decision 2026-12-07",
+    "cap_option": "B, seeded trim (seed 42), user decision 2026-12-09"
+  },
+  "changes": {
+    "negative->negative": 9608,
+    "negative->not_used_over_cap": 6,
+    "negative->excluded": 187
+  },
+  "gate_by_split": {
+    "train": {
+      "positive": 6876,
+      "negative": 5342,
+      "not_used_held_out": 178,
+      "not_used_over_cap": 651,
+      "pending_duplicate_review": 4,
+      "excluded": 236
+    },
+    "val": {
+      "positive": 2274,
+      "negative": 2157,
+      "not_used_held_out": 9,
+      "not_used_over_cap": 0,
+      "pending_duplicate_review": 3,
+      "excluded": 20
+    },
+    "test": {
+      "positive": 2030,
+      "negative": 2109,
+      "not_used_held_out": 41,
+      "not_used_over_cap": 0,
+      "pending_duplicate_review": 0,
+      "excluded": 17
+    }
+  },
+  "labelled_total": 20788,
+  "negative_screening_basis": {
+    "ai_visual_screening_c3": 9316,
+    "ai_visual_screening_list_b_pass2_provisional": 187,
+    "ai_visual_screening_c4": 105
+  },
+  "provenance_note": "Every negative was screened image-by-image by an AI assistant only; no negative is human-verified. Human decisions: category selection, review policy, the 13 List B exclusions, the Phase 1 exclusion and the cap option. A 300-image human spot-check (open_set_data/human_review/spotcheck_v1) is pending.",
+  "checks": {
+    "row_count_unchanged": true,
+    "unique_paths": true,
+    "non_negative_v5_rows_identical": true,
+    "negative_rows_change_only_role_reason_basis": true,
+    "exactly_187_phase1_excluded": true,
+    "exactly_6_cap_trim_not_used": true,
+    "13_list_b_still_excluded": true,
+    "negatives_equal_r3_manifest": true,
+    "negative_fields_match_r3": true,
+    "every_negative_names_ai_screening": true,
+    "no_row_claims_verification": true,
+    "negatives_category_disjoint": true,
+    "no_sha256_in_two_splits_or_roles": true,
+    "positives_unchanged": true,
+    "pending_groups_still_pending": true,
+    "rose_tulip_canonical_positives": true,
+    "all_labelled_files_exist_match_and_decode": true
+  },
+  "outputs_sha256": {
+    "eligibility_v6.csv": "7948aa557b9e9a3b756a8186f55a8409bd7bea2065b8d38eae2d141363e763ba",
+    "changes_v5_to_v6.csv": "439fe303e6eb1318cd5a66510169e95e8b67f876998930f0613c995b0aa476cc"
+  }
+}
