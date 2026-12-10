@@ -6,7 +6,6 @@ test checks the real dataset against the test-set fingerprint recorded in
 results/evaluation_cnn.json and is skipped when the dataset is not present.
 """
 import hashlib
-import io
 import json
 from collections import Counter
 from pathlib import Path
@@ -18,7 +17,13 @@ from PIL import Image
 
 import flower_data
 import predict
-from flower_data import IMG_SIZE, discover_images, load_split, make_dataset, split_dataset
+from flower_data import (
+    IMG_SIZE,
+    discover_images,
+    load_split,
+    make_dataset,
+    split_dataset,
+)
 
 PROJECT = Path(__file__).resolve().parents[1]
 CLASSES = ["alpha", "beta", "gamma"]
@@ -145,7 +150,7 @@ def test_pipeline_uses_batches_of_32(dataset):
 
 def test_augmentation_is_applied_and_images_are_shuffled(dataset):
     _, paths, labels = discover_images(dataset)
-    marker = lambda images, training: images + 1000.0   # noqa: E731
+    marker = lambda images, training: images + 1000.0
     seen = []
     for batch_images, batch_labels in make_dataset(paths, labels, augmentation=marker):
         assert batch_images.numpy().min() >= 1000.0
