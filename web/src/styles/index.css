@@ -1,0 +1,668 @@
+/*
+ * Global styles and design tokens.
+ *
+ * Fonts (all SIL Open Font License 1.1, self-hosted through Fontsource; no
+ * requests to third-party font servers):
+ * - Headings: Bodoni Moda, a high-contrast Didone with an optical-size axis,
+ *   so hairlines are tuned to each heading size automatically.
+ * - Body and navigation: Geist.
+ * - Figures and file names: Geist Mono.
+ */
+@import '@fontsource-variable/bodoni-moda/opsz.css';
+@import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ colours
+ * Semantic colour variables. Light is the default; dark follows the
+ * operating-system preference. Components use only the Tailwind colour
+ * names defined in @theme below, never raw hex values.
+ *
+ * Accent rule: lavender is the single interactive accent (links, primary
+ * buttons, focus rings). Dusty pink and powder blue are decorative tints
+ * only and never carry text or interaction on their own.
+ */
+:root {
+  --paper: #fbf9f8;          /* page background, warm white */
+  --paper-raised: #fefdfc;   /* raised surfaces */
+  --mist: #f3eff2;           /* quiet lavender-grey surface */
+  --line: #e4dde2;           /* hairlines and borders */
+  --line-strong: #cfc6cd;
+
+  --ink: #231f27;            /* headings */
+  --ink-soft: #4f4855;       /* body text */
+  --ink-muted: #6b6371;      /* secondary text, captions */
+
+  --accent: #6f5f8f;         /* muted lavender, interactive */
+  --accent-strong: #594b78;  /* hover and pressed */
+  --accent-soft: #e9e3f0;    /* tinted backgrounds */
+  --on-accent: #fbf9f8;      /* text on accent */
+
+  --rose: #c4949a;           /* dusty pink, decorative */
+  --rose-soft: #f3e6e6;
+  --sky: #c3d4e3;            /* powder blue, decorative */
+  --sky-soft: #e8eff5;
+
+  --caution: #8a5a2b;        /* notices that need attention */
+  --caution-soft: #f6ece2;
+
+  --shadow-tint: 35 31 39;
+
+  /* Data-visualisation series (validated for colour-vision separation and contrast). */
+  --chart-1: #6a50b0; /* violet */
+  --chart-2: #2e8a68; /* garden green */
+  --chart-grid: #e7e1e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16131a;
+    --paper-raised: #1d1922;
+    --mist: #221e28;
+    --line: #2f2a36;
+    --line-strong: #433c4b;
+
+    --ink: #f1ecf2;
+    --ink-soft: #cfc7d3;
+    --ink-muted: #a59ca9;
+
+    --accent: #bcaedb;
+    --accent-strong: #d0c5e8;
+    --accent-soft: #2c2638;
+    --on-accent: #16131a;
+
+    --rose: #c99aa1;
+    --rose-soft: #2c2226;
+    --sky: #8fa6bb;
+    --sky-soft: #1d242c;
+
+    --caution: #e2b88d;
+    --caution-soft: #2d241b;
+
+    --shadow-tint: 0 0 0;
+
+    --chart-1: #8a70d4;
+    --chart-2: #34a078;
+    --chart-grid: #2c2733;
+  }
+}
+
+/* ------------------------------------------------------------------- theme */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-grid: var(--chart-grid);
+}
+
+@theme {
+  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;
+  --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /*
+   * Type scale. Use the type-* utilities below rather than these directly.
+   * Display sizes are fluid (serif); text sizes are fixed steps (sans).
+   */
+  /* Hero only: a short title (two to four words) set large. */
+  --text-display-hero: clamp(2.875rem, 1.6rem + 5.2vw, 6.5rem);
+  --text-display-hero--line-height: 1.02;
+  --text-display-hero--letter-spacing: -0.018em;
+  --text-display-xl: clamp(2.5rem, 1.55rem + 3.4vw, 4.5rem);
+  --text-display-xl--line-height: 1.06;
+  --text-display-xl--letter-spacing: -0.012em;
+  --text-display-lg: clamp(2.125rem, 1.6rem + 2.1vw, 3.5rem);
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.01em;
+  --text-display-md: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+  --text-display-md--line-height: 1.18;
+  --text-display-md--letter-spacing: -0.006em;
+  --text-display-sm: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --text-display-sm--line-height: 1.25;
+  --text-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-lede--line-height: 1.65;
+
+  /*
+   * Shape rule: interactive controls are full pills (rounded-full);
+   * surfaces such as media frames and notices use --radius-surface.
+   */
+  --radius-surface: 1rem;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-3xl: 1720px;
+}
+
+/* -------------------------------------------------------------------- base */
+@layer base {
+  :root {
+    /* Space reserved by the floating header: 0.75rem + 3.5rem bar + 0.75rem. */
+    --header-height: 5rem;
+    color-scheme: light dark;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Anchored sections stop below the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  /* Smooth scrolling for in-page anchors, only when motion is welcome. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--paper);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  /* One focus style everywhere: visible for keyboard users only. */
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  /* Targets of programmatic focus (main region, anchored sections). */
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ----------------------------------------------------- botanical background
+ * Layers used by BotanicalBackground. Washes use the page colour, so they
+ * lighten the photograph in light mode and darken it in dark mode.
+ */
+@layer components {
+  .botanical-placeholder {
+    position: absolute;
+    inset: -4%;
+    background-position: center;
+    background-size: cover;
+    filter: blur(28px) saturate(0.9);
+  }
+
+  /*
+   * Art direction: phones and portrait screens up to 1200px use the portrait
+   * crop. Must match PORTRAIT_QUERY in BotanicalBackground.tsx.
+   */
+  .botanical-image {
+    object-position: var(--botanical-pos);
+  }
+
+  .botanical-portrait-only {
+    display: none;
+  }
+
+  @media (max-width: 47.99rem), (max-width: 74.99rem) and (orientation: portrait) {
+    .botanical-image {
+      object-position: var(--botanical-pos-mobile);
+    }
+
+    .botanical-portrait-only {
+      display: block;
+    }
+
+    .botanical-landscape-only {
+      display: none;
+    }
+  }
+
+  .botanical-haze {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--paper) 62%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 22%, transparent) 28%,
+      transparent 52%
+    );
+  }
+
+  /* Phones: text sits in the upper half, so the wash runs top to bottom. */
+  .botanical-overlay-soft {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--paper) 84%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 76%, transparent) 46%,
+      color-mix(in srgb, var(--paper) 18%, transparent) 78%,
+      transparent 100%
+    );
+  }
+
+  .botanical-overlay-strong {
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+  }
+
+  /*
+   * Centred text: an elliptical wash behind the middle of the frame that
+   * fades out towards the edges, so the meadow stays visible all around.
+   * Taller and wider on phones, where the text block is narrow and tall.
+   */
+  .botanical-overlay-center {
+    background: radial-gradient(
+      ellipse 96% 48% at 50% 44%,
+      color-mix(in srgb, var(--paper) 88%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 82%, transparent) 50%,
+      color-mix(in srgb, var(--paper) 32%, transparent) 80%,
+      transparent 100%
+    );
+  }
+
+  /* Landscape and wide screens (the complement of the portrait condition). */
+  @media (min-width: 48rem) and (orientation: landscape), (min-width: 75rem) {
+    .botanical-overlay-center {
+      background: radial-gradient(
+        ellipse 58% 44% at 50% 46%,
+        color-mix(in srgb, var(--paper) 86%, transparent) 0%,
+        color-mix(in srgb, var(--paper) 76%, transparent) 48%,
+        color-mix(in srgb, var(--paper) 26%, transparent) 80%,
+        transparent 100%
+      );
+    }
+  }
+
+  /* Wide screens: text sits on the left, so the wash runs left to right. */
+  @media (min-width: 64rem) {
+    .botanical-overlay-soft {
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--paper) 90%, transparent) 0%,
+        color-mix(in srgb, var(--paper) 84%, transparent) 44%,
+        color-mix(in srgb, var(--paper) 40%, transparent) 62%,
+        color-mix(in srgb, var(--paper) 10%, transparent) 74%,
+        transparent 86%
+      );
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .botanical-media {
+      filter: brightness(0.62) saturate(0.85);
+    }
+  }
+
+  /*
+   * Very slow, very small push-in on the photograph (compositor-only). The
+   * foreground flowers carry the main sense of movement.
+   */
+  @keyframes botanical-drift {
+    from {
+      transform: scale(1.01) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.03) translate3d(-0.4%, -0.2%, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .botanical-drift {
+      animation: botanical-drift 70s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    [data-active='false'] .botanical-drift {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* -------------------------------------------------------------- typography
+ * Reusable text styles. Each is a Tailwind utility, so variants work
+ * (md:type-display-lg). Headings: Bodoni Moda at regular weight with
+ * automatic optical sizing. Everything else: Geist.
+ */
+@utility type-display-hero {
+  font-family: var(--font-display);
+  /* Also capped by viewport height, so the hero fits on short laptop screens. */
+  font-size: min(var(--text-display-hero), 10dvh);
+  line-height: var(--text-display-hero--line-height);
+  letter-spacing: var(--text-display-hero--letter-spacing);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  line-height: var(--text-display-xl--line-height);
+  letter-spacing: var(--text-display-xl--letter-spacing);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@utility type-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  line-height: var(--text-display-lg--line-height);
+  letter-spacing: var(--text-display-lg--letter-spacing);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@utility type-display-md {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  line-height: var(--text-display-md--line-height);
+  letter-spacing: var(--text-display-md--letter-spacing);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Small display sizes use medium weight so the hairlines stay visible. */
+@utility type-display-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  line-height: var(--text-display-sm--line-height);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@utility type-lede {
+  font-family: var(--font-sans);
+  font-size: var(--text-lede);
+  line-height: var(--text-lede--line-height);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+@utility type-small {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Spaced capitals: the wordmark and the rare section label. */
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+@utility type-nav {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1;
+  font-weight: 450;
+  letter-spacing: 0.005em;
+}
+
+/* ------------------------------------------------- lavender liquid glass
+ * One material for the navigation bar, the mobile menu and the upload panel:
+ * translucent lavender with a soft top sheen, a delicate lavender ring, a
+ * white inner highlight and a lavender-tinted shadow. Approximates "liquid
+ * glass" with standard CSS (backdrop-filter and layered gradients); it is
+ * not an official Apple material. Falls back to a solid surface without
+ * backdrop-filter support or when reduced transparency is requested.
+ */
+@layer components {
+  :root {
+    --glass-base: linear-gradient(135deg, rgb(244 238 253 / 0.76) 0%, rgb(227 216 247 / 0.68) 55%, rgb(238 230 252 / 0.74) 100%);
+    --glass-base-dense: linear-gradient(135deg, rgb(246 241 253 / 0.95) 0%, rgb(234 225 249 / 0.94) 100%);
+    --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.42) 0%, rgb(255 255 255 / 0) 48%);
+    --glass-ring: rgb(140 118 190 / 0.3);
+    --glass-highlight: rgb(255 255 255 / 0.8);
+    --glass-shadow: 0 16px 36px -20px rgb(86 64 140 / 0.38);
+    /* Interactive states on glass. */
+    --glass-hover: rgb(111 95 143 / 0.1);
+    --glass-active: rgb(255 255 255 / 0.8);
+    --glass-active-ring: rgb(111 95 143 / 0.24);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --glass-base: linear-gradient(135deg, rgb(74 60 112 / 0.6) 0%, rgb(46 37 72 / 0.62) 60%, rgb(62 50 96 / 0.6) 100%);
+      --glass-base-dense: linear-gradient(135deg, rgb(52 42 80 / 0.96) 0%, rgb(38 31 58 / 0.96) 100%);
+      --glass-sheen: linear-gradient(180deg, rgb(225 212 255 / 0.12) 0%, rgb(225 212 255 / 0) 48%);
+      --glass-ring: rgb(188 174 219 / 0.26);
+      --glass-highlight: rgb(225 212 255 / 0.18);
+      --glass-shadow: 0 16px 36px -20px rgb(0 0 0 / 0.65);
+      --glass-hover: rgb(188 174 219 / 0.14);
+      --glass-active: rgb(188 174 219 / 0.24);
+      --glass-active-ring: rgb(208 197 232 / 0.32);
+    }
+  }
+
+  .nav-surface,
+  .glass-panel {
+    background: var(--glass-sheen), var(--glass-base);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 0 0 1px var(--glass-ring),
+      var(--glass-shadow);
+    transition: box-shadow 0.3s var(--ease-out-soft), background-color 0.3s var(--ease-out-soft);
+  }
+
+  /* Panels with text over page content (mobile menu, upload panel) need more opacity. */
+  .nav-surface.nav-surface-dense,
+  .glass-panel {
+    background: var(--glass-sheen), var(--glass-base-dense);
+  }
+
+  /* Pill controls on glass (navigation links, small buttons). */
+  .glass-pill {
+    transition: background-color 0.2s var(--ease-out-soft), color 0.2s var(--ease-out-soft), box-shadow 0.2s var(--ease-out-soft);
+  }
+
+  .glass-pill:hover {
+    background-color: var(--glass-hover);
+  }
+
+  .glass-pill[aria-current='page'],
+  .glass-pill-raised {
+    background-color: var(--glass-active);
+    box-shadow: inset 0 0 0 1px var(--glass-active-ring), 0 1px 2px rgb(86 64 140 / 0.12);
+  }
+
+  .glass-pill-raised:hover {
+    background-color: var(--glass-active);
+    box-shadow: inset 0 0 0 1px var(--accent), 0 1px 2px rgb(86 64 140 / 0.16);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav-surface,
+    .glass-panel {
+      background: var(--glass-base-dense);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .nav-surface,
+    .glass-panel {
+      background: var(--glass-base-dense);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------- meadow flowers
+ * Foreground flowers layered over the photograph (MeadowFlora). The layer
+ * never takes pointer events. Each flower rotates about its stem base and
+ * its head about the stem tip; both are compositor-only transforms.
+ */
+@layer components {
+  .meadow-flora {
+    --meadow-stem: #5a7541;
+    --meadow-leaf: #67844c;
+    position: absolute;
+    inset: 0;
+    z-index: -5;
+    overflow: hidden;
+    pointer-events: none;
+    contain: layout paint;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .meadow-flora {
+      animation: meadow-in 1.4s var(--ease-out-soft) both;
+    }
+  }
+
+  @keyframes meadow-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .meadow-flower {
+    position: absolute;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  .meadow-stem {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+  }
+
+  .meadow-head {
+    position: absolute;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  .meadow-head img {
+    position: absolute;
+    max-width: none;
+    user-select: none;
+  }
+
+  /* Depth of field and atmosphere, matching the photograph. */
+  .meadow-far {
+    filter: blur(1.1px) saturate(0.85) brightness(1.05);
+    opacity: 0.85;
+  }
+
+  .meadow-mid {
+    filter: blur(0.35px);
+    opacity: 0.95;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .meadow-flora {
+      --meadow-stem: #445a33;
+      --meadow-leaf: #4f683c;
+    }
+
+    .meadow-near {
+      filter: brightness(0.62) saturate(0.85);
+    }
+
+    .meadow-mid {
+      filter: blur(0.35px) brightness(0.62) saturate(0.85);
+    }
+
+    .meadow-far {
+      filter: blur(1.1px) brightness(0.6) saturate(0.75);
+    }
+  }
+}
+
+/* --------------------------------------------------------------- utilities */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px rgb(var(--shadow-tint) / 0.04),
+    0 12px 32px -12px rgb(var(--shadow-tint) / 0.12);
+}

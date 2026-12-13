@@ -1,0 +1,104 @@
+import { Link } from 'react-router'
+import { pageTitle } from '@/lib/site'
+import { HomeHero } from '@/components/sections/HomeHero'
+import { SourceNote } from '@/components/content/SourceNote'
+import { Container } from '@/components/ui/Container'
+import { Heading } from '@/components/ui/Heading'
+import { Section } from '@/components/ui/Section'
+
+/* Results from README.md and FINAL_PROJECT_REPORT.md; see the Research page for intervals and sources. */
+const STAGES = [
+  {
+    step: '1',
+    title: 'Five-class classifier',
+    anchor: 'baselines',
+    built: 'CNN from scratch, CNN with augmentation, frozen MobileNetV2, fine-tuned MobileNetV2. One fixed split.',
+    measured: 'Test accuracy 67.9% → 86.1%.',
+  },
+  {
+    step: '2',
+    title: 'Flower gate',
+    anchor: 'flower-gate',
+    built: 'Binary MobileNetV2. Threshold set on validation for 5% flower rejection.',
+    measured: 'Test: 4.78% of flowers rejected, 0.24% of non-flowers accepted.',
+  },
+  {
+    step: '3',
+    title: 'Unknown-flower rejection',
+    anchor: 'unknown-flower-rejection',
+    built: 'Softmax entropy, selected from five scores on validation.',
+    measured: '17.7% of unseen test species rejected.',
+  },
+  {
+    step: '4',
+    title: 'Outlier exposure',
+    anchor: 'outlier-exposure',
+    built: 'Six-class model with an "other flower" class against a matched five-class control. 3 seeds; protocol fixed before training.',
+    measured: 'Fresh unseen species rejected: 93.5–94.3% vs 18.5–22.9%. Accepted-species accuracy about 2.5 points lower.',
+  },
+] as const
+
+const PRACTICES = [
+  'Thresholds and methods chosen on validation; each test set evaluated once',
+  'SHA-256 checksums on every image, versioned data-role manifests',
+  'Duplicate and near-duplicate audit across splits',
+  'Confidence intervals, paired tests and species-level bootstrap',
+  'Predeclared protocol and failure rule for the final experiment',
+  '78 unit tests that run without the dataset or trained weights',
+] as const
+
+export function HomePage() {
+  return (
+    <>
+      <title>{pageTitle()}</title>
+
+      <HomeHero />
+
+      {/* Opaque and positioned, so it slides over the fixed meadow. */}
+      <Section aria-labelledby="stages-title" className="relative border-t border-line bg-paper">
+        <Container width="wide">
+          <Heading id="stages-title" size="md" className="max-w-2xl">
+            Stages
+          </Heading>
+          <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:mt-14">
+            {STAGES.map((stage) => (
+              <li key={stage.anchor} className="border-t border-line pt-6">
+                <h3 className="flex items-baseline gap-3 text-lg font-semibold">
+                  <span className="font-display text-display-sm text-accent tabular" aria-hidden="true">{stage.step}</span>
+                  <Link to={`/research#${stage.anchor}`} className="transition-colors duration-300 hover:text-accent-strong">
+                    {stage.title}
+                  </Link>
+                </h3>
+                <dl className="mt-3 grid gap-2 leading-relaxed">
+                  <div>
+                    <dt className="type-caption font-medium text-ink-muted">Built</dt>
+                    <dd className="max-w-[56ch] text-ink-soft">{stage.built}</dd>
+                  </div>
+                  <div>
+                    <dt className="type-caption font-medium text-ink-muted">Measured</dt>
+                    <dd className="max-w-[56ch] font-medium text-ink">{stage.measured}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-16 rounded-surface border border-line bg-paper-raised/60 p-6 md:p-8">
+            <Heading as="h2" size="sm">
+              Validation
+            </Heading>
+            <ul className="mt-5 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+              {PRACTICES.map((p) => (
+                <li key={p} className="type-small flex gap-2.5 text-ink-soft">
+                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <SourceNote paths={['README.md', 'FINAL_PROJECT_REPORT.md', 'RELEASE_AUDIT.md']} className="mt-3" />
+        </Container>
+      </Section>
+    </>
+  )
+}

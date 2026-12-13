@@ -102,6 +102,22 @@
 /data/flowers/*
 !/data/flowers/README.txt
 
+# Portfolio website: source, public assets, config and docs are tracked;
+# dependencies, build output, local env files and caches are not.
+# (web/.gitignore adds the standard Vite rules on top of these.)
+!/web/
+/web/node_modules/
+/web/dist/
+/web/dist-ssr/
+/web/build/
+/web/coverage/
+/web/.vite/
+/web/*.tsbuildinfo
+/web/**/.env
+/web/**/.env.*
+/web/**/*.local
+/web/**/*.log
+
 # Safety nets, even inside allowed folders
 .DS_Store
 __pycache__/
