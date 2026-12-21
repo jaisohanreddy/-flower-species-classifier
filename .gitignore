@@ -102,6 +102,12 @@
 /data/flowers/*
 !/data/flowers/README.txt
 
+# Local inference API for the website: source and docs only.
+# (Model weights stay excluded by the safety nets at the end of this file.)
+!/api/
+/api/**/.env
+/api/**/.env.*
+
 # Portfolio website: source, public assets, config and docs are tracked;
 # dependencies, build output, local env files and caches are not.
 # (web/.gitignore adds the standard Vite rules on top of these.)
