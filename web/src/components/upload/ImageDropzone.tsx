@@ -8,6 +8,12 @@ interface SelectedImage {
   file: File
   /** Object URL for the local preview; revoked when replaced or removed. */
   url: string
+  /**
+   * 'decoding' until the browser has decoded the preview, 'ready' afterwards.
+   * The file is only reported to the page once it reaches 'ready', so an
+   * image the browser cannot decode never starts a prediction.
+   */
+  status: 'decoding' | 'ready'
   width?: number
   height?: number
 }
@@ -33,6 +39,11 @@ const smallPill =
  * then a local preview with Replace and Remove. This component only reports
  * the chosen file; the request to the local inference API is made by the page.
  *
+ * A file is reported only after three things hold: its type and size pass,
+ * and the browser has decoded it into the preview. A file that fails to
+ * decode is refused here and never reaches the page, so no prediction is
+ * started for it.
+ *
  * The panel keeps one fixed height in every state, so choosing or removing a
  * file never shifts the surrounding layout.
  */
@@ -45,6 +56,9 @@ export function ImageDropzone({ onFileChange, busy = false, className }: ImageDr
   const [error, setError] = useState<string | null>(null)
   const [dragging, setDragging] = useState(false)
   const [announcement, setAnnouncement] = useState('')
+  // The preview currently being decoded. A load or error event whose URL is no
+  // longer this one belongs to a superseded selection and is ignored.
+  const activeUrlRef = useRef<string | null>(null)
 
   // Release the preview's memory when the image is replaced or removed.
   const imageUrl = image?.url
@@ -77,9 +91,11 @@ export function ImageDropzone({ onFileChange, busy = false, className }: ImageDr
       return
     }
     setError(null)
-    setImage({ file, url: URL.createObjectURL(file) })
+    const url = URL.createObjectURL(file)
+    activeUrlRef.current = url
+    // Reported to the page only once the preview decodes; see onPreviewLoad.
+    setImage({ file, url, status: 'decoding' })
     setAnnouncement(`Selected ${file.name}.`)
-    onFileChange?.(file)
   }
 
   function onInputChange(event: ChangeEvent<HTMLInputElement>) {
@@ -89,6 +105,7 @@ export function ImageDropzone({ onFileChange, busy = false, className }: ImageDr
   }
 
   function remove() {
+    activeUrlRef.current = null
     setImage(null)
     setError(null)
     setAnnouncement('Image removed.')
@@ -96,10 +113,28 @@ export function ImageDropzone({ onFileChange, busy = false, className }: ImageDr
     requestAnimationFrame(() => inputRef.current?.focus())
   }
 
-  function onDecodeError() {
+  /** The preview decoded: the file is real, so the page may classify it. */
+  function onPreviewLoad(selected: SelectedImage, element: HTMLImageElement) {
+    // A load from a preview that has already been replaced must not start a
+    // prediction for an image the visitor is no longer looking at.
+    if (selected.url !== activeUrlRef.current || selected.status === 'ready') return
+    const { naturalWidth: width, naturalHeight: height } = element
+    setImage((current) =>
+      current?.url === selected.url ? { ...current, status: 'ready', width, height } : current,
+    )
+    onFileChange?.(selected.file)
+  }
+
+  /** The browser could not decode the file: refuse it without any request. */
+  function onPreviewError(selected: SelectedImage) {
+    // An error from a superseded preview must not discard the newer image.
+    if (selected.url !== activeUrlRef.current) return
+    activeUrlRef.current = null
     setImage(null)
     setError(PROBLEM_MESSAGES.decode)
     setAnnouncement(PROBLEM_MESSAGES.decode)
+    // Clears any result still shown for a previously accepted image. When no
+    // file had been reported this is a no-op: the page's state is already null.
     onFileChange?.(null)
   }
 
@@ -156,15 +191,16 @@ export function ImageDropzone({ onFileChange, busy = false, className }: ImageDr
           )}
         >
           <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-mist sm:size-auto sm:h-full sm:aspect-square">
+            {/* Keyed by the object URL, so replacing the image mounts a fresh
+                element. The previous one is detached with its in-flight decode,
+                and its events can no longer reach a handler. */}
             <img
+              key={image.url}
               src={image.url}
               alt={`Preview of ${image.file.name}`}
               className="size-full object-cover"
-              onLoad={(event) => {
-                const { naturalWidth: width, naturalHeight: height } = event.currentTarget
-                setImage((current) => (current?.url === image.url ? { ...current, width, height } : current))
-              }}
-              onError={onDecodeError}
+              onLoad={(event) => onPreviewLoad(image, event.currentTarget)}
+              onError={() => onPreviewError(image)}
             />
           </div>
 
@@ -184,7 +220,11 @@ export function ImageDropzone({ onFileChange, busy = false, className }: ImageDr
               </p>
             ) : (
               <p id={hintId} className="type-caption mt-2 text-ink-soft">
-                {busy ? 'Classifying\u2026' : 'Classified by the model running on this computer.'}
+                {image.status === 'decoding'
+                  ? 'Checking the image\u2026'
+                  : busy
+                    ? 'Classifying\u2026'
+                    : 'Classified by the model running on this computer.'}
               </p>
             )}
             <div className="mt-2.5 flex flex-nowrap gap-1.5 sm:mt-3 sm:gap-2">

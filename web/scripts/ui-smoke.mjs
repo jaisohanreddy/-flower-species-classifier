@@ -370,6 +370,27 @@ async function main() {
   const settled = () => cdp.waitFor(page, `${RESULT} && !document.body.innerText.includes('Classifying')`,
     { timeout: 60000, label: 'a settled result' })
 
+  /**
+   * Run `action` and wait for the prediction it triggers to finish.
+   *
+   * Waiting on the rendered result alone is not a barrier: the upload panel
+   * reports a file only once the browser has decoded its preview, so for a
+   * moment after choosing an image the previous result is still on screen and
+   * nothing says 'Classifying' yet. Counting completed requests is exact.
+   */
+  const awaitPrediction = async (action, timeout = 90000) => {
+    const before = net.finished.length
+    await action()
+    const started = Date.now()
+    while (net.finished.length === before) {
+      if (Date.now() - started > timeout) {
+        throw new Error('timed out waiting for a prediction to complete')
+      }
+      await sleep(100)
+    }
+    await settled()
+  }
+
   await cdp.waitFor(page, `!!document.querySelector('input[type=file]')`, { label: 'the app to mount' })
 
   // ------------------------------------------------- 1. upload and predict
@@ -378,8 +399,7 @@ async function main() {
     (await text()).includes('Test previous models'))
   check('Specialist6 is the default model', (await cdp.evaluate(page, MODEL)) === 'Specialist6',
     String(await cdp.evaluate(page, MODEL)))
-  await cdp.setFiles(page, 'input[type=file]', [FLOWER])
-  await settled()
+  await awaitPrediction(() => cdp.setFiles(page, 'input[type=file]', [FLOWER]))
   check('a prediction is rendered', (await cdp.evaluate(page, RESULT)) === true)
   check('the result section is labelled "Your image"',
     (await cdp.evaluate(page, `document.querySelector('#result-title')?.textContent`)) === 'Your image')
@@ -389,6 +409,10 @@ async function main() {
     (await cdp.evaluate(page, `[...document.querySelectorAll('#result-title ~ * li')].length >= 6`)) === true)
   check('the live-prediction boundary is stated',
     (await text()).includes('not an evaluation result'))
+  // Pixel dimensions are only rendered once the preview's load event has run,
+  // which is also what releases the file to the page.
+  check('the preview decoded before the prediction was requested',
+    /\d+ × \d+ px/.test(await text()))
   await cdp.screenshot(page, '01-desktop-result')
 
   // ------------------------------------------------------ 2. model switching
@@ -446,8 +470,7 @@ async function main() {
   // --------------------------------- 5. rapid switching, no stale result
   section('5. Rapid model switching and stale-result protection')
   await latency(0)
-  await cdp.setFiles(page, 'input[type=file]', [FLOWER])
-  await settled()
+  await awaitPrediction(() => cdp.setFiles(page, 'input[type=file]', [FLOWER]))
   if (!(await cdp.evaluate(page, `${RADIOS}.length===3`))) {
     await cdp.evaluate(page, `[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Test previous models'))?.click()`)
     await cdp.waitFor(page, `${RADIOS}.length===3`)
@@ -494,8 +517,7 @@ async function main() {
 
   // ------------------------------------------- 7. unknown-flower distinction
   section('7. Unknown-flower wording describes the actual mechanism')
-  await cdp.setFiles(page, 'input[type=file]', [UNKNOWN])
-  await settled()
+  await awaitPrediction(() => cdp.setFiles(page, 'input[type=file]', [UNKNOWN]))
   const unknownText = await text()
   if (/not a supported species/i.test(unknownText)) {
     check('Specialist6 names an explicit other-flower class',
@@ -510,8 +532,7 @@ async function main() {
   section('8. Gate-rejection wording and its frozen citation')
   const darkPath = join(ARTIFACTS, 'non-flower.png')
   writeFileSync(darkPath, greyPng(400, 300, 22))
-  await cdp.setFiles(page, 'input[type=file]', [darkPath])
-  await settled()
+  await awaitPrediction(() => cdp.setFiles(page, 'input[type=file]', [darkPath]))
   const gateText = await text()
   if (/rejected by the flower gate/i.test(gateText)) {
     check('the heading attributes the judgement to the gate',
@@ -565,19 +586,31 @@ async function main() {
   const corruptText = await text()
   check('a corrupt image is refused locally, with the upload panel\u2019s own message',
     corruptText.includes('That file could not be read as an image. Please choose another one.'))
-  // ImageDropzone reports the file as soon as its type and size pass, so a
-  // request is sent before the <img> preview reveals the file cannot be
-  // decoded. Clearing the file then supersedes that request and the reply is
-  // discarded. What must hold either way is that nothing from it is shown.
+  // The file is reported to the page only once the browser has decoded the
+  // preview, so a file it cannot decode never reaches the API at all.
+  check('no prediction request is sent for a corrupt image',
+    net.started.size === 0, `requests=${net.started.size}`)
   check('no prediction result or error is displayed for a corrupt image',
     (await cdp.evaluate(page, RESULT)) === false
     && !corruptText.includes('This image could not be classified'),
-    `resultPanel=${await cdp.evaluate(page, RESULT)} requests=${net.started.size}`)
+    `resultPanel=${await cdp.evaluate(page, RESULT)}`)
+
+  // A corrupt preview's error must not reach the image chosen straight after
+  // it. Whichever order the two events land in, the valid image must win.
+  resetNet()
+  await awaitPrediction(async () => {
+    await cdp.setFiles(page, 'input[type=file]', [corruptPath])
+    await cdp.setFiles(page, 'input[type=file]', [FLOWER])
+  })
+  check('a corrupt image replaced at once does not discard the valid one',
+    (await cdp.evaluate(page, RESULT)) === true
+    && (await text()).includes('white-cosmos-front.webp'))
+  check('exactly one prediction ran, for the valid image',
+    net.finished.length === 1, `started=${net.started.size} finished=${net.finished.length}`)
 
   // ------------------------------------------------- 11. responsive layout
   section('11. Responsive layout')
-  await cdp.setFiles(page, 'input[type=file]', [FLOWER])
-  await settled()
+  await awaitPrediction(() => cdp.setFiles(page, 'input[type=file]', [FLOWER]))
   for (const [width, height, label] of [[390, 844, 'mobile 390x844'], [1440, 900, 'desktop 1440x900']]) {
     await cdp.viewport(page, width, height, width < 500)
     await sleep(900)
@@ -603,8 +636,7 @@ async function main() {
   check('no element is running a CSS animation',
     (await cdp.evaluate(page, `[...document.querySelectorAll('*')].every(el=>{const a=getComputedStyle(el).animationName;return a==='none'||a===''})`)) === true,
     await cdp.evaluate(page, `[...new Set([...document.querySelectorAll('*')].map(el=>getComputedStyle(el).animationName).filter(a=>a&&a!=='none'))].join(',')`))
-  await cdp.setFiles(page, 'input[type=file]', [FLOWER])
-  await settled()
+  await awaitPrediction(() => cdp.setFiles(page, 'input[type=file]', [FLOWER]))
   check('prediction still works under reduced motion', (await cdp.evaluate(page, RESULT)) === true)
   await cdp.screenshot(page, '06-reduced-motion')
 
