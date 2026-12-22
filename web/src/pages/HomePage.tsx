@@ -1,5 +1,12 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { usePrediction } from '@/hooks/usePrediction'
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { DEFAULT_PIPELINE } from '@/lib/pipelines'
+import type { PipelineId } from '@/lib/predict-api'
 import { pageTitle } from '@/lib/site'
+import { ModelSelector } from '@/components/demo/ModelSelector'
+import { PredictionPanel } from '@/components/demo/PredictionPanel'
 import { HomeHero } from '@/components/sections/HomeHero'
 import { SourceNote } from '@/components/content/SourceNote'
 import { Container } from '@/components/ui/Container'
@@ -48,11 +55,59 @@ const PRACTICES = [
 ] as const
 
 export function HomePage() {
+  const [file, setFile] = useState<File | null>(null)
+  const [pipeline, setPipeline] = useState<PipelineId>(DEFAULT_PIPELINE)
+  const { state, retry } = usePrediction(file, pipeline)
+  const resultRef = useRef<HTMLDivElement>(null)
+  const reducedMotion = usePrefersReducedMotion()
+  // Bring the first result for an image into view once; switching models
+  // afterwards must not yank the page around.
+  const scrolledRef = useRef(false)
+
+  // Declared before the scroll effect so it runs first when the image changes.
+  useEffect(() => {
+    scrolledRef.current = false
+  }, [file])
+
+  useEffect(() => {
+    if (state.status !== 'success' || scrolledRef.current) return
+    scrolledRef.current = true
+    resultRef.current?.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }, [state.status, reducedMotion])
+
   return (
     <>
       <title>{pageTitle()}</title>
 
-      <HomeHero />
+      <HomeHero
+        onImageChange={setFile}
+        busy={state.status === 'loading'}
+        uploadFooter={<ModelSelector value={pipeline} onChange={setPipeline} />}
+      />
+
+      {/* First opaque section: it slides over the fixed meadow. The wrapper
+          carries the scroll target, because Section's props exclude `ref`. */}
+      {state.status !== 'idle' ? (
+        <div ref={resultRef}>
+          <Section
+            aria-labelledby="result-title"
+            spacing="tight"
+            className="relative border-t border-line bg-paper"
+          >
+            <Container>
+              <Heading id="result-title" size="md">
+                Your image
+              </Heading>
+              <div className="mt-8">
+                <PredictionPanel state={state} onRetry={retry} />
+              </div>
+            </Container>
+          </Section>
+        </div>
+      ) : null}
 
       {/* Opaque and positioned, so it slides over the fixed meadow. */}
       <Section aria-labelledby="stages-title" className="relative border-t border-line bg-paper">

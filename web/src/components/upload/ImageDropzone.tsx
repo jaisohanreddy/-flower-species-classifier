@@ -13,8 +13,14 @@ interface SelectedImage {
 }
 
 interface ImageDropzoneProps {
-  /** Called with the chosen file, or null when it is removed. No upload happens here. */
+  /** Called with the chosen file, or null when it is removed. */
   onFileChange?: (file: File | null) => void
+  /**
+   * True while a prediction is running. It only changes the caption: Replace
+   * and Remove stay enabled, because cancelling a running prediction is the
+   * point, not something to prevent.
+   */
+  busy?: boolean
   className?: string
 }
 
@@ -24,13 +30,13 @@ const smallPill =
 
 /**
  * Image picker for the home hero: drag and drop, click or keyboard to browse,
- * then a local preview with Replace and Remove. The image never leaves the
- * browser in this component; inference is connected separately.
+ * then a local preview with Replace and Remove. This component only reports
+ * the chosen file; the request to the local inference API is made by the page.
  *
  * The panel keeps one fixed height in every state, so choosing or removing a
  * file never shifts the surrounding layout.
  */
-export function ImageDropzone({ onFileChange, className }: ImageDropzoneProps) {
+export function ImageDropzone({ onFileChange, busy = false, className }: ImageDropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const dragDepth = useRef(0)
   const inputId = useId()
@@ -178,7 +184,7 @@ export function ImageDropzone({ onFileChange, className }: ImageDropzoneProps) {
               </p>
             ) : (
               <p id={hintId} className="type-caption mt-2 text-ink-soft">
-                Kept on this device.<span className="hidden sm:inline"> Live classification is not enabled yet.</span>
+                {busy ? 'Classifying\u2026' : 'Classified by the model running on this computer.'}
               </p>
             )}
             <div className="mt-2.5 flex flex-nowrap gap-1.5 sm:mt-3 sm:gap-2">

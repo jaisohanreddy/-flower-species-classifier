@@ -121,6 +121,9 @@
 /web/*.tsbuildinfo
 /web/**/.env
 /web/**/.env.*
+# The committed template is the one exception; every real env file above it
+# (.env, .env.local, .env.production, ...) stays ignored.
+!/web/.env.example
 /web/**/*.local
 /web/**/*.log
 

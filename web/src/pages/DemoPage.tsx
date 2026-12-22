@@ -22,9 +22,11 @@ export function DemoPage() {
       <PageIntro title="Demo">
         <div className="flex flex-wrap items-center gap-3">
           <Button to="/" icon={<ArrowRightIcon className="size-4" />}>
-            Choose an image
+            Classify an image
           </Button>
-          <p className="type-small text-ink-soft">Live classification is not enabled yet. Uploads are previewed locally.</p>
+          <p className="type-small text-ink-soft">
+            Runs on the home page, against the models on this computer.
+          </p>
         </div>
       </PageIntro>
 

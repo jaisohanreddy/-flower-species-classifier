@@ -2,7 +2,7 @@
 
 The portfolio website for the research project in the parent folder. Built with React 19, Vite 8, TypeScript 7, Tailwind CSS 4 and React Router 8.
 
-This folder is self-contained. It reads nothing from, and writes nothing to, the research code, models or results in the parent folder.
+The site talks to the local inference API in [`../api`](../api) over HTTP for live predictions. It never reads model weights, checkpoints or research results from the parent folder directly: every figure on the Research and Models pages is a value copied into `src/content/research.ts`, and every live prediction arrives as JSON from the API.
 
 ## Commands
 
@@ -17,7 +17,59 @@ npm run typecheck  # TypeScript only
 npm run lint       # oxlint, warnings fail
 ```
 
-`npm run lint` passes file paths to oxlint explicitly. The repository's root `.gitignore` is an allow-list that does not yet include `web/`, and oxlint skips git-ignored folders even with `--no-ignore`.
+For live predictions, start the inference API from the repository root in a
+second terminal:
+
+```bash
+python -m api.run --port 8000
+```
+
+`vite.config.ts` proxies `/api` to `http://127.0.0.1:8000`, so the browser
+reaches it same-origin. The API binds localhost only and sends no CORS headers.
+Without it running, the upload panel still previews images and the demo reports
+that the classifier did not respond.
+
+`npm run lint` passes file paths to oxlint explicitly, because oxlint skips git-ignored folders even with `--no-ignore` and the repository's root `.gitignore` is an allow-list that excludes anything it does not name.
+
+## Browser smoke test
+
+```bash
+npm run smoke
+```
+
+`scripts/ui-smoke.mjs` drives real Chrome over the DevTools Protocol and checks
+the live demo end to end: upload and prediction, switching between the three
+models, cancellation when the image or model changes mid-request,
+stale-result protection, error presentation, keyboard access to the selector,
+responsive layout, reduced motion, and that the botanical hero still renders
+with the selector in place. It adds **no dependencies** — it uses Node's
+built-in `WebSocket` and `fetch`.
+
+**Prerequisites**
+
+| Need | Why |
+|---|---|
+| `npm install` in `web/` | the script starts the Vite dev server itself |
+| Google Chrome or Chromium | the browser under test; set `CHROME_PATH` if it is installed somewhere unusual |
+| The trained checkpoints in the repository root | the script starts `python -m api.run`, which refuses to serve without them |
+| Python with the project requirements | set `PYTHON` to override; it defaults to `../.venv/bin/python`, then `python3` |
+
+No dataset is required. The upload fixtures are this site's own licensed
+meadow photographs from `src/assets/meadow-flowers`, never Kaggle or Oxford
+images, so the test runs from a clean checkout.
+
+**What it starts and cleans up.** It reuses an inference API already listening
+on port 8000 and otherwise starts one; it always starts Vite on port 5174 and
+Chrome on debugging port 9333. Every process it starts is terminated on exit,
+including on failure or Ctrl-C. Override the ports with `SMOKE_API_PORT`,
+`SMOKE_WEB_PORT` and `SMOKE_CDP_PORT` — but note that `vite.config.ts` proxies
+`/api` to port 8000, so changing `SMOKE_API_PORT` alone will not work.
+
+**Exit codes:** `0` all assertions passed, `1` an assertion or the harness
+failed, `2` the environment is misconfigured (bad port, missing `CHROME_PATH`).
+
+Screenshots go to a temporary directory, never into the repository; the path is
+printed at the end of every run and is worth opening when something fails.
 
 ## Structure
 

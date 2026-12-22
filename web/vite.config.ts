@@ -6,6 +6,13 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: {
+      // The inference API (api/run.py) binds 127.0.0.1 and sends no CORS
+      // headers, so the browser must reach it same-origin through this proxy.
+      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: false },
+    },
+  },
   resolve: {
     alias: {
       // Mirrored by "paths" in tsconfig.app.json.
