@@ -20,10 +20,11 @@ Full results, with confidence intervals for every stage, are in [`FINAL_PROJECT_
 | Component | Status |
 |---|---|
 | CNN baseline, CNN + augmentation, MobileNetV2 frozen and fine-tuned (`train*.py`) | Completed, evaluated |
-| Command-line prediction (`predict.py`) and local web app (`path.py`) | Working (five-class classifier) |
+| Command-line prediction (`predict.py`) and the original local app (`path.py`) | Working (five-class classifier, no gate and no rejection) |
 | Flower gate (`train_gate.py`) | Completed, evaluated |
 | Stage 3 open-set system (`predict.py --open-set`) | Working; weak on unseen species |
-| Stage 4 six-class model (`train_stage4.py`) | Completed and evaluated. **Evaluation only**: not yet part of `predict.py` or the web app |
+| Stage 4 six-class model (`train_stage4.py`) | Completed and evaluated. **Not part of `predict.py`**, which still runs Stage 3 |
+| Inference API (`api/`) and website demo (`web/`) | Working, **localhost only**. Three selectable configurations: Specialist6 (Stage 4) as the default, the fine-tuned MobileNetV2 (Stage 3), and the augmented CNN. Separate code from `predict.py` and `path.py`, which are unchanged |
 
 **Trained model files (`*.keras`) are not distributed**; licensing checks are pending (see [Data, models and licences](#data-models-and-licences)). The training scripts recreate them.
 
@@ -165,7 +166,7 @@ Full results: `open_set_data/stage4/EVALUATION_STAGE4_R2.md` and `evaluation_r2_
 ├── train_mobilenet_finetune.py  MobileNetV2 fine-tuning
 ├── evaluate_cnn.py              evaluation-only script for the two CNNs
 ├── predict.py                   command-line prediction (closed set and --open-set)
-├── path.py                      local Flask web app (closed set)
+├── path.py                      the original local Flask app (closed set; unchanged)
 ├── train_gate.py                flower gate (writes flower_gate.keras, gate_threshold.json, gate_report.json)
 ├── gate_threshold.json  gate_report.json
 ├── open_set.py                  open-set pipeline used by predict.py --open-set
@@ -174,6 +175,8 @@ Full results: `open_set_data/stage4/EVALUATION_STAGE4_R2.md` and `evaluation_r2_
 ├── evaluate_open_set.py         Stage 3 one-time test evaluation
 ├── train_stage4.py              Stage 4 training (specialist6 and control5)
 ├── classes.json
+├── api/                         local inference API serving three configurations (see api/README.md)
+├── web/                         the website, including the live demo (see web/README.md)
 ├── results/                     Part 1 metrics, reports and training curves
 ├── open_set_data/               frozen manifests, Stage 3 and Stage 4 protocols and results
 │   └── README.md                which images to download, and where to put them
@@ -206,10 +209,22 @@ python train_mobilenet.py           # -> flower_mobilenet.keras
 python train_mobilenet_finetune.py  # -> flower_mobilenet_finetuned.keras
 python evaluate_cnn.py              # needs flower_model.keras and flower_model_v2.keras
 python predict.py path/to/flower.jpg --model finetuned
-python path.py --port 5001          # web app at http://127.0.0.1:5001
+python path.py --port 5001          # the original five-class app at http://127.0.0.1:5001
 ```
 - **`--model` options:** `original`, `v2`, `mobilenet`, `finetuned`, or a `.keras` file name.
 - **Ports on macOS:** port 5000 may be taken by AirPlay, so use `--port 5001`.
+- **`predict.py` and `path.py` are the research tools** and are unaffected by the website. `path.py`
+  serves one five-class model with no gate and no rejection; the website demo is a separate service.
+
+**The website demo (localhost only):**
+```bash
+python -m api.run --port 8000       # inference API: three configurations
+cd web && npm install && npm run dev # site at http://localhost:5173, proxying /api
+```
+- **Default configuration:** Specialist6 (Stage 4, seed 42). The fine-tuned MobileNetV2 (Stage 3) and
+  the augmented CNN can be selected in the demo for comparison.
+- **Not for public deployment:** the weights derive from ImageNet-pretrained MobileNetV2 and that
+  licensing question is unresolved (see [Data, models and licences](#data-models-and-licences)).
 
 **Parts 2–3: gate and Stage 3 open-set system:**
 ```bash

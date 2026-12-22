@@ -157,7 +157,7 @@ All figures, tables, charts and code excerpts on the site come from `src/content
 - **Code excerpts** are verbatim line ranges from the repository (file, lines and a GitHub link are shown). If the research code changes, re-check that each excerpt still matches its line range.
 - **Results chart** (`ResultBars`) draws test accuracy as bars on a 0–100% scale, with the value and its published 95% interval printed beside each bar and a tooltip on each bar. It uses `--chart-1`, checked for contrast in light and dark mode.
 - **Repository links** are built with `repositoryHref()` in `src/lib/site.ts`: paths ending in `/` link to a directory, and `#L10-L20` links to a line range. Link only files committed to the repository.
-- **Page structure:** Research has five sections (architecture, implementation, experiments and results, open-set recognition, testing and code). Models is a one-minute summary of the final model and links to Research for method and results.
+- **Page structure:** Research has five sections (architecture, implementation, experiments and results, open-set recognition, testing and code). Models is a one-minute summary of the final model and links to Research for method and results. Demo documents the three configurations the live demo can run, which model is the default, and how each one rejects.
 - **Stage 4 thresholds** are shown per seed and never averaged, matching the protocol.
 
 ## Interactive meadow
@@ -254,5 +254,7 @@ The header is a floating lavender liquid-glass pill (`.nav-surface`); the upload
 - **No hand-typed research numbers.** Every figure must come from the frozen files in the parent repository and carry a `SourceNote` naming the file.
 - **No derived statistics.** No averaged seeds, no averaged thresholds, no new intervals.
 - **Visitor predictions are never shown as evaluation results.** The Demo page keeps this boundary visible.
+- **Stage numbers belong to the Research, Models and Demo pages**, never to the demo's model selector, which uses descriptive names (`src/lib/pipelines.ts`).
+- **Describe what the demo actually runs.** Specialist6 (Stage 4) is the default; Stage 3 is one of three options. Any page that describes "the pipeline" must say which configuration it means.
 - **Media:** only footage and images we own or hold a licence for. Never dataset images (Kaggle, Oxford 102, Caltech-256).
 - **Licences:** the code is MIT; images are not, and each keeps its own licence (see `src/assets/README.md` and the footer's Image credits).

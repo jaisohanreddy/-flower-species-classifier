@@ -63,8 +63,8 @@ function FlowDiagram({ steps, caption, sources }: FlowDiagramProps) {
   )
 }
 
-/** The three-way decision in open_set.py, as run by predict.py --open-set. */
-const SYSTEM_STEPS: readonly FlowStep[] = [
+/** Stage 3's three-way decision in open_set.py, as run by predict.py --open-set. */
+const STAGE3_STEPS: readonly FlowStep[] = [
   { title: 'Input image', detail: 'Pillow validates the file.' },
   { title: 'Preprocessing', detail: 'TensorFlow decode, EXIF rotation, bilinear resize to 128 × 128. Pixels stay 0–255.' },
   { title: 'Flower gate', detail: 'Binary MobileNetV2 with a sigmoid output. Rejected below 0.8841.', exit: 'Not a flower' },
@@ -81,15 +81,16 @@ const MODEL_STEPS: readonly FlowStep[] = [
   { title: 'Dense 5, softmax', detail: 'One probability per class, in the order of classes.json.' },
 ]
 
-/** The full system: what predict.py --open-set runs. */
+/** Stage 3: the pipeline open_set.py implements. One of the demo's three options. */
 export function PipelineDiagram() {
   return (
     <FlowDiagram
-      steps={SYSTEM_STEPS}
+      steps={STAGE3_STEPS}
       caption={
         <>
-          <code className="font-mono">open_set.py</code>, run by <code className="font-mono">predict.py --open-set</code>. The Stage 4 model
-          is evaluation only and not part of this pipeline.
+          The Stage 3 pipeline in <code className="font-mono">open_set.py</code>, run by{' '}
+          <code className="font-mono">predict.py --open-set</code>. The demo offers it as one of three
+          configurations; its default is the Stage 4 Specialist6 model, which rejects on a different score.
         </>
       }
       sources={['open_set.py', 'predict.py', 'gate_threshold.json', 'open_set_data/stage3/open_set_config.json']}

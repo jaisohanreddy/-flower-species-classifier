@@ -120,6 +120,38 @@ export const STAGE4 = {
   sources: ['open_set_data/stage4/evaluation_r2_results.json', 'open_set_data/stage4/EVALUATION_STAGE4_R2.md'],
 }
 
+/**
+ * The Stage 4 checkpoint the live demo serves by default, and its frozen
+ * operating point. One seed, never averaged across seeds, matching the
+ * protocol's rule that thresholds are per seed.
+ *
+ * open_set_data/stage4/calibration_specialist6_r2.json
+ */
+export const SPECIALIST6_LIVE = {
+  seed: 42,
+  /** Rounded for display, like the other thresholds on this site. */
+  pOtherThreshold: 0.0853,
+  /** The value the API reads and compares against; never rounded in the decision. */
+  pOtherThresholdExact: 0.08527981862425804,
+  source: 'open_set_data/stage4/calibration_specialist6_r2.json',
+}
+
+/**
+ * Stage 4 limitations, copied from EVALUATION_STAGE4_R2.md: the blockquote in
+ * section 3 and the bullets of section 6. Wording follows the frozen report;
+ * nothing here is derived or recalculated.
+ */
+export const STAGE4_LIMITATIONS: readonly string[] = [
+  'Specialist-level only, without the gate. The Stage 3 gate was trained on these species as flowers, so this set can\u2019t establish end-to-end performance.',
+  'Source confound remains. Every “other” training, validation and test image comes from Oxford, and every known image from Kaggle. High rejection on Oxford other_test could still partly reflect source; it can\u2019t be fully separated with this data.',
+  'Lookalike species aren\u2019t rejected. Black-eyed susan and colt\u2019s foot pass as supported species, and the nine flagged look-alike species were held out of this experiment.',
+  'known_val was used twice: for early stopping and for setting the threshold.',
+  'unknown_test is a second use. other_test is specialist-only and has 10 species, 3 of them small (23\u201341 images).',
+  'Three seeds; TensorFlow is not fully deterministic.',
+] as const
+
+export const STAGE4_LIMITATION_SOURCES = ['open_set_data/stage4/EVALUATION_STAGE4_R2.md']
+
 /* ---------------------------------------------------------- code excerpts */
 
 export interface CodeExcerpt {

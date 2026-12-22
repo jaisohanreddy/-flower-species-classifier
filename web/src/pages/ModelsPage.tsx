@@ -1,5 +1,13 @@
 import { ArrowRightIcon } from '@phosphor-icons/react'
-import { FINAL_MODEL, FIVE_CLASS_MODELS, GATE, KAGGLE, RESULT_SOURCES, STAGE3 } from '@/content/research'
+import {
+  FINAL_MODEL,
+  FIVE_CLASS_MODELS,
+  GATE,
+  KAGGLE,
+  RESULT_SOURCES,
+  SPECIALIST6_LIVE,
+  STAGE3,
+} from '@/content/research'
 import { pageTitle } from '@/lib/site'
 import { Notice } from '@/components/content/Notice'
 import { PageIntro } from '@/components/content/PageIntro'
@@ -96,9 +104,21 @@ export function ModelsPage() {
             Open-set recognition
           </Heading>
           <p className="type-body mt-4 max-w-[64ch]">
+            <span className="font-medium text-ink">Stage 3</span> —{' '}
             <code className="font-mono text-[0.9em]">predict.py --open-set</code>: a flower gate rejects non-flowers (score below{' '}
             {GATE.threshold}); softmax entropy above {STAGE3.entropyThreshold} returns “unknown flower”.
           </p>
+          <p className="type-body mt-3 max-w-[64ch]">
+            <span className="font-medium text-ink">Stage 4</span> — Specialist6 keeps the same gate but
+            replaces the entropy step with a six-class model whose sixth class is “other flower”,
+            rejected when P(other) is above {SPECIALIST6_LIVE.pOtherThreshold} (seed{' '}
+            {SPECIALIST6_LIVE.seed}; thresholds are per seed and never averaged). It is not part of{' '}
+            <code className="font-mono text-[0.9em]">predict.py</code>; the local demo serves it by default.
+          </p>
+          <SourceNote
+            paths={['gate_threshold.json', 'open_set_data/stage3/open_set_config.json', SPECIALIST6_LIVE.source]}
+            className="mt-3"
+          />
           <div className="mt-6">
             <Button to="/research#open-set" variant="secondary" icon={<ArrowRightIcon className="size-4" />}>
               Method and results

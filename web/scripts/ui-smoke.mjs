@@ -26,6 +26,11 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { deflateSync } from 'node:zlib'
 import { setTimeout as sleep } from 'node:timers/promises'
+// The frozen-research module, loaded directly (Node strips the types). The
+// Demo page is asserted against these values rather than against literals
+// copied into this file, so the page and the research source cannot drift
+// apart without failing here.
+import { GATE, SPECIALIST6_LIVE, STAGE3, STAGE4_LIMITATIONS } from '../src/content/research.ts'
 
 const WEB = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const ROOT = resolve(WEB, '..')
@@ -618,6 +623,70 @@ async function main() {
   check('the selector sits inside the hero content block',
     (await cdp.evaluate(page, `(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Test previous models'));return !!b && !!b.closest('section') && b.closest('section')===document.querySelector('section')})()`)) === true)
   await cdp.screenshot(page, '07-hero')
+
+  // ---------------------- 14. the Demo page documents what the demo runs
+  section('14. Demo page documents the three configurations')
+  await cdp.send('Page.navigate', { url: `${ORIGIN}/demo` }, page)
+  await cdp.waitFor(page, `!!document.querySelector('#demo-configurations')`,
+    { timeout: 30000, label: 'the Demo page to load' })
+  const demoText = await text()
+  /** innerText of the configuration card naming `name`, or null. */
+  const configCard = (name) => cdp.evaluate(page,
+    `(()=>{const h=document.querySelector('#demo-configurations');if(!h)return null;`
+    + `const li=[...h.closest('section').querySelectorAll('li')]`
+    + `.find(n=>n.innerText.includes(${JSON.stringify(name)}));return li?li.innerText:null})()`)
+
+  const pOther = String(SPECIALIST6_LIVE.pOtherThreshold)
+  const entropy = String(STAGE3.entropyThreshold)
+  const gate = String(GATE.threshold)
+
+  check('the Demo page names Specialist6 as the default',
+    /Specialist6[\s\S]{0,80}by default/i.test(demoText))
+
+  const specialistCard = await configCard('Specialist6')
+  const mobilenetCard = await configCard('Fine-tuned MobileNetV2')
+  const cnnCard = await configCard('Augmented CNN')
+  check('all three configurations are documented',
+    Boolean(specialistCard && mobilenetCard && cnnCard))
+
+  // The two rejecting models must never be described with each other's score.
+  check(`Specialist6 is documented with P(other) > ${pOther} and not with entropy`,
+    Boolean(specialistCard?.includes(pOther)) && !specialistCard?.includes(entropy),
+    `card=${JSON.stringify(specialistCard)}`)
+  check(`the fine-tuned MobileNetV2 is documented with entropy > ${entropy} and not with P(other)`,
+    Boolean(mobilenetCard?.includes(entropy)) && !mobilenetCard?.includes(pOther),
+    `card=${JSON.stringify(mobilenetCard)}`)
+  check('the Augmented CNN is documented as rejecting nothing, with no threshold',
+    Boolean(cnnCard?.toLowerCase().includes('nothing is ever rejected'))
+    && !cnnCard?.includes(pOther) && !cnnCard?.includes(entropy),
+    `card=${JSON.stringify(cnnCard)}`)
+  check(`both gated configurations cite the gate threshold ${gate}`,
+    Boolean(specialistCard?.includes(gate)) && Boolean(mobilenetCard?.includes(gate)))
+
+  // Stage labels belong on this page (the selector keeps descriptive names).
+  // innerText uppercases them through CSS, so match case-insensitively.
+  check('the default is labelled Stage 4 and the older pipeline Stage 3',
+    /stage 4/i.test(demoText) && /stage 3/i.test(demoText))
+  check('the pipeline diagram is scoped to Stage 3',
+    /stage 3 pipeline/i.test(demoText))
+
+  // D1 regression guard: this claim was false once and must not return.
+  check('the retracted "Stage 4 is evaluation only" claim is absent',
+    !/evaluation only|not part of this pipeline/i.test(demoText))
+
+  const missingLimitations = STAGE4_LIMITATIONS.filter((line) => !demoText.includes(line))
+  check(`all ${STAGE4_LIMITATIONS.length} frozen Stage 4 limitations are shown`,
+    missingLimitations.length === 0, `missing=${JSON.stringify(missingLimitations)}`)
+  check('the second-use evaluation disclosure is shown',
+    /unknown_test is a second use/i.test(demoText))
+
+  check('the Stage 4 limitations cite their frozen evaluation report',
+    (await cdp.evaluate(page, `[...document.querySelectorAll('a')].some(a=>`
+      + `a.textContent.includes('EVALUATION_STAGE4_R2.md') && a.href.includes('github.com'))`)) === true)
+  check('the Specialist6 threshold cites its frozen calibration file',
+    (await cdp.evaluate(page, `[...document.querySelectorAll('a')].some(a=>`
+      + `a.textContent.includes(${JSON.stringify(SPECIALIST6_LIVE.source)}) && a.href.includes('github.com'))`)) === true)
+  await cdp.screenshot(page, '08-demo-page')
 }
 
 const startedAt = Date.now()
