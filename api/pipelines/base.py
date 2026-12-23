@@ -8,7 +8,12 @@ import logging
 import threading
 
 from api import config
-from api.errors import IntegrityError, InvariantViolation, PipelineUnavailable
+from api.errors import (
+    IntegrityError,
+    InvariantViolation,
+    MissingArtefact,
+    PipelineUnavailable,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +26,7 @@ LOAD_ERROR_MESSAGES = {
     "warm_up": "Warm-up failed.",
 }
 INTEGRITY_ERROR_MESSAGE = "A frozen artefact failed its integrity check."
+MISSING_ARTEFACT_MESSAGE = "A required model or configuration file is missing. See the repository README."
 
 
 class PipelineState:
@@ -161,8 +167,12 @@ class Pipeline:
             self.state.load_error = None
         except Exception as error:                     # logged, then recorded; never raised
             logger.exception("pipeline %s failed during %s", self.id, phase)
-            self.state.load_error = (INTEGRITY_ERROR_MESSAGE if isinstance(error, IntegrityError)
-                                     else LOAD_ERROR_MESSAGES[phase])
+            if isinstance(error, MissingArtefact):
+                self.state.load_error = MISSING_ARTEFACT_MESSAGE
+            elif isinstance(error, IntegrityError):
+                self.state.load_error = INTEGRITY_ERROR_MESSAGE
+            else:
+                self.state.load_error = LOAD_ERROR_MESSAGES[phase]
         return self.state.available
 
     def require_available(self):

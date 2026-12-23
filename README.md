@@ -26,7 +26,202 @@ Full results, with confidence intervals for every stage, are in [`FINAL_PROJECT_
 | Stage 4 six-class model (`train_stage4.py`) | Completed and evaluated. **Not part of `predict.py`**, which still runs Stage 3 |
 | Inference API (`api/`) and website demo (`web/`) | Working, **localhost only**. Three selectable configurations: Specialist6 (Stage 4) as the default, the fine-tuned MobileNetV2 (Stage 3), and the augmented CNN. Separate code from `predict.py` and `path.py`, which are unchanged |
 
-**Trained model files (`*.keras`) are not distributed**; licensing checks are pending (see [Data, models and licences](#data-models-and-licences)). The training scripts recreate them.
+**Trained model files (`*.keras`) are not distributed**; licensing checks are pending (see [Data, models and licences](#data-models-and-licences)). The training scripts train new models with the same code and data splits, but they cannot guarantee bit-identical copies of the original audited checkpoints, because TensorFlow training is not fully deterministic (see [Training the models yourself](#training-the-models-yourself)).
+
+## Run it yourself
+
+### What cloning gives you
+
+Cloning this repository **does not give you a working classifier.** It gives
+you everything except the two things inference needs:
+
+| In the repository | Not in the repository |
+|---|---|
+| All source code: training, evaluation, prediction, the inference API, the website | **Trained model weights** (`*.keras`) |
+| Frozen manifests, calibration files, thresholds and evaluation results | **Dataset images** (Kaggle, Oxford 102, Caltech-256) |
+| The full test suite, which runs without weights or data (tests that need them are skipped) | |
+
+The weights are derived from ImageNet-pretrained MobileNetV2 and from datasets
+whose licences are unresolved, so they are **not distributed, not downloadable,
+and there is no process for requesting them.** See
+[Data, models and licences](#data-models-and-licences).
+
+**What this means in practice.** The website demo
+([Running the website demo](#running-the-website-demo)) verifies each
+checkpoint against a recorded SHA-256 and refuses anything else, so it runs
+only with the original checkpoints. If you do not have those, you can still:
+
+- run the test suite — 216 tests, no weights and no dataset needed (the tests
+  that need them are skipped);
+- read the complete research record in `results/` and `open_set_data/`;
+- browse the website's Research and Models pages with `cd web && npm run dev`
+  (the demo will report that the classifier did not respond, which is correct);
+- [train your own models](#training-the-models-yourself) and use them through
+  the research tools.
+
+### Requirements
+
+| | Version | Notes |
+|---|---|---|
+| Python | **3.14.0** | TensorFlow 2.22.0rc0 is a pre-release and is not published for every platform or Python version |
+| Node.js | **22.22 or newer** (24.18 used here, see `web/.node-version`) | Only for the website |
+| Google Chrome | any recent version | Only for `npm run smoke` |
+
+**Tested on macOS only.** Linux and Windows are **unverified** — not known to
+fail, simply never run. The pinned TensorFlow pre-release is the most likely
+obstacle elsewhere.
+
+### Install
+
+```bash
+git clone https://github.com/jaisohanreddy/-flower-species-classifier.git
+cd -flower-species-classifier
+python3 -m venv .venv
+source .venv/bin/activate                        # Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt    # runtime + pytest + ruff
+python -m pytest                                 # 216 tests, no weights needed
+```
+
+If the tests pass, your Python environment is correct.
+
+### Training the models yourself
+
+Everything needed to retrain is in the repository: the training scripts, the
+frozen manifests, and the SHA-256 of every input image. You supply the
+datasets — see [Setup](#setup) for where they go — and follow
+[Usage](#usage) in order. Retraining produces new models; it does not
+reproduce the original audited checkpoints bit for bit.
+
+Models you train yourself work with the research tools:
+
+```bash
+python predict.py photo.jpg --model finetuned    # closed-set, five classes
+python predict.py photo.jpg --open-set           # Stage 3: gate + entropy rejection
+python path.py --port 5001                       # the original five-class app
+```
+
+**The website demo API will refuse them, and this is deliberate.**
+TensorFlow training is not fully deterministic, so a retrained model cannot be
+expected to reproduce the recorded checksum, and the API refuses any checkpoint
+that does not. More importantly, the operating points the
+API applies — the gate threshold, the Stage 3 entropy threshold, the
+Specialist6 P(other) threshold — were each **calibrated against the original
+checkpoints**. They are properties of those specific weights, not constants of
+the method. Applying them to a model you trained would produce numbers that
+look like results and are not. There is no flag to override this.
+
+Serving your own weights properly means recalibrating each operating point on
+your own validation split, then re-running the frozen evaluations to find out
+what your models actually do. That is a research exercise, not a configuration
+step, and the scripts for it are in the repository
+(`calibrate_open_set.py`, `open_set_data/stage4/calibrate_specialist6_r2.py`).
+Every one of them refuses to overwrite a committed result, so you would work on
+a branch and keep your outputs out of the repository.
+
+### Running the website demo
+
+**Requires the original checkpoints.** Everything runs on your own computer and
+no uploaded image leaves your machine.
+
+**1. Check the set-up first**
+
+```bash
+python -m api.run --check
+```
+
+This verifies every model and calibration file, prints what is present, missing
+or different, and exits without starting a server.
+
+**Expected layout:**
+
+```text
+flower_model_v2.keras                 augmented CNN (five-class baseline)
+flower_mobilenet_finetuned.keras      fine-tuned MobileNetV2 (Stage 3)
+flower_gate.keras                     flower gate, used by Stage 3 and Stage 4
+open_set_data/stage4/runs_r2/specialist6/seed_42/
+├── specialist6.keras                 Specialist6 (Stage 4, the default)
+└── classes.json                      its six class names, in order
+```
+
+`classes.json`, `gate_threshold.json`,
+`open_set_data/stage3/open_set_config.json` and
+`open_set_data/stage4/calibration_specialist6_r2.json` are already committed.
+Thresholds are always read from those files and never hard-coded into a
+decision.
+
+**2. Start the inference API** (terminal 1)
+
+```bash
+python -m api.run                # http://127.0.0.1:8000, localhost only
+```
+
+It verifies, loads and warms all three models before accepting a request
+(about 11 seconds on the development Mac, measured with `--check`; other
+machines will differ). Stop it with **Ctrl-C**.
+
+**3. Start the website** (terminal 2)
+
+```bash
+cd web
+npm install
+npm run dev                      # http://localhost:5173
+```
+
+Vite proxies `/api` to `http://127.0.0.1:8000`, so the browser reaches the API
+same-origin and no CORS configuration is needed. Stop it with **Ctrl-C**.
+
+**4. Classify an image.** Open http://localhost:5173 and drop in a photo.
+Specialist6 runs by default; **Test previous models** switches to the
+fine-tuned MobileNetV2 or the augmented CNN.
+
+### Environment variables
+
+None are required, and none change how a model scores an image.
+
+| Variable | Where | Effect |
+|---|---|---|
+| `VITE_API_BASE_URL` | website, build time | Where the API lives. Leave empty for local development, which uses the proxy. |
+| `VITE_STATIC_DEPLOYMENT` | website, build time | `true` builds a site with no inference at all, for public static hosting. |
+| `PYTHON`, `CHROME_PATH`, `SMOKE_API_PORT`, `SMOKE_WEB_PORT`, `SMOKE_STATIC_WEB_PORT`, `SMOKE_CDP_PORT` | `npm run smoke` | Override the interpreter, browser and ports the browser test uses. |
+
+There is no environment variable that relaxes model verification.
+
+### Verifying that predictions are genuine
+
+The demo is wired to real TensorFlow models, and you can confirm it rather than
+take it on trust.
+
+1. **`python -m api.run --check`** compares each checkpoint's SHA-256 with the
+   value recorded for it, and prints both when they differ.
+2. **`curl -s localhost:8000/api/health`** lists, per pipeline, the output shape
+   of every model actually invoked during warm-up — `[1, 6]` for the six-class
+   model, `[1, 1]` for the gate's sigmoid. Those shapes exist only if a forward
+   pass ran.
+3. **Every prediction carries its provenance:** the checkpoint file name and its
+   SHA-256, the class names and where they came from, the exact thresholds
+   applied and the file each came from, and a `decision_path` with the real
+   scores.
+4. **Cross-check against the research code.** `python predict.py photo.jpg
+   --open-set` runs Stage 3 from the command line, independently of the API,
+   and agrees with what the website shows for the fine-tuned MobileNetV2.
+5. **Different images give different scores,** and the three models give
+   different scores for the same image, even when they agree on the species.
+6. **`cd web && npm run smoke`** drives real Chrome against the running stack.
+
+### Troubleshooting
+
+| What you see | What it means |
+|---|---|
+| `A required model or configuration file is missing` / `file not found` | Run `python -m api.run --check` for the list. A missing checkpoint (or Specialist6's `classes.json` beside it) means the weights are not present: see [What cloning gives you](#what-cloning-gives-you). A missing threshold, calibration or root `classes.json` file is part of the repository: restore it from the repository. |
+| `has SHA-256 … expected …` | For a checkpoint: it is not the one this service was calibrated against, its frozen thresholds do not describe it, and it will not be served (see [Training the models yourself](#training-the-models-yourself)). For a committed configuration file: it differs from its audited version; restore it from the repository. |
+| `the default pipeline 'specialist6' is unavailable` | The API will not start without its default model. `--check` says why. |
+| `pip install` cannot find `tensorflow==2.22.0rc0` | It is a pre-release, not built for every platform or Python version. Python 3.14 on macOS is the tested combination. Relaxing the pin may change predictions, so do not commit such a change. |
+| The site loads but says the classifier did not respond | The API is not running, or not on port 8000. The Vite proxy targets `127.0.0.1:8000` specifically. This is also what you see with no weights, and is correct. |
+| Port 5000 already in use | On macOS that is usually AirPlay. Only `path.py` defaults to 5000; the API uses 8000. |
+| `npm run dev` fails on the Node version | Node 22.22 or newer is required; `web/.node-version` names the version used here. |
+| `npm run smoke` reports Chrome was not found | Install Chrome, or set `CHROME_PATH` to its executable. |
+| The upload panel refuses a file | It checks type and size, then whether your browser can decode it. A file failing any of those is never sent to the API. |
 
 ## 1. Five-class classifier
 

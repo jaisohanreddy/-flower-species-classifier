@@ -47,7 +47,8 @@ export function ModelsPage() {
         }
       >
         <Notice title="Model weights are not distributed.">
-          Licensing of the training data and ImageNet weights is unresolved. The training scripts recreate them.
+          Licensing of the training data and ImageNet weights is unresolved. The training scripts train new
+          models, but cannot guarantee bit-identical copies of the original checkpoints.
         </Notice>
       </PageIntro>
 

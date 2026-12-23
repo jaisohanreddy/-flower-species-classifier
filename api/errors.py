@@ -18,6 +18,10 @@ class IntegrityError(ApiError):
     """A checkpoint, threshold, class list or model shape failed verification."""
 
 
+class MissingArtefact(IntegrityError):
+    """A required model or configuration file is not present on disk."""
+
+
 class PipelineUnavailable(ApiError):
     """A pipeline failed verification, loading or warm-up and cannot serve."""
 

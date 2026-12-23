@@ -4,6 +4,7 @@ A small Flask service that exposes three independent inference pipelines over
 one endpoint. It imports the research code and never modifies it.
 
 ```bash
+python -m api.run --check            # verify the model files, then exit
 python -m api.run --port 8000        # binds 127.0.0.1 only
 curl -s localhost:8000/api/health
 curl -s localhost:8000/api/models
@@ -25,6 +26,21 @@ The three chains share exactly one piece of code, `predict.prepare_image`,
 which is re-exported unchanged: decode, bilinear resize to 128×128, pixels kept
 in 0–255. Every model rescales inside itself, so this service must never
 normalise.
+
+## Before the first run
+
+The trained weights are not in this repository and are not distributed. Run
+`python -m api.run --check` first: it reports each model and calibration file
+as OK, CHANGED or MISSING (and each class list, which has no recorded checksum,
+as present or MISSING), then exits without starting a server.
+
+This service runs **only** with the checkpoints it was calibrated against. The
+gate threshold, the Stage 3 entropy threshold and the Specialist6 P(other)
+threshold are properties of those specific weights, not constants of the
+method, so a checkpoint that does not match is refused and there is no way to
+override that. Models you train yourself are used through the research tools
+(`predict.py`, `path.py`) instead — see the repository README, "Training the
+models yourself".
 
 ## What is guaranteed at startup
 

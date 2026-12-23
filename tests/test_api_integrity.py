@@ -9,7 +9,7 @@ import json
 import pytest
 
 from api import config, integrity
-from api.errors import IntegrityError
+from api.errors import IntegrityError, MissingArtefact
 
 # ------------------------------------------------- audited hashes vs the files
 
@@ -92,12 +92,17 @@ def test_stage3_still_selects_entropy():
 # ------------------------------------------------------------------ class lists
 
 def test_class_lists_and_their_order():
-    assert integrity.verify_class_list(
-        config.SPECIALIST6_CLASSES_JSON, config.EXPECTED_SPECIALIST6_CLASSES,
-        "specialist6") == ["daisy", "dandelion", "rose", "sunflower", "tulip", "other"]
+    # The root list is committed, so it is always checked.
     assert integrity.verify_class_list(
         config.ROOT_CLASSES_JSON, config.EXPECTED_KNOWN5_CLASSES, "root") \
         == config.EXPECTED_KNOWN5_CLASSES
+    # Specialist6's list is saved beside its checkpoint by training and is not
+    # distributed, like the checkpoint itself.
+    if not config.SPECIALIST6_CLASSES_JSON.is_file():
+        pytest.skip("specialist6 classes.json not present")
+    assert integrity.verify_class_list(
+        config.SPECIALIST6_CLASSES_JSON, config.EXPECTED_SPECIALIST6_CLASSES,
+        "specialist6") == ["daisy", "dandelion", "rose", "sunflower", "tulip", "other"]
 
 
 def test_every_specialist6_seed_folder_agrees_on_the_class_order():
@@ -113,17 +118,58 @@ def test_every_specialist6_seed_folder_agrees_on_the_class_order():
 # ------------------------------------------------------------- guards misfiring
 
 def test_verify_file_rejects_a_changed_file(tmp_path):
-    path = tmp_path / "x.bin"
+    path = tmp_path / "x.json"
     path.write_bytes(b"original")
     digest = integrity.sha256(path)
     path.write_bytes(b"tampered")
-    with pytest.raises(IntegrityError, match="refusing to serve"):
+    # A committed configuration file is not described as a checkpoint.
+    with pytest.raises(IntegrityError, match="has SHA-256") as raised:
         integrity.verify_file(path, digest, "test artefact")
+    assert "committed file differs from its audited version" in str(raised.value)
+    assert "checkpoint" not in str(raised.value)
 
 
 def test_require_file_reports_a_missing_file(tmp_path):
-    with pytest.raises(IntegrityError, match="file not found"):
+    # A missing checkpoint points at the undistributed weights...
+    with pytest.raises(MissingArtefact, match="file not found") as raised:
         integrity.require_file(tmp_path / "absent.keras", "test artefact")
+    assert "not distributed" in str(raised.value)
+    # ...a missing committed file does not claim to be a trained model.
+    with pytest.raises(MissingArtefact, match="file not found") as raised:
+        integrity.require_file(tmp_path / "absent.json", "test artefact")
+    assert "committed to the repository" in str(raised.value)
+    assert "not distributed" not in str(raised.value)
+
+
+def test_a_missing_file_is_distinguishable_from_a_changed_one(tmp_path):
+    """So "you have not got the weights" never reads as "something was tampered with"."""
+    with pytest.raises(MissingArtefact):
+        integrity.verify_file(tmp_path / "absent.keras", "0" * 64, "test artefact")
+    # Class lists are checked for presence too, not reported as a read error.
+    with pytest.raises(MissingArtefact):
+        integrity.verify_class_list(tmp_path / "classes.json", ["a"], "test artefact")
+    # The files training saves beside the Specialist6 checkpoint are training outputs.
+    assert integrity.is_training_output(config.SPECIALIST6_CLASSES_JSON)
+    assert not integrity.is_training_output(config.ROOT_CLASSES_JSON)
+    assert not integrity.is_training_output(config.SPECIALIST6_CALIBRATION_JSON)
+
+
+def test_there_is_no_way_to_bypass_verification(tmp_path):
+    """Strict integrity is the only supported behaviour: no flag, no escape hatch."""
+    assert not hasattr(config, "ALLOW_UNVERIFIED_WEIGHTS")
+    source = (config.BASE_DIR / "api").rglob("*.py")
+    for module in source:
+        text = module.read_text(encoding="utf-8")
+        assert "ALLOW_UNVERIFIED" not in text, f"bypass referenced in {module.name}"
+        assert "unaudited" not in text.lower(), f"bypass referenced in {module.name}"
+
+
+def test_a_changed_checkpoint_says_why_its_thresholds_do_not_apply(tmp_path):
+    """The message must not suggest reusing the frozen calibration."""
+    path = tmp_path / "x.keras"
+    path.write_bytes(b"retrained")
+    with pytest.raises(IntegrityError, match="frozen thresholds do not describe it"):
+        integrity.verify_file(path, "0" * 64, "test artefact")
 
 
 def test_read_threshold_rejects_a_changed_value(tmp_path):

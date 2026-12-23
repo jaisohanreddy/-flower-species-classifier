@@ -34,13 +34,17 @@ not enough to run local inference.
   committed reports (`api/config.py`) and refuses any file that differs.
 - The datasets and training scripts are documented in the root README's
   [Setup](../README.md#setup) and [Usage](../README.md#usage) sections, but
-  retraining produces new checkpoints that will not match those checksums
-  (TensorFlow training is not bit-for-bit reproducible), so the API refuses
-  them too.
-- Without the original files the API still starts, but every model reports
-  "A frozen artefact failed its integrity check." and no image can be
-  classified. In practice, live inference currently works only on a machine
-  that already holds the original checkpoints.
+  retraining produces new checkpoints that cannot be guaranteed to match those
+  checksums (TensorFlow training is not fully deterministic), and the API
+  refuses any that differ.
+- Without the original files the API does not start: the default Specialist6
+  pipeline cannot load, so `python -m api.run` exits with "A required model or
+  configuration file is missing." Run `python -m api.run --check` to see which
+  files are missing. In practice, live inference currently works only on a
+  machine that already holds the original checkpoints.
+
+Setting the project up from a fresh clone, and what a clone does and does not
+include, is documented in the [repository README](../README.md#run-it-yourself).
 
 For live predictions, start the inference API from the repository root in a
 second terminal:

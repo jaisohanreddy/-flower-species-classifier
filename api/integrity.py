@@ -8,9 +8,20 @@ import hashlib
 import json
 from pathlib import Path
 
-from api.errors import IntegrityError
+from api import config
+from api.errors import IntegrityError, MissingArtefact
 
 _CHUNK = 1024 * 1024
+
+
+def is_training_output(path):
+    """True for a trained checkpoint or a file training saved beside one.
+
+    Those are not distributed with the repository. Everything else the API
+    reads (thresholds, calibration, the root class list) is committed to it.
+    """
+    path = Path(path).resolve()
+    return path.suffix == ".keras" or path.parent == config.SPECIALIST6_MODEL.parent.resolve()
 
 
 def sha256(path):
@@ -30,7 +41,15 @@ def read_json(path):
 def require_file(path, label):
     path = Path(path)
     if not path.is_file():
-        raise IntegrityError(f"{label}: file not found ({path.name})")
+        if is_training_output(path):
+            reason = ("Trained model files, and the files saved beside them, are not "
+                      "distributed with this repository; see the README section "
+                      "'What cloning gives you'.")
+        else:
+            reason = ("This file is committed to the repository, so the checkout is "
+                      "incomplete or the file was moved or deleted; restore it from the "
+                      "repository.")
+        raise MissingArtefact(f"{label}: file not found ({path.name}). {reason}")
     return path
 
 
@@ -39,9 +58,14 @@ def verify_file(path, expected_sha256, label):
     path = require_file(path, label)
     actual = sha256(path)
     if actual != expected_sha256:
+        if is_training_output(path):
+            reason = ("This is not the checkpoint this service was calibrated against, so "
+                      "its frozen thresholds do not describe it.")
+        else:
+            reason = "This committed file differs from its audited version."
         raise IntegrityError(
             f"{label}: {path.name} has SHA-256 {actual}, expected {expected_sha256}. "
-            "A frozen artefact changed; refusing to serve it."
+            f"{reason} Refusing to serve it."
         )
     return actual
 
@@ -74,7 +98,7 @@ def read_threshold(json_path, keys, expected, label):
 
 def verify_class_list(json_path, expected, label):
     """Check a classes.json matches an expected list exactly, order included."""
-    names = read_json(json_path)
+    names = read_json(require_file(json_path, label))
     if names != expected:
         raise IntegrityError(
             f"{label}: {Path(json_path).name} lists {names}, expected {expected} "
