@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { CaretDownIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/cn'
+import { STATIC_DEPLOYMENT } from '@/lib/deployment'
 import type { PipelineDescriptor, PipelineId } from '@/lib/predict-api'
 import { fetchModels, isAbortError } from '@/lib/predict-api'
 import { FALLBACK_PIPELINES, PIPELINE_ORDER } from '@/lib/pipelines'
@@ -45,6 +46,8 @@ function useModelOptions(): Option[] {
   const [options, setOptions] = useState<Option[]>(FALLBACK_OPTIONS)
 
   useEffect(() => {
+    // The public static build has no API: keep the static list, request nothing.
+    if (STATIC_DEPLOYMENT) return
     const controller = new AbortController()
     fetchModels(controller.signal)
       .then((response) => {

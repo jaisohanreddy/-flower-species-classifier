@@ -47,6 +47,7 @@ function port(name, fallback) {
 
 const API_PORT = port('SMOKE_API_PORT', 8000)   // vite.config.ts proxies here
 const WEB_PORT = port('SMOKE_WEB_PORT', 5174)
+const STATIC_WEB_PORT = port('SMOKE_STATIC_WEB_PORT', 5175)   // section 15: static deployment mode
 const CDP_PORT = port('SMOKE_CDP_PORT', 9333)
 const ORIGIN = `http://localhost:${WEB_PORT}`
 const ARTIFACTS = mkdtempSync(join(tmpdir(), 'flower-ui-smoke-'))
@@ -321,8 +322,11 @@ async function main() {
     console.log(`  API started on ${API_PORT}`)
   }
 
+  // Local mode must not inherit static mode from the parent shell. An empty
+  // value (rather than deleting the key) also wins over any .env file, because
+  // Vite never overrides variables already present in the environment.
   const viteChild = track(spawn('npm', ['run', 'dev', '--', '--port', String(WEB_PORT), '--strictPort'], {
-    cwd: WEB, stdio: 'ignore',
+    cwd: WEB, stdio: 'ignore', env: { ...process.env, VITE_STATIC_DEPLOYMENT: '' },
   }))
   if (!(await reachable(ORIGIN, 120000, viteChild))) {
     throw new Error(`the Vite dev server did not start on ${WEB_PORT} (is the port free?)`)
@@ -719,6 +723,73 @@ async function main() {
     (await cdp.evaluate(page, `[...document.querySelectorAll('a')].some(a=>`
       + `a.textContent.includes(${JSON.stringify(SPECIALIST6_LIVE.source)}) && a.href.includes('github.com'))`)) === true)
   await cdp.screenshot(page, '08-demo-page')
+
+  // ------------------------------------------- 15. static deployment mode
+  // A second dev server built with VITE_STATIC_DEPLOYMENT=true. Its /api proxy
+  // still reaches the running API, so any request that slipped through would
+  // succeed: counting requests, not failures, is what proves none was sent.
+  section('15. Static deployment mode (VITE_STATIC_DEPLOYMENT=true)')
+  const STATIC_ORIGIN = `http://localhost:${STATIC_WEB_PORT}`
+  // Vite allows one dev server per project (its command lock), so the
+  // local-mode server, no longer needed, is stopped first.
+  viteChild.kill('SIGTERM')
+  if (viteChild.exitCode === null) await new Promise((done) => viteChild.once('exit', done))
+  for (const started = Date.now(); (await reachable(ORIGIN, 0)) && Date.now() - started < 15000;) await sleep(200)
+  const staticVite = track(spawn('npm', ['run', 'dev', '--', '--port', String(STATIC_WEB_PORT), '--strictPort'], {
+    cwd: WEB, stdio: 'ignore', env: { ...process.env, VITE_STATIC_DEPLOYMENT: 'true' },
+  }))
+  if (!(await reachable(STATIC_ORIGIN, 120000, staticVite))) {
+    throw new Error(`the static-mode Vite dev server did not start on ${STATIC_WEB_PORT} (is the port free?)`)
+  }
+  const apiRequests = []
+  cdp.on('Network.requestWillBeSent', (p) => {
+    if (p.request.url.startsWith(`${STATIC_ORIGIN}/api/`)) apiRequests.push(`${p.request.method} ${p.request.url}`)
+  })
+  const sp = await cdp.openPage(STATIC_ORIGIN)
+  await cdp.viewport(sp, 1440, 900)
+  await cdp.waitFor(sp, `!!document.querySelector('input[type=file]')`, { label: 'the static app to mount' })
+  await sleep(1000)   // time for any mount-time request (the selector used to fetch /api/models)
+
+  const NOTICE = `[...document.querySelectorAll('p')].find(n=>n.innerText.startsWith('Live classification runs only on a local copy'))`
+  check('the local-only notice is visible before any upload',
+    (await cdp.evaluate(sp, `(()=>{const n=${NOTICE};if(!n)return false;const r=n.getBoundingClientRect();return r.width>0&&r.height>0})()`)) === true)
+  check('the notice links to the local set-up instructions',
+    (await cdp.evaluate(sp, `!!${NOTICE}?.querySelector('a[href$="/web/README.md#commands"]')`)) === true)
+  check('the model selector is absent',
+    (await cdp.evaluate(sp, SELECTOR_VISIBLE)) === false
+    && !(await cdp.evaluate(sp, 'document.body.innerText')).includes('Test previous models')
+    && (await cdp.evaluate(sp, `document.querySelectorAll('[role=radio]').length`)) === 0)
+  check('the footer links to the third-party notices',
+    (await cdp.evaluate(sp, `!!document.querySelector('footer a[href="/THIRD_PARTY_NOTICES.txt"]')`)) === true)
+
+  await cdp.setFiles(sp, 'input[type=file]', [FLOWER])
+  await cdp.waitFor(sp, `document.body.innerText.includes('Preview only: not classified on this public website.')`,
+    { timeout: 15000, label: 'the preview-only caption' })
+  check('an uploaded image is previewed and marked as preview only',
+    (await cdp.evaluate(sp, `(()=>{const i=document.querySelector('img[alt="Preview of white-cosmos-front.webp"]');return !!i&&i.complete&&i.naturalWidth>0})()`)) === true)
+  check('the screen-reader announcement says the image will not be classified',
+    (await cdp.evaluate(sp, `[...document.querySelectorAll('[role=status]')].some(n=>n.textContent.includes('Preview only: it will not be classified on this public website.'))`)) === true)
+  // The remaining interactions: replace the image, try every arrow key a model
+  // radio group would answer to, then remove the image.
+  await cdp.setFiles(sp, 'input[type=file]', [FLOWER_B])
+  await cdp.waitFor(sp, `!!document.querySelector('img[alt="Preview of pink-cosmos-front.webp"]')?.complete`,
+    { timeout: 15000, label: 'the replacement preview' })
+  for (const [key, code] of [['ArrowDown', 40], ['ArrowRight', 39], ['End', 35], ['Home', 36]]) await cdp.pressKey(sp, key, code)
+  await cdp.evaluate(sp, `[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Remove'))?.click()`)
+  await sleep(1500)
+  check('no result or error is shown', (await cdp.evaluate(sp, RESULT)) === false)
+  check('zero requests to /api/models or /api/predict after upload, replace, model keys and remove',
+    apiRequests.length === 0, apiRequests.join(', '))
+
+  await cdp.send('Page.navigate', { url: `${STATIC_ORIGIN}/demo` }, sp)
+  await cdp.waitFor(sp, `!!document.querySelector('#demo-configurations')`, { label: 'the static Demo page' })
+  const staticDemo = await cdp.evaluate(sp, 'document.body.innerText')
+  check('the Demo page offers "See the upload panel" instead of "Classify an image"',
+    staticDemo.includes('See the upload panel') && !staticDemo.includes('Classify an image'))
+  check('the Demo page describes model comparison as local only',
+    staticDemo.includes('Locally, the demo runs Specialist6 by default, and two earlier models can be selected for comparison.'))
+  check('still zero /api/ requests after visiting the Demo page', apiRequests.length === 0, apiRequests.join(', '))
+  await cdp.screenshot(sp, '09-static-demo')
 }
 
 const startedAt = Date.now()

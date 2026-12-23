@@ -15,7 +15,13 @@ export function SiteFooter() {
           <p className="type-label">{SITE_NAME}</p>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">
             Code: MIT License. Images: own licences, listed below. Model weights and dataset images are
-            not included.
+            not included.{' '}
+            <a
+              href="/THIRD_PARTY_NOTICES.txt"
+              className="underline decoration-line-strong underline-offset-4 transition-colors duration-300 hover:text-ink"
+            >
+              Third-party notices
+            </a>
           </p>
           <MediaCredit credit={cosmosField.credit} className="mt-4" />
           <ImageCredits className="mt-2" />

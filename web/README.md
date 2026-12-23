@@ -6,7 +6,7 @@ The site talks to the local inference API in [`../api`](../api) over HTTP for li
 
 ## Commands
 
-Requires Node.js 22.22 or newer.
+Requires Node.js 22.22 or newer. Deployments use Node.js 24.18.0 (`.node-version`).
 
 ```bash
 npm install
@@ -16,6 +16,31 @@ npm run preview    # serve dist/ locally
 npm run typecheck  # TypeScript only
 npm run lint       # oxlint, warnings fail
 ```
+
+**Live predictions need the original trained model files, which are not
+included in this public repository.** Cloning or downloading the repository is
+not enough to run local inference.
+
+- **Why they are withheld:** the weights are not published until their licensing
+  is cleared. They were trained on datasets whose licences do not clearly allow
+  redistributing derived models, starting from ImageNet-pretrained MobileNetV2
+  (see "Data, models and licences" in the root `README.md`).
+- **The public website does not classify images.** It is built in static mode
+  (see [Static deployment](#static-deployment-cloudflare-pages)): it has no
+  inference API and no models, previews an uploaded image in the browser only,
+  and never uploads it.
+- The API serves only the exact checkpoints the published results were measured
+  with: it checks each file's SHA-256 against the value recorded in the
+  committed reports (`api/config.py`) and refuses any file that differs.
+- The datasets and training scripts are documented in the root README's
+  [Setup](../README.md#setup) and [Usage](../README.md#usage) sections, but
+  retraining produces new checkpoints that will not match those checksums
+  (TensorFlow training is not bit-for-bit reproducible), so the API refuses
+  them too.
+- Without the original files the API still starts, but every model reports
+  "A frozen artefact failed its integrity check." and no image can be
+  classified. In practice, live inference currently works only on a machine
+  that already holds the original checkpoints.
 
 For live predictions, start the inference API from the repository root in a
 second terminal:
@@ -30,6 +55,35 @@ Without it running, the upload panel still previews images and the demo reports
 that the classifier did not respond.
 
 `npm run lint` passes file paths to oxlint explicitly, because oxlint skips git-ignored folders even with `--no-ignore` and the repository's root `.gitignore` is an allow-list that excludes anything it does not name.
+
+## Static deployment (Cloudflare Pages)
+
+The public website is deployed as static files only. The inference API and the trained models stay on your own computer; they are not deployed and live classification is not available on the public site.
+
+Build the public site with `VITE_STATIC_DEPLOYMENT=true`. In that build the site:
+- makes no requests to `/api/models` or `/api/predict`;
+- still previews an uploaded image in the browser, but never uploads or classifies it;
+- shows a notice under the upload panel, in place of the model selector, that live classification needs a local copy (`src/lib/deployment.ts`).
+
+`npm run smoke` covers both modes: sections 1–14 run against a dev server with the flag forced off, and section 15 starts a second dev server with `VITE_STATIC_DEPLOYMENT=true` and checks that no request reaches `/api/`.
+
+Leave the variable unset for local development: `npm run dev` and the smoke test then use the local API exactly as described above.
+
+**Cloudflare Pages settings:**
+
+| Setting | Value |
+|---|---|
+| Framework preset | React (Vite) |
+| Root directory | `web` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Environment variable `NODE_VERSION` | `24.18.0` (also pinned in `web/.node-version`) |
+| Environment variable `VITE_STATIC_DEPLOYMENT` | `true` |
+| `VITE_API_BASE_URL` | do not set |
+
+**Routing:** the site is a single-page app (`src/app/router.tsx`), so `/research`, `/models` and `/demo` exist only in the browser. Pages serves the root `index.html` for any path without a matching file, as long as the build has **no top-level `404.html`**. Do not add `public/404.html`: it turns that fallback off and every direct visit or refresh outside `/` would fail. Unknown paths render the site's own Not Found page.
+
+**Build output:** `dist/` contains the page, its JavaScript, CSS, fonts and the credited images, plus `THIRD_PARTY_NOTICES.txt` (linked from the footer). It never contains model weights, datasets or environment secrets; the only build-time variables are the two `VITE_*` flags above, which are public by design.
 
 ## Browser smoke test
 

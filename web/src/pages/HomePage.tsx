@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { InfoIcon } from '@phosphor-icons/react'
 import { usePrediction } from '@/hooks/usePrediction'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { DEFAULT_PIPELINE } from '@/lib/pipelines'
 import type { PipelineId } from '@/lib/predict-api'
-import { pageTitle } from '@/lib/site'
+import { LOCAL_SETUP_PATH, STATIC_DEPLOYMENT } from '@/lib/deployment'
+import { pageTitle, repositoryHref } from '@/lib/site'
 import { ModelSelector } from '@/components/demo/ModelSelector'
 import { PredictionPanel } from '@/components/demo/PredictionPanel'
 import { HomeHero } from '@/components/sections/HomeHero'
@@ -51,13 +53,43 @@ const PRACTICES = [
   'Duplicate and near-duplicate audit across splits',
   'Confidence intervals, paired tests and species-level bootstrap',
   'Predeclared protocol and failure rule for the final experiment',
-  '78 unit tests that run without the dataset or trained weights',
+  // The research-code suite recorded in RELEASE_AUDIT.md (76 passed, 2 skipped
+  // without the dataset and models). The API's own tests are counted separately.
+  '78 research-code tests; 76 run without the dataset or trained weights',
 ] as const
+
+/**
+ * Shown under the upload panel on the public static build, in place of the
+ * model selector, before any upload. On the upload panel's glass so it stays
+ * legible over the meadow photograph in both colour schemes.
+ */
+function LocalOnlyNotice() {
+  return (
+    <p className="glass-panel type-small flex w-full max-w-xl items-start gap-2 rounded-surface px-4 py-3 text-left text-ink">
+      <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+      <span>
+        Live classification runs only on a local copy of the project. Here, your image is previewed
+        in the browser and is not uploaded or classified.{' '}
+        <a
+          href={repositoryHref(LOCAL_SETUP_PATH)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium underline decoration-line-strong underline-offset-4 transition-colors duration-300 hover:text-accent-strong hover:decoration-accent"
+        >
+          Why classification is local only
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </span>
+    </p>
+  )
+}
 
 export function HomePage() {
   const [file, setFile] = useState<File | null>(null)
   const [pipeline, setPipeline] = useState<PipelineId>(DEFAULT_PIPELINE)
-  const { state, retry } = usePrediction(file, pipeline)
+  // The public static build has no inference API: no file is ever handed to
+  // the prediction hook, so no request is made and no result is shown.
+  const { state, retry } = usePrediction(STATIC_DEPLOYMENT ? null : file, pipeline)
   const resultRef = useRef<HTMLDivElement>(null)
   const reducedMotion = usePrefersReducedMotion()
   // Bring the first result for an image into view once; switching models
@@ -85,7 +117,10 @@ export function HomePage() {
       <HomeHero
         onImageChange={setFile}
         busy={state.status === 'loading'}
-        uploadFooter={<ModelSelector value={pipeline} onChange={setPipeline} />}
+        uploadFooter={
+          // No model can run on the public static build, so it offers no model choice.
+          STATIC_DEPLOYMENT ? <LocalOnlyNotice /> : <ModelSelector value={pipeline} onChange={setPipeline} />
+        }
       />
 
       {/* First opaque section: it slides over the fixed meadow. The wrapper

@@ -9,6 +9,7 @@
  * derived, renamed or recomputed here: the prose in `outcome_explanation`
  * and `disclosures` is written by the backend and is rendered verbatim.
  */
+import { STATIC_DEPLOYMENT } from '@/lib/deployment'
 
 const BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ''
 
@@ -93,9 +94,14 @@ export type ApiErrorCode =
   | 'internal_error'
   /** Client-side only: the request never reached the API. */
   | 'network_error'
+  /** Client-side only: the public static build has no API, so nothing was sent. */
+  | 'static_deployment'
 
 const FALLBACK_MESSAGE =
   'The classifier did not respond. Check that the local API is running, then try again.'
+
+const STATIC_MESSAGE =
+  'Live classification is not available on this public website. It runs only when the project runs locally.'
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode
@@ -127,6 +133,29 @@ async function toApiError(response: Response): Promise<ApiError> {
 }
 
 /**
+ * Parse a 2xx response that should be API JSON. A static host's SPA fallback
+ * (or any proxy error page) can answer 200 with HTML; that is reported as an
+ * unreachable API instead of letting a SyntaxError reach the UI.
+ */
+async function readJson<T>(response: Response): Promise<T> {
+  const type = response.headers.get('content-type') ?? ''
+  if (!type.toLowerCase().includes('application/json')) {
+    throw new ApiError('network_error', FALLBACK_MESSAGE)
+  }
+  try {
+    return (await response.json()) as T
+  } catch (error) {
+    if (isAbortError(error)) throw error
+    throw new ApiError('network_error', FALLBACK_MESSAGE)
+  }
+}
+
+/** Guard for the public static build: never send a request there. */
+function assertApiAvailable(): void {
+  if (STATIC_DEPLOYMENT) throw new ApiError('static_deployment', STATIC_MESSAGE)
+}
+
+/**
  * Classify one image with one pipeline.
  *
  * `pipeline` goes in the form body because api/app.py reads it from
@@ -137,6 +166,7 @@ export async function predictImage(
   pipeline: PipelineId,
   signal: AbortSignal,
 ): Promise<PredictionResponse> {
+  assertApiAvailable()
   const body = new FormData()
   body.append('image', file, file.name)
   body.append('pipeline', pipeline)
@@ -149,11 +179,12 @@ export async function predictImage(
     throw new ApiError('network_error', FALLBACK_MESSAGE)
   }
   if (!response.ok) throw await toApiError(response)
-  return (await response.json()) as PredictionResponse
+  return readJson<PredictionResponse>(response)
 }
 
 /** Model metadata for the selector. Loads no model and runs no inference. */
 export async function fetchModels(signal: AbortSignal): Promise<ModelsResponse> {
+  assertApiAvailable()
   let response: Response
   try {
     response = await fetch(`${BASE}/api/models`, { signal })
@@ -162,5 +193,5 @@ export async function fetchModels(signal: AbortSignal): Promise<ModelsResponse> 
     throw new ApiError('network_error', FALLBACK_MESSAGE)
   }
   if (!response.ok) throw await toApiError(response)
-  return (await response.json()) as ModelsResponse
+  return readJson<ModelsResponse>(response)
 }

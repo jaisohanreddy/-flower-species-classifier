@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent } from 'react'
 import { ArrowsClockwiseIcon, TrashIcon, UploadSimpleIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/cn'
+import { STATIC_DEPLOYMENT } from '@/lib/deployment'
 import { checkImageFile, formatBytes, IMAGE_ACCEPT, PROBLEM_MESSAGES } from '@/lib/image-file'
 
 interface SelectedImage {
@@ -95,7 +96,11 @@ export function ImageDropzone({ onFileChange, busy = false, className }: ImageDr
     activeUrlRef.current = url
     // Reported to the page only once the preview decodes; see onPreviewLoad.
     setImage({ file, url, status: 'decoding' })
-    setAnnouncement(`Selected ${file.name}.`)
+    setAnnouncement(
+      STATIC_DEPLOYMENT
+        ? `Selected ${file.name}. Preview only: it will not be classified on this public website.`
+        : `Selected ${file.name}.`,
+    )
   }
 
   function onInputChange(event: ChangeEvent<HTMLInputElement>) {
@@ -224,7 +229,9 @@ export function ImageDropzone({ onFileChange, busy = false, className }: ImageDr
                   ? 'Checking the image\u2026'
                   : busy
                     ? 'Classifying\u2026'
-                    : 'Classified by the model running on this computer.'}
+                    : STATIC_DEPLOYMENT
+                      ? 'Preview only: not classified on this public website.'
+                      : 'Classified by the model running on this computer.'}
               </p>
             )}
             <div className="mt-2.5 flex flex-nowrap gap-1.5 sm:mt-3 sm:gap-2">

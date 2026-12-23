@@ -6,6 +6,7 @@ import {
   STAGE4_LIMITATION_SOURCES,
   STAGE4_LIMITATIONS,
 } from '@/content/research'
+import { STATIC_DEPLOYMENT } from '@/lib/deployment'
 import { pageTitle } from '@/lib/site'
 import { PageIntro } from '@/components/content/PageIntro'
 import { SourceNote } from '@/components/content/SourceNote'
@@ -75,17 +76,28 @@ export function DemoPage() {
         <div className="grid gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <Button to="/" icon={<ArrowRightIcon className="size-4" />}>
-              Classify an image
+              {STATIC_DEPLOYMENT ? 'See the upload panel' : 'Classify an image'}
             </Button>
-            <p className="type-small text-ink-soft">
-              Runs on the home page, against the models on this computer.
+            <p className="type-small max-w-[56ch] text-ink-soft">
+              The upload panel is on the home page. Live classification needs a local copy of the
+              project, with its inference API running on the same computer. The public website shows
+              the research and the interface but sends no images anywhere.
             </p>
           </div>
           <p className="type-body max-w-[68ch]">
-            The demo runs <span className="font-medium text-ink">Specialist6</span>, the Stage 4
-            model, by default. Two earlier models can be selected beside the upload panel for
-            comparison. Each one decides differently, so the same photograph can get different
-            answers.
+            {STATIC_DEPLOYMENT ? (
+              <>
+                Locally, the demo runs <span className="font-medium text-ink">Specialist6</span> by
+                default, and two earlier models can be selected for comparison.
+              </>
+            ) : (
+              <>
+                The demo runs <span className="font-medium text-ink">Specialist6</span>, the Stage 4
+                model, by default. Two earlier models can be selected beside the upload panel for
+                comparison.
+              </>
+            )}{' '}
+            Each one decides differently, so the same photograph can get different answers.
           </p>
         </div>
       </PageIntro>
